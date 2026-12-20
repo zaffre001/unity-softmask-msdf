@@ -1,0 +1,374 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3fc2dc0953c642cb84fc5b5ba40b6ae, type: 3}
+  m_Name: LevelUp-Bold Title
+  m_EditorClassIdentifier: Zaffre.MsdfText::Zaffre.UI.MsdfFont
+  bake:
+    fontGuid: 3378493865bf04441a49f680c0f279c8
+    emSize: 52
+    range: 10
+    charset: 0
+    extra: Sharp at any size SOFT MASK Rag
+    compress: 0
+  fallback: {fileID: 12800000, guid: 3378493865bf04441a49f680c0f279c8, type: 3}
+  atlas: {fileID: 2800000, guid: c8dfa7254d2bb4434924e810169dc69c, type: 3}
+  material: {fileID: 8848223014256759264}
+  emSize: 52
+  range: 10
+  ascender: 0.97
+  descender: -0.25
+  lineHeight: 1.22
+  glyphs:
+  - Unicode: 32
+    Advance: 0.226
+    Plane:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    Uv:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - Unicode: 65
+    Advance: 0.766
+    Plane:
+      serializedVersion: 2
+      x: -0.07903846
+      y: -0.101538464
+      width: 0.9230769
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.6933594
+      y: 0.26822916
+      width: 0.1875
+      height: 0.25
+  - Unicode: 70
+    Advance: 0.576
+    Plane:
+      serializedVersion: 2
+      x: -0.047153845
+      y: -0.101538464
+      width: 0.6923077
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.16601562
+      y: 0.5286458
+      width: 0.140625
+      height: 0.25
+  - Unicode: 75
+    Advance: 0.695
+    Plane:
+      serializedVersion: 2
+      x: -0.062076923
+      y: -0.10126923
+      width: 0.84615386
+      height: 0.96153843
+    Uv:
+      serializedVersion: 2
+      x: 0.001953125
+      y: 0.0026041667
+      width: 0.171875
+      height: 0.26041666
+  - Unicode: 77
+    Advance: 0.913
+    Plane:
+      serializedVersion: 2
+      x: -0.053115383
+      y: -0.101538464
+      width: 1.0192307
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.48242188
+      y: 0.26822916
+      width: 0.20703125
+      height: 0.25
+  - Unicode: 79
+    Advance: 0.78
+    Plane:
+      serializedVersion: 2
+      x: -0.052807692
+      y: -0.11115385
+      width: 0.88461536
+      height: 0.9423077
+    Uv:
+      serializedVersion: 2
+      x: 0.5761719
+      y: 0.0026041667
+      width: 0.1796875
+      height: 0.25520834
+  - Unicode: 82
+    Advance: 0.654
+    Plane:
+      serializedVersion: 2
+      x: -0.04823077
+      y: -0.101538464
+      width: 0.78846157
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.001953125
+      y: 0.5286458
+      width: 0.16015625
+      height: 0.25
+  - Unicode: 83
+    Advance: 0.652
+    Plane:
+      serializedVersion: 2
+      x: -0.06823077
+      y: -0.11065385
+      width: 0.78846157
+      height: 0.9423077
+    Uv:
+      serializedVersion: 2
+      x: 0.001953125
+      y: 0.26822916
+      width: 0.16015625
+      height: 0.25520834
+  - Unicode: 84
+    Advance: 0.67
+    Plane:
+      serializedVersion: 2
+      x: -0.10257693
+      y: -0.10415385
+      width: 0.84615386
+      height: 0.9423077
+    Uv:
+      serializedVersion: 2
+      x: 0.7597656
+      y: 0.0026041667
+      width: 0.171875
+      height: 0.25520834
+  - Unicode: 97
+    Advance: 0.578
+    Plane:
+      serializedVersion: 2
+      x: -0.07676923
+      y: -0.106
+      width: 0.71153843
+      height: 0.75
+    Uv:
+      serializedVersion: 2
+      x: 0.001953125
+      y: 0.7838542
+      width: 0.14453125
+      height: 0.203125
+  - Unicode: 101
+    Advance: 0.595
+    Plane:
+      serializedVersion: 2
+      x: -0.067384616
+      y: -0.1065
+      width: 0.7307692
+      height: 0.75
+    Uv:
+      serializedVersion: 2
+      x: 0.7089844
+      y: 0.5286458
+      width: 0.1484375
+      height: 0.203125
+  - Unicode: 103
+    Advance: 0.633
+    Plane:
+      serializedVersion: 2
+      x: -0.0665
+      y: -0.31426924
+      width: 0.75
+      height: 0.96153843
+    Uv:
+      serializedVersion: 2
+      x: 0.17773438
+      y: 0.0026041667
+      width: 0.15234375
+      height: 0.26041666
+  - Unicode: 104
+    Advance: 0.629
+    Plane:
+      serializedVersion: 2
+      x: -0.0675
+      y: -0.10226923
+      width: 0.75
+      height: 0.96153843
+    Uv:
+      serializedVersion: 2
+      x: 0.33398438
+      y: 0.0026041667
+      width: 0.15234375
+      height: 0.26041666
+  - Unicode: 105
+    Advance: 0.28
+    Plane:
+      serializedVersion: 2
+      x: -0.06942308
+      y: -0.09676923
+      width: 0.40384614
+      height: 0.96153843
+    Uv:
+      serializedVersion: 2
+      x: 0.49023438
+      y: 0.0026041667
+      width: 0.08203125
+      height: 0.26041666
+  - Unicode: 110
+    Advance: 0.628
+    Plane:
+      serializedVersion: 2
+      x: -0.0685
+      y: -0.10573077
+      width: 0.75
+      height: 0.78846157
+    Uv:
+      serializedVersion: 2
+      x: 0.43164062
+      y: 0.5286458
+      width: 0.15234375
+      height: 0.21354167
+  - Unicode: 112
+    Advance: 0.632
+    Plane:
+      serializedVersion: 2
+      x: -0.0495
+      y: -0.29915383
+      width: 0.75
+      height: 0.9423077
+    Uv:
+      serializedVersion: 2
+      x: 0.32617188
+      y: 0.26822916
+      width: 0.15234375
+      height: 0.25520834
+  - Unicode: 114
+    Advance: 0.416
+    Plane:
+      serializedVersion: 2
+      x: -0.06946154
+      y: -0.10573077
+      width: 0.5769231
+      height: 0.78846157
+    Uv:
+      serializedVersion: 2
+      x: 0.5878906
+      y: 0.5286458
+      width: 0.1171875
+      height: 0.21354167
+  - Unicode: 115
+    Advance: 0.57
+    Plane:
+      serializedVersion: 2
+      x: -0.07126923
+      y: -0.1065
+      width: 0.71153843
+      height: 0.75
+    Uv:
+      serializedVersion: 2
+      x: 0.15039062
+      y: 0.7838542
+      width: 0.14453125
+      height: 0.203125
+  - Unicode: 116
+    Advance: 0.391
+    Plane:
+      serializedVersion: 2
+      x: -0.10946154
+      y: -0.11153846
+      width: 0.5769231
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.31054688
+      y: 0.5286458
+      width: 0.1171875
+      height: 0.25
+  - Unicode: 121
+    Advance: 0.589
+    Plane:
+      serializedVersion: 2
+      x: -0.09011538
+      y: -0.30265385
+      width: 0.7692308
+      height: 0.9423077
+    Uv:
+      serializedVersion: 2
+      x: 0.16601562
+      y: 0.26822916
+      width: 0.15625
+      height: 0.25520834
+  - Unicode: 122
+    Advance: 0.576
+    Plane:
+      serializedVersion: 2
+      x: -0.06815384
+      y: -0.098
+      width: 0.6923077
+      height: 0.75
+    Uv:
+      serializedVersion: 2
+      x: 0.29882812
+      y: 0.7838542
+      width: 0.140625
+      height: 0.203125
+--- !u!21 &8848223014256759264
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: LevelUp-Bold Title
+  m_Shader: {fileID: 4800000, guid: ae1038467ae744206a8124b30769ff43, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: c8dfa7254d2bb4434924e810169dc69c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SoftMaskTex0:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SoftMaskTex1:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _ColorMask: 15
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _UseUIAlphaClip: 0
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _MsdfInfo: {r: 256, g: 192, b: 10, a: 0}
+    - _SoftMaskSlots: {r: 0, g: 0, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

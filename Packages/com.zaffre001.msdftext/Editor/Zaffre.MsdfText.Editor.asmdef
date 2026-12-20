@@ -1,0 +1,14 @@
+{
+    "name": "Zaffre.MsdfText.Editor",
+    "rootNamespace": "Zaffre.UI.EditorTools",
+    "references": ["Zaffre.MsdfText", "UnityEngine.UI"],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

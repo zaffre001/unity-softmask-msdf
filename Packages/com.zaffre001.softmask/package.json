@@ -1,0 +1,13 @@
+{
+  "name": "com.zaffre001.softmask",
+  "version": "0.1.0",
+  "displayName": "Soft Mask",
+  "description": "Soft masks for Unity UI (uGUI): rounded rectangles, ellipses, blurred edges, holes and texture masks, drawn by formula with an edge of one pixel at any size. No render texture per mask, and graphics under a mask still batch.",
+  "unity": "6000.0",
+  "keywords": ["ui", "ugui", "mask", "soft mask", "rounded corners", "sdf"],
+  "author": { "name": "Heejeong Park", "url": "https://github.com/zaffre001" },
+  "license": "MIT",
+  "dependencies": {
+    "com.unity.ugui": "2.0.0"
+  }
+}

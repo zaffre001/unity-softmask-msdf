@@ -1,0 +1,14 @@
+{
+  "name": "com.zaffre001.msdftext",
+  "version": "0.1.0",
+  "displayName": "MSDF Text",
+  "description": "Sharp text for Unity UI (uGUI) from multi-channel signed distance fields. Bakes ttf and otf fonts inside the editor, draws outlines and shadows in one batch, and makes missing characters at run time. Works with Soft Mask.",
+  "unity": "6000.0",
+  "keywords": ["ui", "ugui", "text", "font", "msdf", "sdf", "korean"],
+  "author": { "name": "Heejeong Park", "url": "https://github.com/zaffre001" },
+  "license": "MIT",
+  "dependencies": {
+    "com.unity.modules.imageconversion": "1.0.0",
+    "com.unity.ugui": "2.0.0"
+  }
+}
