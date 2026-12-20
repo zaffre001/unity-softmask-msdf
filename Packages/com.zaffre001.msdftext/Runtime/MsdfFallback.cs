@@ -31,12 +31,12 @@ namespace Zaffre.UI
         static readonly string[] SystemFonts =
         {
             // iOS, macOS
-            "Apple SD Gothic Neo", "Hiragino Sans", "PingFang SC", "Apple Symbols", "Arial Unicode MS", "Helvetica Neue", "Geeza Pro", "Thonburi",
+            "Apple SD Gothic Neo", "Hiragino Sans", "PingFang SC", "Apple Symbols", "Arial Unicode MS", "Helvetica Neue", "Geeza Pro", "Thonburi", "Arial Hebrew",
             // Android
             "Noto Sans CJK KR", "Noto Sans KR", "Noto Sans CJK JP", "Noto Sans CJK SC", "Droid Sans Fallback", "Noto Sans Symbols", "Roboto",
-            "Noto Naskh Arabic", "Noto Sans Thai",
+            "Noto Naskh Arabic", "Noto Sans Thai", "Noto Sans Hebrew",
             // Windows
-            "Malgun Gothic", "Yu Gothic", "Microsoft YaHei", "Segoe UI Symbol", "Segoe UI",
+            "Malgun Gothic", "Yu Gothic", "Microsoft YaHei", "Segoe UI Symbol", "Segoe UI", "Leelawadee UI",
         };
 
         /// <summary>Glyphs made so far. Those from a device font have null as their font.</summary>
@@ -96,7 +96,7 @@ namespace Zaffre.UI
             }
             _dirty = true;
             uv = new Rect(UvOffset + (x + 0.5f) / _size, (y + 0.5f) / _size, (size - 1f) / _size, (size - 1f) / _size);
-            Glyphs[(null, -1)] = new MsdfFont.Glyph { Unicode = -1, Uv = uv };
+            Glyphs[(null, -1)] = new MsdfFont.Glyph { Id = -1, Uv = uv };
             return true;
         }
 
@@ -199,7 +199,7 @@ namespace Zaffre.UI
         {
             var metrics = character.glyph.metrics;
             var rect = character.glyph.glyphRect;
-            glyph = new MsdfFont.Glyph { Unicode = unicode, Advance = metrics.horizontalAdvance / EmSize };
+            glyph = new MsdfFont.Glyph { Id = unicode, Advance = metrics.horizontalAdvance / EmSize };
             if (rect.width <= 0 || rect.height <= 0)
                 return true;
             int w = rect.width + Padding * 2, h = rect.height + Padding * 2;

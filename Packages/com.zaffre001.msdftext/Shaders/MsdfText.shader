@@ -7,6 +7,7 @@ Shader "Zaffre/UI/MsdfText"
     {
         [PerRendererData] _MainTex ("MSDF Atlas", 2D) = "black" {}
         [HideInInspector] _MsdfInfo ("Atlas Width, Height, Distance Range (texels), Single Channel", Vector) = (1,1,1,0)
+        [HideInInspector] _MsdfSpriteTex ("Sprites in the text", 2D) = "white" {}
         _Color ("Tint", Color) = (1,1,1,1)
 
         _StencilComp ("Stencil Comparison", Float) = 8
@@ -64,6 +65,7 @@ Shader "Zaffre/UI/MsdfText"
 
             #pragma multi_compile_local _ UNITY_UI_CLIP_RECT
             #pragma multi_compile_local _ UNITY_UI_ALPHACLIP
+            #pragma multi_compile_local _ MSDF_SPRITES
             #pragma multi_compile_local _ _SOFTMASK_NESTED
 
             #include "UnityCG.cginc"
@@ -113,6 +115,7 @@ Shader "Zaffre/UI/MsdfText"
 
             #pragma multi_compile_local _ UNITY_UI_CLIP_RECT
             #pragma multi_compile_local _ UNITY_UI_ALPHACLIP
+            #pragma multi_compile_local _ MSDF_SPRITES
 
             #include "UnityCG.cginc"
             #include "UnityUI.cginc"

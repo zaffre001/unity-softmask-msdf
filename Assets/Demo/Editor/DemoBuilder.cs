@@ -26,11 +26,18 @@ namespace Demo
         const string KerningFontFile = "Assets/Demo/Fonts/Inter-Regular.otf", KerningAsset = "Assets/Demo/Fonts/Kerning Sample.asset";
         const string StarFile = "Assets/Demo/Star.png", SkyFile = "Assets/Demo/Sky.png",
             BackdropAsset = "Assets/Demo/Backdrop.renderTexture";
+        // Scripts of the world: Noto for Arabic and Thai, Inter for Latin, Cyrillic and Greek. Hebrew, Chinese and Japanese come from the fallback
+        const string ArabicFile = "Assets/Demo/Fonts/NotoSansArabic-Regular.ttf", ArabicAsset = "Assets/Demo/Fonts/Noto Sans Arabic.asset",
+            ThaiFile = "Assets/Demo/Fonts/NotoSansThai-Regular.ttf", ThaiAsset = "Assets/Demo/Fonts/Noto Sans Thai.asset",
+            WorldAsset = "Assets/Demo/Fonts/Inter World.asset";
+        const string IconsFile = "Assets/Demo/Icons.png", IconsAsset = "Assets/Demo/Icons.asset", StylesAsset = "Assets/Demo/Styles.asset";
 
         static readonly Color Back = Rgb(0x151A2E), Panel = Rgb(0x222A47), White = Color.white, Dim = Rgb(0x9AA6CF), Gold = Rgb(0xFFD23F),
             Coral = Rgb(0xFF5D73), Mint = Rgb(0x3DDBB4), Ink = Rgb(0x0B0E1C);
 
-        static MsdfFont _body, _title, _glow, _kerned;
+        static MsdfFont _body, _title, _glow, _kerned, _arabic, _thai, _world;
+        static MsdfSpriteSheet _icons;
+        static MsdfStyleSheet _styles;
         static RectTransform _root;
         static Camera _camera, _back;
 
@@ -73,6 +80,12 @@ namespace Demo
             _title = Load(TitleAsset, FontFile, 0, TitleCharacters, 10);
             _glow = Load(GlowAsset, FontFile, 0, GlowCharacters, 40);
             _kerned = Load(KerningAsset, KerningFontFile, MsdfCharset.Ascii, "", 10);
+            _world = Load(WorldAsset, KerningFontFile, MsdfCharset.Ascii | MsdfCharset.Latin | MsdfCharset.Cyrillic | MsdfCharset.Greek | MsdfCharset.Punctuation, "", 10, true);
+            // Noto Sans Arabic and Thai have no Latin letters: Inter draws them
+            _arabic = Load(ArabicAsset, ArabicFile, MsdfCharset.Ascii | MsdfCharset.Arabic, "", 10, true, KerningFontFile);
+            _thai = Load(ThaiAsset, ThaiFile, MsdfCharset.Ascii | MsdfCharset.Thai, "", 10, true, KerningFontFile);
+            _icons = Icons();
+            _styles = Styles();
             MakePicture(StarFile, 256, Star);
             MakePicture(SkyFile, 256, Sky);
             Directory.CreateDirectory("docs");
@@ -95,10 +108,16 @@ namespace Demo
             NewScene();
             Glass();
             Finish("LiquidGlass", "docs/liquid-glass.png");
+            NewScene();
+            World();
+            Finish("World", "docs/world.png");
+            NewScene();
+            Inline();
+            Finish("Inline", "docs/inline.png");
         }
 
         /// <summary>The asset, baked first if it is not there.</summary>
-        static MsdfFont Load(string path, string fontFile, MsdfCharset charset, string characters, int range)
+        static MsdfFont Load(string path, string fontFile, MsdfCharset charset, string characters, int range, bool compress = false, string fallbackFile = null)
         {
             var font = AssetDatabase.LoadAssetAtPath<MsdfFont>(path);
             if (font != null && font.Atlas != null)
@@ -108,8 +127,8 @@ namespace Demo
             font.Bake.charset = charset;
             font.Bake.extra = characters;
             font.Bake.range = range;
-            font.Bake.compress = false;
-            font.Fallback = AssetDatabase.LoadAssetAtPath<Font>(fontFile);
+            font.Bake.compress = compress;
+            font.Fallback = AssetDatabase.LoadAssetAtPath<Font>(fallbackFile ?? fontFile);
             AssetDatabase.CreateAsset(font, path);
             MsdfFontBaker.Bake(font);
             return font;
@@ -269,6 +288,176 @@ namespace Demo
                 Label(_root, box.name, 24f, new Vector2(400f, y - 175f), new Vector2(720f, 32f), TextAnchor.MiddleCenter, Dim);
                 y -= 400f;
             }
+        }
+
+        // ── Scripts of the world ────────────────────────────────
+
+        static void World()
+        {
+            Label(_root, "One text for every script", 64f, new Vector2(0f, 380f), new Vector2(1500f, 90f), TextAnchor.MiddleCenter, Gold);
+
+            // Left: right to left
+            Sample(new Vector2(-390f, 255f), "Arabic: letters join, marks sit on them, right to left",
+                "كَتَبَ الطَّالِبُ الدَّرْسَ", _arabic, 54f, TextAnchor.MiddleRight);
+            Sample(new Vector2(-390f, 105f), "Numbers and brackets inside Arabic",
+                "السعر 250 ريال (خصم 20%)", _arabic, 50f, TextAnchor.MiddleRight);
+            Sample(new Vector2(-390f, -45f), "Hebrew from the fallback, in a left to right line",
+                "The word שָׁלוֹם means peace.", _body, 46f, TextAnchor.MiddleLeft);
+            Sample(new Vector2(-390f, -195f), "Thai: marks stack, lines break at U+200B",
+                "น้ำใจ\u200Bภาษาไทย\u200Bที่สุด", _thai, 52f, TextAnchor.MiddleLeft);
+            Sample(new Vector2(-390f, -345f), "Cyrillic and Greek, kerned",
+                "Съешь же ещё этих булок · Γειά σου", _world, 40f, TextAnchor.MiddleLeft);
+
+            // Right: lines of Japanese break between characters, never before 。 or after 「
+            var box = Image(_root, "Japanese", Panel, new Vector2(400f, 40f), new Vector2(560f, 520f));
+            box.gameObject.AddComponent<SoftMask>().Radius = 24f;
+            // Inter has no kana: all of it comes from the fallback, in one weight
+            var japanese = Label(box, "吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所で「ニャーニャー」泣いていた事だけは記憶している。",
+                38f, Vector2.zero, new Vector2(500f, 470f), TextAnchor.MiddleLeft, White);
+            japanese.Font = _world;
+            japanese.LineSpacing = 1.1f;
+            Label(_root, "Japanese: no line starts with 。 or 」", 24f, new Vector2(400f, -250f), new Vector2(560f, 32f), TextAnchor.MiddleCenter, Dim);
+            var mixed = Label(_root, "Korean words stay whole · 한국어 어절은 통째로", 34f, new Vector2(400f, -330f), new Vector2(560f, 60f), TextAnchor.MiddleCenter, Mint);
+            mixed.Font = _body;
+        }
+
+        static void Sample(Vector2 at, string name, string text, MsdfFont font, float size, TextAnchor anchor)
+        {
+            Label(_root, name, 22f, at + new Vector2(0f, 48f), new Vector2(760f, 30f), TextAnchor.MiddleLeft, Dim);
+            var sample = Label(_root, text, size, at - new Vector2(0f, 12f), new Vector2(760f, size * 1.6f), anchor, White);
+            sample.Font = font;
+        }
+
+        // ── Pictures, links and styles in the text ──────────────
+
+        static void Inline()
+        {
+            Style(Label(_root, "Pictures, links and styles", 64f, new Vector2(0f, 380f), new Vector2(1500f, 90f), TextAnchor.MiddleCenter, Gold));
+
+            Row(-390f, 250f, "<sprite=name>: in the line, in the batch of the text", "<sprite=coin> 1,250   <sprite=gem> 30   <sprite=heart><sprite=heart><sprite=heart>", 56f);
+            Row(-390f, 90f, "tint=1 takes the color of the text",
+                "<#ffd23f><sprite=star tint=1> Gold</color>  <#3ddbb4><sprite=star tint=1> Mint</color>  <#ff5d73><sprite=star tint=1> Coral</color>", 48f);
+            var links = Row(-390f, -70f, "<link=id>: MsdfLinks calls you with the id",
+                "Read the <style=Link><link=guide>guide</link></style> or the <style=Link><link=faq>FAQ</link></style>.", 44f);
+            links.gameObject.AddComponent<MsdfLinks>();
+            Row(-390f, -230f, "<style=name>: tags from a style sheet",
+                "<style=Damage>-250</style>   <style=Heal>+80</style>   <style=Crit>CRITICAL</style>", 52f);
+
+            // Right: a card with all of it
+            var card = Image(_root, "Card", Panel, new Vector2(400f, -20f), new Vector2(560f, 560f));
+            card.gameObject.AddComponent<SoftMask>().Radius = 28f;
+            var name = Label(card, "<style=Title>Fire Blade</style>", 60f, new Vector2(0f, 150f), new Vector2(500f, 90f), TextAnchor.MiddleCenter, White);
+            Style(name);
+            var body = Label(card,
+                "Deals <style=Damage>120</style> fire damage <sprite=gem> and heals you for <style=Heal>30</style> <sprite=heart>.\n" +
+                "Costs <sprite=coin> 400. See <style=Link><link=burn>Burn</link></style>.",
+                38f, new Vector2(0f, -40f), new Vector2(500f, 240f), TextAnchor.MiddleLeft, White);
+            Style(body);
+            body.gameObject.AddComponent<MsdfLinks>();
+            Style(Label(_root, "One material for each font, sprite sheet and soft mask", 24f, new Vector2(400f, -335f), new Vector2(560f, 32f), TextAnchor.MiddleCenter, Dim));
+        }
+
+        static MsdfText Row(float x, float y, string name, string text, float size)
+        {
+            var label = Label(_root, name, 22f, new Vector2(x, y + 50f), new Vector2(760f, 30f), TextAnchor.MiddleLeft, Dim);
+            label.RichText = false;
+            Style(label);
+            var row = Label(_root, text, size, new Vector2(x, y - 12f), new Vector2(760f, size * 1.6f), TextAnchor.MiddleLeft, White);
+            Style(row);
+            return row;
+        }
+
+        static void Style(MsdfText text)
+        {
+            text.Sprites = _icons;
+            text.StyleSheet = _styles;
+        }
+
+        static MsdfStyleSheet Styles()
+        {
+            var sheet = AssetDatabase.LoadAssetAtPath<MsdfStyleSheet>(StylesAsset);
+            if (sheet != null)
+                return sheet;
+            sheet = ScriptableObject.CreateInstance<MsdfStyleSheet>();
+            sheet.Set("Title", "<b><#ffd23f><size=110%>");
+            sheet.Set("Damage", "<b><#ff5d73>");
+            sheet.Set("Heal", "<b><#3ddbb4>");
+            sheet.Set("Crit", "<b><i><#ffd23f><size=120%>");
+            sheet.Set("Link", "<u><#7fb2ff>");
+            AssetDatabase.CreateAsset(sheet, StylesAsset);
+            return sheet;
+        }
+
+        /// <summary>Four icons drawn from code in one texture, and a sprite sheet of them.</summary>
+        static MsdfSpriteSheet Icons()
+        {
+            var sheet = AssetDatabase.LoadAssetAtPath<MsdfSpriteSheet>(IconsAsset);
+            if (sheet != null && sheet.Count > 0)
+                return sheet;
+            const int cell = 64;
+            Func<Vector2, Color>[] icons = { Coin, Gem, Heart, p => Star(p * 1.1f) };
+            string[] names = { "coin", "gem", "heart", "star" };
+            var t = new Texture2D(cell * icons.Length, cell, TextureFormat.RGBA32, false);
+            for (var i = 0; i < icons.Length; i++)
+                for (var y = 0; y < cell; y++)
+                for (var x = 0; x < cell; x++)
+                    t.SetPixel(i * cell + x, y, icons[i](new Vector2((x + 0.5f) / cell * 2f - 1f, (y + 0.5f) / cell * 2f - 1f)));
+            File.WriteAllBytes(IconsFile, t.EncodeToPNG());
+            Object.DestroyImmediate(t);
+            AssetDatabase.ImportAsset(IconsFile);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(IconsFile);
+            importer.mipmapEnabled = false;
+            importer.alphaIsTransparency = true;
+            importer.wrapMode = TextureWrapMode.Clamp;
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+            importer.SaveAndReimport();
+            var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(IconsFile);
+
+            sheet = ScriptableObject.CreateInstance<MsdfSpriteSheet>();
+            AssetDatabase.CreateAsset(sheet, IconsAsset);
+            var sprites = new Sprite[icons.Length];
+            for (var i = 0; i < icons.Length; i++)
+            {
+                sprites[i] = Sprite.Create(texture, new Rect(i * cell, 0, cell, cell), new Vector2(0.5f, 0.5f), cell);
+                sprites[i].name = names[i];
+                AssetDatabase.AddObjectToAsset(sprites[i], sheet);
+            }
+            sheet.SetSprites(sprites);
+            EditorUtility.SetDirty(sheet);
+            AssetDatabase.SaveAssets();
+            return sheet;
+        }
+
+        static Color Coin(Vector2 p)
+        {
+            var r = p.magnitude;
+            var edge = Mathf.Clamp01((0.92f - r) * 32f);
+            var ring = Mathf.Abs(r - 0.66f) < 0.07f ? 0.75f : 1f;
+            var c = Color.Lerp(Rgb(0xE0A100), Rgb(0xFFE27A), 0.5f + 0.5f * (p.y - p.x) * 0.7f) * ring;
+            return new Color(c.r, c.g, c.b, edge);
+        }
+
+        static Color Gem(Vector2 p)
+        {
+            var d = Mathf.Abs(p.x) / 0.8f + (p.y > 0.25f ? (p.y - 0.25f) / 0.6f * 0.8f : (0.25f - p.y) / 1.1f);
+            var edge = Mathf.Clamp01((1f - Mathf.Max(d, Mathf.Abs(p.y - 0.05f) / 0.9f)) * 24f);
+            var c = Color.Lerp(Rgb(0x1F7BFF), Rgb(0x9CF6FF), p.y > 0.25f ? 0.8f : 0.3f + 0.4f * Mathf.Abs(p.x));
+            return new Color(c.r, c.g, c.b, edge);
+        }
+
+        /// <summary>The heart of Inigo Quilez (iquilezles.org/articles/distfunctions2d), as a distance.</summary>
+        static Color Heart(Vector2 p)
+        {
+            const float scale = 0.66f;
+            var q = new Vector2(Mathf.Abs(p.x) * scale, p.y * scale + 0.52f);
+            float d;
+            if (q.x + q.y > 1f)
+                d = (q - new Vector2(0.25f, 0.75f)).magnitude - Mathf.Sqrt(2f) / 4f;
+            else
+                d = Mathf.Sqrt(Mathf.Min((q - new Vector2(0f, 1f)).sqrMagnitude, (q - 0.5f * Mathf.Max(q.x + q.y, 0f) * Vector2.one).sqrMagnitude)) * Mathf.Sign(q.x - q.y);
+            var pixel = 2f / 64f * scale;
+            var c = Color.Lerp(Rgb(0xD81B3C), Rgb(0xFF7A8F), Mathf.Clamp01(0.5f + 0.6f * p.y - 0.3f * p.x));
+            return new Color(c.r, c.g, c.b, Mathf.Clamp01(0.5f - d / pixel));
         }
 
         // ── Effects ─────────────────────────────────────────────

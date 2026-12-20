@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Globalization;
 using Zaffre.UI;
 
 namespace Zaffre.UI.EditorTools
@@ -15,14 +16,41 @@ namespace Zaffre.UI.EditorTools
                 Add(r, Hangul2350);
             if ((set & MsdfCharset.Hangul) != 0)
                 Range(r, 0xAC00, 0xD7A3);
+            if ((set & MsdfCharset.Latin) != 0)
+                Range(r, 0xA0, 0x17F);
+            if ((set & MsdfCharset.Cyrillic) != 0)
+            {
+                Range(r, 0x400, 0x45F);
+                Range(r, 0x490, 0x4FF);
+            }
+            if ((set & MsdfCharset.Greek) != 0)
+                Range(r, 0x370, 0x3FF);
+            if ((set & MsdfCharset.Arabic) != 0)
+                Range(r, 0x600, 0x6FF);
+            if ((set & MsdfCharset.Hebrew) != 0)
+                Range(r, 0x591, 0x5F4);
+            if ((set & MsdfCharset.Thai) != 0)
+                Range(r, 0xE01, 0xE5B);
+            if ((set & MsdfCharset.Kana) != 0)
+            {
+                Range(r, 0x3000, 0x30FF);
+                Range(r, 0xFF01, 0xFF9F);
+            }
+            if ((set & MsdfCharset.Punctuation) != 0)
+            {
+                Range(r, 0x2010, 0x205E);
+                Range(r, 0x20A0, 0x20BF);
+            }
             Add(r, extra);
             return r;
         }
 
+        /// <summary>The characters of a range that Unicode gives a meaning, but not control and format characters.</summary>
         static void Range(SortedSet<int> r, int from, int to)
         {
             for (var c = from; c <= to; c++)
-                r.Add(c);
+                if (char.GetUnicodeCategory((char)c) is not (UnicodeCategory.OtherNotAssigned or UnicodeCategory.Control or UnicodeCategory.Format))
+                    r.Add(c);
         }
 
         static void Add(SortedSet<int> r, string text)

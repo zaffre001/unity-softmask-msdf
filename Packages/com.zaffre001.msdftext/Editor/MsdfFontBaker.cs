@@ -104,7 +104,14 @@ namespace Zaffre.UI.EditorTools
                     else
                         missing.Add(c);
                 }
-                var cells = chars.Select(c => c.glyph).Distinct().Select(g => new Cell { Glyph = g }).ToArray();
+                // Glyphs that the layout tables make of these (ligatures, forms of Arabic letters, alternates) are baked too
+                byte[] gsub = font.Table("GSUB"), gpos = font.Table("GPOS"), gdef = font.Table("GDEF");
+                var layout = gsub != null || gpos != null || gdef != null ? new OtLayout(gsub, gpos, gdef, font.UnitsPerEm) : null;
+                var ids = chars.Select(c => c.glyph).ToHashSet();
+                var made = ids.Count;
+                layout?.Close(ids);
+                made = ids.Count - made;
+                var cells = ids.Where(g => g > 0 && g < font.GlyphCount).OrderBy(g => g).Select(g => new Cell { Glyph = g }).ToArray();
 
                 const int chunk = 256;
                 for (var from = 0; from < cells.Length; from += chunk)
@@ -115,26 +122,34 @@ namespace Zaffre.UI.EditorTools
 
                 // A character with an empty picture (common in unfinished Korean fonts) counts as missing, so that the fallback draws it
                 var blank = cells.Where(c => c.Field == null).Select(c => c.Glyph).ToHashSet();
-                missing.AddRange(chars.Where(c => blank.Contains(c.glyph) && !MsdfFallback.IsSpace(c.unicode)).Select(c => c.unicode));
-                chars.RemoveAll(c => blank.Contains(c.glyph) && !MsdfFallback.IsSpace(c.unicode));
+                missing.AddRange(chars.Where(c => blank.Contains(c.glyph) && !IsEmptyByRight(c.unicode)).Select(c => c.unicode));
+                chars.RemoveAll(c => blank.Contains(c.glyph) && !IsEmptyByRight(c.unicode));
+                // Empty glyphs stay if a character that is empty by right has them, or the layout tables may make them
+                var kept = chars.Select(c => c.glyph).ToHashSet();
+                var dropped = missing.Select(font.GlyphIndex).Where(g => g != 0 && !kept.Contains(g)).ToHashSet();
+                var records = cells.Where(c => !(c.Field == null && dropped.Contains(c.Glyph))).ToArray();
 
                 var drawn = cells.Where(c => c.Field != null).ToArray();
                 var (w, h) = Pack(drawn);
                 var atlas = SaveAtlas(asset, drawn, w, h);
                 var material = ReplaceMaterial(asset, atlas, range, settings.compress);
-                var byGlyph = cells.ToDictionary(c => c.Glyph);
                 var unit = 1.0 / font.UnitsPerEm;
+                var recordOf = records.Select((c, i) => (c.Glyph, i)).ToDictionary(r => r.Glyph, r => r.i);
+                var glyphIds = records.Select(c => c.Glyph).ToArray();
+                // Fonts with a kern feature in GPOS are kerned by it while text is shaped. The others get a table of pairs
+                var legacy = layout == null || !layout.Has(true, OtLayout.Kern);
                 asset.SetBaked(atlas, material, em, range, (float)(font.Ascender * unit), (float)(font.Descender * unit),
                     (float)((font.Ascender - font.Descender + font.LineGap) * unit),
-                    chars.Select(c => ToGlyph(c.unicode, font.Advance(c.glyph) * unit, byGlyph[c.glyph], scale, em, w, h)).ToArray(),
-                    Kerning(font, chars.Select(c => c.glyph).ToArray()));
+                    records.Select(c => ToGlyph(c.Glyph, font.Advance(c.Glyph) * unit, c, scale, em, w, h)).ToArray(),
+                    legacy ? Kerning(font, glyphIds) : new MsdfFont.KerningTable(),
+                    chars.Select(c => c.unicode).ToArray(), chars.Select(c => recordOf[c.glyph]).ToArray(), font.UnitsPerEm, gsub, gpos, gdef);
                 EditorUtility.SetDirty(asset);
                 AssetDatabase.SaveAssets();
                 foreach (var text in Object.FindObjectsByType<MsdfText>(FindObjectsInactive.Include, FindObjectsSortMode.None))
                     if (text.Font == asset)
                         text.SetAllDirty();
 
-                Debug.Log($"[MsdfFont] {asset.name}: {chars.Count} characters, atlas {Describe(atlas)}, {(asset.HasKerning ? "kerning" : "no kerning")}, {watch.Elapsed.TotalSeconds:0.0} s" +
+                Debug.Log($"[MsdfFont] {asset.name}: {chars.Count} characters, {records.Length} glyphs ({made} made by the font from others), atlas {Describe(atlas)}, {(asset.HasKerning ? "kerning" : "no kerning")}, {watch.Elapsed.TotalSeconds:0.0} s" +
                           (missing.Count > 0 ? $"\n{missing.Count} characters are missing or empty in the font and left to the fallback: {string.Concat(missing.Take(60).Select(char.ConvertFromUtf32))}" : ""),
                     asset);
             }
@@ -241,10 +256,13 @@ namespace Zaffre.UI.EditorTools
             return byGlyph;
         }
 
+        /// <summary>Characters that have nothing to draw by right: spaces, joiners, marks of direction.</summary>
+        static bool IsEmptyByRight(int c) => MsdfFallback.IsSpace(c) || MsdfScripts.IsIgnorable(c);
+
         /// <summary>The outer half texel of a cell is not used, so that texels of neighbors do not mix in.</summary>
-        static MsdfFont.Glyph ToGlyph(int unicode, double advance, Cell cell, double scale, float em, int w, int h)
+        static MsdfFont.Glyph ToGlyph(int id, double advance, Cell cell, double scale, float em, int w, int h)
         {
-            var glyph = new MsdfFont.Glyph { Unicode = unicode, Advance = (float)advance };
+            var glyph = new MsdfFont.Glyph { Id = id, Advance = (float)advance };
             if (cell.Field == null)
                 return glyph;
             // Where the origin of the font units is in the cell (texels)
@@ -400,8 +418,9 @@ namespace Zaffre.UI.EditorTools
                 }
             if (asset.Atlas == null)
                 return;
-            EditorGUILayout.LabelField("Baked", $"{asset.GlyphCount} characters, atlas {MsdfFontBaker.Describe(asset.Atlas)}");
+            EditorGUILayout.LabelField("Baked", $"{asset.CharacterCount} characters, {asset.GlyphCount} glyphs, atlas {MsdfFontBaker.Describe(asset.Atlas)}");
             EditorGUILayout.LabelField("Kerning", asset.HasKerning ? "Yes" : "None in the font file, or baked before it was supported");
+            EditorGUILayout.LabelField("Shaping", asset.CanShape ? "Ligatures, joined letters and marks, as the font says" : "None: bake again to shape text");
             using (new EditorGUI.DisabledScope(true))
                 EditorGUILayout.ObjectField("Atlas", asset.Atlas, typeof(Texture2D), false);
         }

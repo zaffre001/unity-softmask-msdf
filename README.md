@@ -5,13 +5,14 @@ Two small packages for Unity UI (uGUI). Use either one alone, or both together.
 | Package | What it does |
 |---|---|
 | [`com.zaffre001.softmask`](Packages/com.zaffre001.softmask) | Cuts UI to rounded rectangles, ellipses, holes or pictures, with smooth or blurred edges. Also draws liquid glass panels |
-| [`com.zaffre001.msdftext`](Packages/com.zaffre001.msdftext) | Draws text that stays sharp at any size, with rich text, kerning, outlines, shadows and moving light effects |
+| [`com.zaffre001.msdftext`](Packages/com.zaffre001.msdftext) | Draws text that stays sharp at any size, in Latin, Cyrillic, Greek, Arabic, Hebrew, Thai, Korean, Chinese and Japanese, with rich text, pictures, links, outlines, shadows and moving light effects |
 
 - **Cleaner text.** From 16 to 384 px, edges are about twice as close to the outline in the font file as with TextMeshPro at its default settings, and 2 to 10 times as close when the font is baked without compression, as titles should be. UI Text is even more exact at its own size, but blurs when it is scaled ([measurements](#compared-with-ui-text-and-textmeshpro)).
 - **One material, whatever the style.** Colors, outlines, shadows, glows and rich text are all in the vertices, so texts in different styles draw in one call.
 - **Soft masks included.** Install both packages and the text is masked like everything else. There is nothing to set up.
+- **Text of the world.** The OpenType tables of the font are read as the text is laid out: Arabic letters join, marks sit where the font puts them, and right to left text mixes with left to right text and numbers by the Unicode Bidirectional Algorithm. Ten sample lines in Arabic, Thai, Latin and Cyrillic come out glyph for glyph, and within one font unit of where macOS CoreText puts them ([more](#scripts-of-the-world)).
 
-TextMeshPro takes less GPU time, and it has sprites, links and style sheets. Choose it if you need those.
+TextMeshPro takes less GPU time. It has an input field, auto-sizing, ellipses and pages, and more tags, such as `<sup>`, `<mark>` and `<font>`. Choose it if you need those.
 
 [한국어](README.ko.md)
 
@@ -101,7 +102,8 @@ text.FontSize = 96f;
 text.OutlineWidth = 6f;
 text.OutlineColor = Color.black;
 text.SetShadow(Color.red, new Vector2(0f, -8f), 4f);   // color, offset, blur
-text.LineBreak = MsdfLineBreak.Character;              // also break between Korean, Chinese and Japanese characters
+text.LineBreak = MsdfLineBreak.Character;              // also break between Korean characters
+text.Direction = MsdfDirection.Auto;                   // right to left if the paragraph starts with Arabic or Hebrew
 ```
 
 - Color, outline, shadow, effect and rich text are in the vertices. Texts with the same font share one material, however they are styled.
@@ -119,10 +121,41 @@ text.LineBreak = MsdfLineBreak.Character;              // also break between Kor
 | `<size=48>` `<size=+8>` `<size=150%>` | Font size in canvas pixels, a change, or a part of the size of the component |
 | `<br>` | Line break |
 | `<noparse>` | Shows tags as plain text |
+| `<sprite=coin>` `<sprite=3>` `<sprite name="coin" tint=1>` | A picture from the sprite sheet of the text |
+| `<link=id>` | A part that can be clicked |
+| `<style=Title>` | The tags of a style in the style sheet |
 
 - Anything else in angle brackets is shown as it is. Set `RichText` to false for text that players type.
 - Bold and italic are made from the one baked font: the letters grow or lean.
-- Kerning is read from the font file (GPOS or the older kern table) when you bake. Font assets baked with 0.1.0 have none until you bake them again.
+- Kerning comes from the font file: the GPOS table, read as the text is laid out, or the older kern table, read when you bake.
+
+### Scripts of the world
+
+![Arabic with vowel marks, Arabic with numbers and brackets, a Hebrew word in an English line, Thai, Cyrillic and Greek, and Japanese that wraps without putting a full stop at the start of a line](docs/world.png)
+
+- **Shaping.** The font asset keeps the GSUB, GPOS and GDEF tables of the font file, and the text reads them when it is laid out: the forms of Arabic letters (`isol` `fina` `medi` `init`), the ligatures a script needs (`rlig`, `ccmp`, `locl`, `calt`), the optional ones (`liga`, `clig`, off with `Ligatures`), kerning (`kern`, `dist`) and marks (`mark`, `mkmk`, `abvm`, `blwm`). The baker adds the glyphs that the font makes of the characters you chose: Noto Sans Arabic, baked with 263 characters, holds 186 more glyphs that the font makes of them.
+- **Right to left.** Paragraphs that start with Arabic or Hebrew run from the right, or set `Direction`. Numbers, brackets, embeddings and isolates (U+202A to U+202E, U+2066 to U+2069) follow the Unicode Bidirectional Algorithm, and brackets are mirrored. Alignment stays on the screen: `MiddleLeft` is at the left in any direction.
+- **Line breaks.** At spaces, between Chinese and Japanese characters, and at U+200B. Punctuation such as 。 and 」 never starts a line, and ( never ends one. Korean words stay whole, unless `LineBreak` is `Character`. Thai has no spaces between words and no dictionary here: put U+200B between them. A word longer than the line breaks between characters, never between a letter and its marks.
+- **Character sets.** Latin, Cyrillic, Greek, Arabic, Hebrew, Thai, Kana, Punctuation, and the two Korean sets. Chinese characters are too many for one set: add the ones you use as more characters, or leave them to the fallback.
+- **The fallback.** Characters that were not baked come from the fonts of the device, also for right to left text. Arabic from there takes the presentation forms of the font, so its letters join, but it has no other ligatures, and its marks are only centered on their letters.
+
+Font assets baked before 0.3 still draw text, but they do not shape it. Bake them again.
+
+### Pictures, links and style sheets
+
+![Coins, gems and hearts in a line of numbers, stars that take the color of the text, two links, damage numbers from a style sheet and a card that uses all of it](docs/inline.png)
+
+```csharp
+text.Sprites = sheet;                                   // an MSDF Sprite Sheet: sprites of one texture
+text.StyleSheet = styles;                               // or MsdfStyleSheet.Default for every text
+text.Text = "Deals <style=Damage>120</style> damage. Costs <sprite=coin> 400. See <link=burn>Burn</link>.";
+text.GetComponent<MsdfLinks>().Clicked.AddListener(id => Open(id));
+```
+
+- A sprite is as tall as the text and sits where capital letters do. **Scale** and **Middle** of the sheet move it. It keeps its colors, or takes the color of the text with `tint=1`.
+- The material of a font reads the texture of a sheet too, so the pictures go in the batch of the text. Each font and sheet makes one material.
+- **MsdfLinks** calls `Clicked` with the id of the link under a click. Clicks elsewhere go on to the parents, so a text in a button is still the button. `TryGetLink` finds the link under any point.
+- A style is opening tags and closing tags. Left empty, the closing tags are those of the opening ones. Styles can use other styles. After you change `MsdfStyleSheet.Default` or a sheet while texts are shown, call `SetAllDirty` on them.
 
 ### Glow and fill effects
 
@@ -165,8 +198,8 @@ The other options are listed in [`MsdfFontBaker.cs`](Packages/com.zaffre001.msdf
 
 ### Limits
 
-- No ligatures, contextual kerning or right-to-left layout. Rich text has no sprites or links.
-- No color emoji.
+- Scripts that reorder or split their letters, such as Devanagari, Bengali, Tamil, Khmer and Myanmar, are not shaped. Neither is cursive attachment, which Nastaliq Urdu needs.
+- No vertical text and no color emoji. Thai and Lao do not break between words without U+200B.
 - Variable fonts are baked in their default shape. CFF2 and bitmap fonts cannot be baked.
 
 ## Compared with UI Text and TextMeshPro
@@ -192,9 +225,11 @@ Above about 150 px the compressed atlas looks worse than TextMeshPro in spite of
 
 | | UI Text | TextMeshPro | MSDF Text |
 |---|---|---|---|
-| 12 characters | 6.8 | 10.6 | 7.9 |
-| 102 characters, wrapped | 34 | 88 | 45 |
-| The same with an outline | 236 | 88 | 82 |
+| 12 characters | 6.6 | 10.5 | 7.5 |
+| 102 characters, wrapped | 33 | 87 | 45 |
+| The same with an outline | 239 | 87 | 78 |
+
+The demo font has no layout features to apply. Fonts that have them take longer: 102 characters of English take 71 µs in Inter (kerning and contextual forms), and 97 characters of Arabic 98 µs in Noto Sans Arabic (joining, ligatures, right to left). TextMeshPro and UI Text do neither.
 
 **Draw calls.** 40 labels in 10 outline styles: UI Text 1, TextMeshPro 10 (one material preset for each style), MSDF Text 1.
 
@@ -203,17 +238,17 @@ Above about 150 px the compressed atlas looks worse than TextMeshPro in spite of
 | | Plain | Outline |
 |---|---|---|
 | UI Text | 12 | 83 |
-| TextMeshPro, Mobile shader (default) | 10 | 14 |
-| TextMeshPro, Distance Field shader | 22 | 22 |
-| MSDF Text | 25 | 58 |
+| TextMeshPro, Mobile shader (default) | 11 | 14 |
+| TextMeshPro, Distance Field shader | 22 | 23 |
+| MSDF Text | 26 | 59 |
 
-The outlines are not equally wide, so compare them only roughly. Effects cost more: a fill takes 44 (aurora) or 55 µs (hologram), a 3 px glow 126 or 137 µs. TextMeshPro's own glow takes 35 µs. It has one still color and is drawn together with the letters, so it also falls on the letter before. Here the glow is a layer of its own under the whole text. A liquid glass panel that fills the screen takes 298 µs.
+The outlines are not equally wide, so compare them only roughly. Effects cost more: a fill takes 44 (aurora) or 56 µs (hologram), a 3 px glow 128 or 138 µs. TextMeshPro's own glow takes 35 µs. It has one still color and is drawn together with the letters, so it also falls on the letter before. Here the glow is a layer of its own under the whole text. A liquid glass panel that fills the screen takes 297 µs. Pictures in the text cost nothing for texts without them: only the material of a sprite sheet looks for them.
 
 The speeds are from a macOS player (Mono, release) on an M5 Max, each the median of six runs. Other programs were running at the same time. Phones have not been measured. To repeat this, import the TMP Essential Resources and use **Demo > Benchmark**.
 
 ## What has been tested
 
-Unity 6000.2.10f1 on macOS, with the Built-in pipeline and with URP 17.2. A macOS player builds and runs. The shaders also compile for Direct3D 11, Vulkan, OpenGL ES 3 and Metal on iOS, but have not been run there. Kerning matches CoreText for every pair of ASCII characters in five fonts (contextual forms off). HDRP and XR have not been tested.
+Unity 6000.2.10f1 on macOS, with the Built-in pipeline and with URP 17.2. A macOS player builds and runs. The shaders also compile for Direct3D 11, Vulkan, OpenGL ES 3 and Metal on iOS, but have not been run there. Kerning matches CoreText for every pair of ASCII characters in five fonts. Shaping matches CoreText glyph for glyph in ten lines of Arabic, Thai, Latin and Cyrillic in Noto Sans Arabic, Noto Sans Thai and Inter. The bidirectional algorithm is checked with examples, not with the conformance tests of Unicode. HDRP and XR have not been tested.
 
 ## Development
 
@@ -225,4 +260,4 @@ This repository is a Unity project with both packages inside. Open it in Unity t
 
 ## License
 
-[MIT](LICENSE). The distance field generator is a C# port of [msdfgen](https://github.com/chlumsky/msdfgen) by Viktor Chlumsky, also MIT ([notice](Packages/com.zaffre001.msdftext/Third%20Party%20Notices.md)). The demo fonts are under the SIL Open Font License and are not part of the packages: LevelUp by Hada Type Foundry ([license](Assets/Demo/Fonts/LevelUp-LICENSE.txt)) and Inter by The Inter Project Authors ([license](Assets/Demo/Fonts/Inter-LICENSE.txt)).
+[MIT](LICENSE). The distance field generator is a C# port of [msdfgen](https://github.com/chlumsky/msdfgen) by Viktor Chlumsky, also MIT ([notice](Packages/com.zaffre001.msdftext/Third%20Party%20Notices.md)). The demo fonts are under the SIL Open Font License and are not part of the packages: LevelUp by Hada Type Foundry ([license](Assets/Demo/Fonts/LevelUp-LICENSE.txt)), Inter by The Inter Project Authors ([license](Assets/Demo/Fonts/Inter-LICENSE.txt)), and Noto Sans Arabic and Noto Sans Thai by The Noto Project Authors ([Arabic](Assets/Demo/Fonts/NotoSansArabic-LICENSE.txt), [Thai](Assets/Demo/Fonts/NotoSansThai-LICENSE.txt)). Tables of the bidirectional algorithm and of Arabic letters come from the Unicode Character Database ([notice](Packages/com.zaffre001.msdftext/Third%20Party%20Notices.md)).

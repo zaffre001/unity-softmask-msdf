@@ -122,6 +122,8 @@ namespace Demo
             var benchmark = new GameObject("Benchmark").AddComponent<SpeedBenchmark>();
             benchmark.Font = AssetDatabase.LoadAssetAtPath<Font>(FontFile);
             benchmark.Msdf = AssetDatabase.LoadAssetAtPath<MsdfFont>(BodyAsset);
+            benchmark.Latin = AssetDatabase.LoadAssetAtPath<MsdfFont>("Assets/Demo/Fonts/Inter World.asset");
+            benchmark.Arabic = AssetDatabase.LoadAssetAtPath<MsdfFont>("Assets/Demo/Fonts/Noto Sans Arabic.asset");
             Directory.CreateDirectory(Folder);
             // Assets, so that the build keeps the shader with and without its glow
             Material Tmp(string name, bool glow)

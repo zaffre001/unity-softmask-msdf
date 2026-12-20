@@ -1,0 +1,6326 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &-6448282448766846310
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Noto Sans Arabic
+  m_Shader: {fileID: 4800000, guid: ae1038467ae744206a8124b30769ff43, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: ac0949533be454ae1a863ccd0f8a47e3, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MsdfSpriteTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SoftMaskTex0:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SoftMaskTex1:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _ColorMask: 15
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _UseUIAlphaClip: 0
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _MsdfInfo: {r: 896, g: 832, b: 10, a: 1}
+    - _SoftMaskSlots: {r: 0, g: 0, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3fc2dc0953c642cb84fc5b5ba40b6ae, type: 3}
+  m_Name: Noto Sans Arabic
+  m_EditorClassIdentifier: Zaffre.MsdfText::Zaffre.UI.MsdfFont
+  bake:
+    fontGuid: be2db385aa5ae4866aedac403b77154f
+    emSize: 52
+    range: 10
+    charset: 257
+    extra: 
+    compress: 1
+  fallback: {fileID: 12800000, guid: 446e999af8df2435bbe5337912d239c4, type: 3}
+  atlas: {fileID: 2800000, guid: ac0949533be454ae1a863ccd0f8a47e3, type: 3}
+  material: {fileID: -6448282448766846310}
+  emSize: 52
+  range: 10
+  ascender: 1.374
+  descender: -0.738
+  lineHeight: 2.112
+  glyphs:
+  - Id: 3
+    Advance: 0.26
+    Plane:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    Uv:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - Id: 4
+    Advance: 0.411
+    Plane:
+      serializedVersion: 2
+      x: -0.082346156
+      y: -0.15919231
+      width: 0.5576923
+      height: 0.61538464
+    Uv:
+      serializedVersion: 2
+      x: 0.7248884
+      y: 0.8094952
+      width: 0.03236607
+      height: 0.03846154
+  - Id: 5
+    Advance: 0.411
+    Plane:
+      serializedVersion: 2
+      x: -0.082346156
+      y: -0.008192307
+      width: 0.5576923
+      height: 0.61538464
+    Uv:
+      serializedVersion: 2
+      x: 0.7583705
+      y: 0.8094952
+      width: 0.03236607
+      height: 0.03846154
+  - Id: 8
+    Advance: 0.238
+    Plane:
+      serializedVersion: 2
+      x: -0.031346153
+      y: -0.10453846
+      width: 0.30769232
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.5083705
+      y: 0.48858172
+      width: 0.017857144
+      height: 0.057692308
+  - Id: 9
+    Advance: 0.291
+    Plane:
+      serializedVersion: 2
+      x: -0.02426923
+      y: -0.10703846
+      width: 0.46153846
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.38002232
+      y: 0.48858172
+      width: 0.026785715
+      height: 0.057692308
+  - Id: 10
+    Advance: 0.363
+    Plane:
+      serializedVersion: 2
+      x: -0.059846155
+      y: 0.16638462
+      width: 0.5576923
+      height: 0.5192308
+    Uv:
+      serializedVersion: 2
+      x: 0.44140625
+      y: 0.8876202
+      width: 0.03236607
+      height: 0.032451924
+  - Id: 11
+    Advance: 0.379
+    Plane:
+      serializedVersion: 2
+      x: -0.06046154
+      y: 0.029192308
+      width: 0.5769231
+      height: 0.63461536
+    Uv:
+      serializedVersion: 2
+      x: 0.1858259
+      y: 0.8094952
+      width: 0.03348214
+      height: 0.03966346
+  - Id: 12
+    Advance: 0.235
+    Plane:
+      serializedVersion: 2
+      x: -0.032846153
+      y: -0.10107692
+      width: 0.30769232
+      height: 0.84615386
+    Uv:
+      serializedVersion: 2
+      x: 0.89341515
+      y: 0.6051683
+      width: 0.017857144
+      height: 0.052884616
+  - Id: 13
+    Advance: 0.289
+    Plane:
+      serializedVersion: 2
+      x: -0.02526923
+      y: -0.10357692
+      width: 0.46153846
+      height: 0.84615386
+    Uv:
+      serializedVersion: 2
+      x: 0.8655134
+      y: 0.6051683
+      width: 0.026785715
+      height: 0.052884616
+  - Id: 14
+    Advance: 0.993
+    Plane:
+      serializedVersion: 2
+      x: -0.07119231
+      y: -0.1263077
+      width: 1.1153846
+      height: 0.63461536
+    Uv:
+      serializedVersion: 2
+      x: 0.07868303
+      y: 0.8094952
+      width: 0.06473214
+      height: 0.03966346
+  - Id: 15
+    Advance: 1.093
+    Plane:
+      serializedVersion: 2
+      x: -0.067346156
+      y: -0.11984615
+      width: 1.3076923
+      height: 0.5576923
+    Uv:
+      serializedVersion: 2
+      x: 0.515067
+      y: 0.8503606
+      width: 0.07589286
+      height: 0.034855768
+  - Id: 16
+    Advance: 0.343
+    Plane:
+      serializedVersion: 2
+      x: -0.101576924
+      y: -0.10138462
+      width: 0.59615386
+      height: 0.48076922
+    Uv:
+      serializedVersion: 2
+      x: 0.66127235
+      y: 0.8876202
+      width: 0.034598213
+      height: 0.030048076
+  - Id: 18
+    Advance: 0.373
+    Plane:
+      serializedVersion: 2
+      x: -0.09619231
+      y: -0.10138462
+      width: 0.61538464
+      height: 0.48076922
+    Uv:
+      serializedVersion: 2
+      x: 0.5876116
+      y: 0.8876202
+      width: 0.035714287
+      height: 0.030048076
+  - Id: 19
+    Advance: 0.269
+    Plane:
+      serializedVersion: 2
+      x: -0.10203846
+      y: -0.10869231
+      width: 0.42307693
+      height: 0.61538464
+    Uv:
+      serializedVersion: 2
+      x: 0.8186384
+      y: 0.8094952
+      width: 0.02455357
+      height: 0.03846154
+  - Id: 21
+    Advance: 0.299
+    Plane:
+      serializedVersion: 2
+      x: -0.101653844
+      y: -0.10869231
+      width: 0.44230768
+      height: 0.61538464
+    Uv:
+      serializedVersion: 2
+      x: 0.79185265
+      y: 0.8094952
+      width: 0.025669644
+      height: 0.03846154
+  - Id: 22
+    Advance: 0.639
+    Plane:
+      serializedVersion: 2
+      x: -0.08973077
+      y: -0.49861538
+      width: 0.78846157
+      height: 1.0192307
+    Uv:
+      serializedVersion: 2
+      x: 0.734933
+      y: 0.23978366
+      width: 0.04575893
+      height: 0.06370192
+  - Id: 23
+    Advance: 0.659
+    Plane:
+      serializedVersion: 2
+      x: -0.089346156
+      y: -0.49861538
+      width: 0.8076923
+      height: 1.0192307
+    Uv:
+      serializedVersion: 2
+      x: 0.54296875
+      y: 0.23978366
+      width: 0.046875
+      height: 0.06370192
+  - Id: 24
+    Advance: 0.649
+    Plane:
+      serializedVersion: 2
+      x: -0.08780769
+      y: -0.49861538
+      width: 0.88461536
+      height: 1.0192307
+    Uv:
+      serializedVersion: 2
+      x: 0.49051338
+      y: 0.23978366
+      width: 0.051339287
+      height: 0.06370192
+  - Id: 25
+    Advance: 0.719
+    Plane:
+      serializedVersion: 2
+      x: -0.09126923
+      y: -0.49861538
+      width: 0.96153843
+      height: 1.0192307
+    Uv:
+      serializedVersion: 2
+      x: 0.43359375
+      y: 0.23978366
+      width: 0.05580357
+      height: 0.06370192
+  - Id: 26
+    Advance: 0.637
+    Plane:
+      serializedVersion: 2
+      x: -0.09880769
+      y: -0.10534615
+      width: 0.88461536
+      height: 0.5576923
+    Uv:
+      serializedVersion: 2
+      x: 0.7204241
+      y: 0.8503606
+      width: 0.051339287
+      height: 0.034855768
+  - Id: 27
+    Advance: 0.589
+    Plane:
+      serializedVersion: 2
+      x: -0.1005
+      y: -0.10534615
+      width: 0.75
+      height: 0.5576923
+    Uv:
+      serializedVersion: 2
+      x: 0.8208705
+      y: 0.8503606
+      width: 0.043526787
+      height: 0.034855768
+  - Id: 28
+    Advance: 0.477
+    Plane:
+      serializedVersion: 2
+      x: -0.064576924
+      y: -0.105038464
+      width: 0.59615386
+      height: 0.6730769
+    Uv:
+      serializedVersion: 2
+      x: 0.37667412
+      y: 0.76382214
+      width: 0.034598213
+      height: 0.042067308
+  - Id: 29
+    Advance: 0.532
+    Plane:
+      serializedVersion: 2
+      x: -0.0665
+      y: -0.105038464
+      width: 0.75
+      height: 0.6730769
+    Uv:
+      serializedVersion: 2
+      x: 0.33203125
+      y: 0.76382214
+      width: 0.043526787
+      height: 0.042067308
+  - Id: 30
+    Advance: 0.367
+    Plane:
+      serializedVersion: 2
+      x: -0.12161539
+      y: -0.33011538
+      width: 0.5192308
+      height: 0.7692308
+    Uv:
+      serializedVersion: 2
+      x: 0.5094866
+      y: 0.7145433
+      width: 0.03013393
+      height: 0.048076924
+  - Id: 31
+    Advance: 0.396
+    Plane:
+      serializedVersion: 2
+      x: -0.12603846
+      y: -0.3311154
+      width: 0.6730769
+      height: 0.7692308
+    Uv:
+      serializedVersion: 2
+      x: 0.30189732
+      y: 0.7145433
+      width: 0.0390625
+      height: 0.048076924
+  - Id: 34
+    Advance: 1.209
+    Plane:
+      serializedVersion: 2
+      x: -0.06896154
+      y: -0.33757693
+      width: 1.3269231
+      height: 0.84615386
+    Uv:
+      serializedVersion: 2
+      x: 0.32198662
+      y: 0.6051683
+      width: 0.077008925
+      height: 0.052884616
+  - Id: 35
+    Advance: 1.269
+    Plane:
+      serializedVersion: 2
+      x: -0.0755
+      y: -0.33773077
+      width: 1.5
+      height: 0.78846157
+    Uv:
+      serializedVersion: 2
+      x: 0.68470985
+      y: 0.66165864
+      width: 0.087053575
+      height: 0.049278848
+  - Id: 36
+    Advance: 0.85
+    Plane:
+      serializedVersion: 2
+      x: -0.098076925
+      y: -0.10884615
+      width: 1.0961539
+      height: 0.5576923
+    Uv:
+      serializedVersion: 2
+      x: 0.5920759
+      y: 0.8503606
+      width: 0.063616075
+      height: 0.034855768
+  - Id: 37
+    Advance: 0.784
+    Plane:
+      serializedVersion: 2
+      x: -0.10415385
+      y: -0.10869231
+      width: 0.9423077
+      height: 0.61538464
+    Uv:
+      serializedVersion: 2
+      x: 0.578683
+      y: 0.8094952
+      width: 0.0546875
+      height: 0.03846154
+  - Id: 38
+    Advance: 1.306
+    Plane:
+      serializedVersion: 2
+      x: -0.07565384
+      y: -0.33284616
+      width: 1.4423077
+      height: 0.8076923
+    Uv:
+      serializedVersion: 2
+      x: 0.29854912
+      y: 0.66165864
+      width: 0.08370536
+      height: 0.050480768
+  - Id: 39
+    Advance: 1.352
+    Plane:
+      serializedVersion: 2
+      x: -0.07246154
+      y: -0.33284616
+      width: 1.5769231
+      height: 0.8076923
+    Uv:
+      serializedVersion: 2
+      x: 0.20591518
+      y: 0.66165864
+      width: 0.09151786
+      height: 0.050480768
+  - Id: 40
+    Advance: 0.949
+    Plane:
+      serializedVersion: 2
+      x: -0.09665385
+      y: -0.12257692
+      width: 1.1923077
+      height: 0.59615386
+    Uv:
+      serializedVersion: 2
+      x: 0.844308
+      y: 0.8094952
+      width: 0.069196425
+      height: 0.037259616
+  - Id: 41
+    Advance: 0.903
+    Plane:
+      serializedVersion: 2
+      x: -0.099846154
+      y: -0.12257692
+      width: 1.0576923
+      height: 0.59615386
+    Uv:
+      serializedVersion: 2
+      x: 0.9146205
+      y: 0.8094952
+      width: 0.06138393
+      height: 0.037259616
+  - Id: 42
+    Advance: 0.788
+    Plane:
+      serializedVersion: 2
+      x: -0.08003846
+      y: -0.11103846
+      width: 0.9230769
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.36662945
+      y: 0.4296875
+      width: 0.05357143
+      height: 0.057692308
+  - Id: 43
+    Advance: 0.831
+    Plane:
+      serializedVersion: 2
+      x: -0.078346156
+      y: -0.11103846
+      width: 1.0576923
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.06640625
+      y: 0.4296875
+      width: 0.06138393
+      height: 0.057692308
+  - Id: 44
+    Advance: 0.71
+    Plane:
+      serializedVersion: 2
+      x: -0.10076923
+      y: -0.10703846
+      width: 0.96153843
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.25390625
+      y: 0.4296875
+      width: 0.05580357
+      height: 0.057692308
+  - Id: 45
+    Advance: 0.677
+    Plane:
+      serializedVersion: 2
+      x: -0.09746154
+      y: -0.10703846
+      width: 0.8269231
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.5853795
+      y: 0.4296875
+      width: 0.04799107
+      height: 0.057692308
+  - Id: 46
+    Advance: 0.507
+    Plane:
+      serializedVersion: 2
+      x: -0.091115385
+      y: -0.49557692
+      width: 0.7692308
+      height: 1.0961539
+    Uv:
+      serializedVersion: 2
+      x: 0.080915175
+      y: 0.1688702
+      width: 0.04464286
+      height: 0.068509616
+  - Id: 47
+    Advance: 0.531
+    Plane:
+      serializedVersion: 2
+      x: -0.08911538
+      y: -0.4915
+      width: 0.7692308
+      height: 1
+    Uv:
+      serializedVersion: 2
+      x: 0.04854911
+      y: 0.30588943
+      width: 0.04464286
+      height: 0.0625
+  - Id: 48
+    Advance: 0.521
+    Plane:
+      serializedVersion: 2
+      x: -0.09911539
+      y: -0.10469231
+      width: 0.7692308
+      height: 0.61538464
+    Uv:
+      serializedVersion: 2
+      x: 0.6344866
+      y: 0.8094952
+      width: 0.04464286
+      height: 0.03846154
+  - Id: 49
+    Advance: 0.503
+    Plane:
+      serializedVersion: 2
+      x: -0.10003846
+      y: -0.10992308
+      width: 0.6730769
+      height: 0.65384614
+    Uv:
+      serializedVersion: 2
+      x: 0.688058
+      y: 0.76382214
+      width: 0.0390625
+      height: 0.040865384
+  - Id: 50
+    Advance: 0.983
+    Plane:
+      serializedVersion: 2
+      x: -0.07369231
+      y: -0.12538461
+      width: 1.1153846
+      height: 0.7307692
+    Uv:
+      serializedVersion: 2
+      x: 0.608817
+      y: 0.7145433
+      width: 0.06473214
+      height: 0.045673076
+  - Id: 51
+    Advance: 1.098
+    Plane:
+      serializedVersion: 2
+      x: -0.07446154
+      y: -0.12030769
+      width: 1.3269231
+      height: 0.63461536
+    Uv:
+      serializedVersion: 2
+      x: 0.00055803574
+      y: 0.8094952
+      width: 0.077008925
+      height: 0.03966346
+  - Id: 52
+    Advance: 0.495
+    Plane:
+      serializedVersion: 2
+      x: -0.1025
+      y: -0.102692306
+      width: 0.75
+      height: 0.61538464
+    Uv:
+      serializedVersion: 2
+      x: 0.6802455
+      y: 0.8094952
+      width: 0.043526787
+      height: 0.03846154
+  - Id: 53
+    Advance: 0.447
+    Plane:
+      serializedVersion: 2
+      x: -0.09707692
+      y: -0.10776923
+      width: 0.59615386
+      height: 0.71153843
+    Uv:
+      serializedVersion: 2
+      x: 0.18805803
+      y: 0.76382214
+      width: 0.034598213
+      height: 0.044471152
+  - Id: 54
+    Advance: 0.774
+    Plane:
+      serializedVersion: 2
+      x: -0.07242308
+      y: -0.28984615
+      width: 0.90384614
+      height: 0.8076923
+    Uv:
+      serializedVersion: 2
+      x: 0.5954241
+      y: 0.66165864
+      width: 0.05245536
+      height: 0.050480768
+  - Id: 55
+    Advance: 0.808
+    Plane:
+      serializedVersion: 2
+      x: -0.07523077
+      y: -0.37434617
+      width: 1.0384616
+      height: 0.8076923
+    Uv:
+      serializedVersion: 2
+      x: 0.53404015
+      y: 0.66165864
+      width: 0.06026786
+      height: 0.050480768
+  - Id: 58
+    Advance: 0.882
+    Plane:
+      serializedVersion: 2
+      x: -0.07438235
+      y: -0.124653846
+      width: 1
+      height: 0.9423077
+    Uv:
+      serializedVersion: 2
+      x: 0.06417411
+      y: 0.36959136
+      width: 0.058035713
+      height: 0.058894232
+  - Id: 59
+    Advance: 0.922
+    Plane:
+      serializedVersion: 2
+      x: -0.06630769
+      y: -0.124653846
+      width: 1.1346154
+      height: 0.9423077
+    Uv:
+      serializedVersion: 2
+      x: 0.80078125
+      y: 0.30588943
+      width: 0.06584822
+      height: 0.058894232
+  - Id: 60
+    Advance: 0.508
+    Plane:
+      serializedVersion: 2
+      x: -0.105615385
+      y: -0.11053846
+      width: 0.7692308
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.73046875
+      y: 0.4296875
+      width: 0.04464286
+      height: 0.057692308
+  - Id: 61
+    Advance: 0.412
+    Plane:
+      serializedVersion: 2
+      x: -0.09669231
+      y: -0.11053846
+      width: 0.61538464
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.23939732
+      y: 0.48858172
+      width: 0.035714287
+      height: 0.057692308
+  - Id: 62
+    Advance: 0.877
+    Plane:
+      serializedVersion: 2
+      x: -0.070346154
+      y: -0.11853846
+      width: 1.0576923
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.12890625
+      y: 0.4296875
+      width: 0.06138393
+      height: 0.057692308
+  - Id: 63
+    Advance: 0.975
+    Plane:
+      serializedVersion: 2
+      x: -0.068653844
+      y: -0.11853846
+      width: 1.1923077
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.7405134
+      y: 0.36959136
+      width: 0.069196425
+      height: 0.057692308
+  - Id: 64
+    Advance: 1.018
+    Plane:
+      serializedVersion: 2
+      x: -0.046192307
+      y: -0.11623077
+      width: 1.1153846
+      height: 0.78846157
+    Uv:
+      serializedVersion: 2
+      x: 0.84877235
+      y: 0.66165864
+      width: 0.06473214
+      height: 0.049278848
+  - Id: 65
+    Advance: 1.091
+    Plane:
+      serializedVersion: 2
+      x: -0.04623077
+      y: -0.11623077
+      width: 1.2884616
+      height: 0.78846157
+    Uv:
+      serializedVersion: 2
+      x: 0.7728795
+      y: 0.66165864
+      width: 0.07477678
+      height: 0.049278848
+  - Id: 66
+    Advance: 0.838
+    Plane:
+      serializedVersion: 2
+      x: -0.10407692
+      y: -0.101615384
+      width: 1.0961539
+      height: 0.7692308
+    Uv:
+      serializedVersion: 2
+      x: 0.00055803574
+      y: 0.7145433
+      width: 0.063616075
+      height: 0.048076924
+  - Id: 67
+    Advance: 0.763
+    Plane:
+      serializedVersion: 2
+      x: -0.105038464
+      y: -0.101615384
+      width: 0.9230769
+      height: 0.7692308
+    Uv:
+      serializedVersion: 2
+      x: 0.12332589
+      y: 0.7145433
+      width: 0.05357143
+      height: 0.048076924
+  - Id: 68
+    Advance: 0.695
+    Plane:
+      serializedVersion: 2
+      x: -0.073573425
+      y: -0.33592308
+      width: 0.8076923
+      height: 1.1538461
+    Uv:
+      serializedVersion: 2
+      x: 0.40234375
+      y: 0.094350964
+      width: 0.046875
+      height: 0.072115384
+  - Id: 69
+    Advance: 0.73
+    Plane:
+      serializedVersion: 2
+      x: -0.06615385
+      y: -0.33592308
+      width: 0.9423077
+      height: 1.1538461
+    Uv:
+      serializedVersion: 2
+      x: 0.29185268
+      y: 0.094350964
+      width: 0.0546875
+      height: 0.072115384
+  - Id: 70
+    Advance: 0.3
+    Plane:
+      serializedVersion: 2
+      x: -0.103846155
+      y: -0.10703846
+      width: 0.5576923
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.34654018
+      y: 0.48858172
+      width: 0.03236607
+      height: 0.057692308
+  - Id: 71
+    Advance: 0.22
+    Plane:
+      serializedVersion: 2
+      x: -0.43384615
+      y: -0.10703846
+      width: 0.8076923
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.6344866
+      y: 0.4296875
+      width: 0.046875
+      height: 0.057692308
+  - Id: 72
+    Advance: 0.26
+    Plane:
+      serializedVersion: 2
+      x: -0.10213275
+      y: -0.10703846
+      width: 0.40384614
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.46372768
+      y: 0.48858172
+      width: 0.0234375
+      height: 0.057692308
+  - Id: 73
+    Advance: 0.219
+    Plane:
+      serializedVersion: 2
+      x: -0.34507692
+      y: -0.10453846
+      width: 0.59615386
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.27622768
+      y: 0.48858172
+      width: 0.034598213
+      height: 0.057692308
+  - Id: 74
+    Advance: 0.484
+    Plane:
+      serializedVersion: 2
+      x: -0.085307695
+      y: -0.49588463
+      width: 0.63461536
+      height: 0.9807692
+    Uv:
+      serializedVersion: 2
+      x: 0.1657366
+      y: 0.30588943
+      width: 0.03683036
+      height: 0.061298076
+  - Id: 75
+    Advance: 0.904
+    Plane:
+      serializedVersion: 2
+      x: -0.038384616
+      y: -0.11396154
+      width: 0.9807692
+      height: 0.5769231
+    Uv:
+      serializedVersion: 2
+      x: 0.06863839
+      y: 0.8503606
+      width: 0.05691964
+      height: 0.036057692
+  - Id: 76
+    Advance: 0.964
+    Plane:
+      serializedVersion: 2
+      x: -0.039923076
+      y: -0.11696154
+      width: 1.1538461
+      height: 0.5769231
+    Uv:
+      serializedVersion: 2
+      x: 0.00055803574
+      y: 0.8503606
+      width: 0.06696428
+      height: 0.036057692
+  - Id: 77
+    Advance: 0.562
+    Plane:
+      serializedVersion: 2
+      x: -0.092846155
+      y: -0.49626923
+      width: 0.8076923
+      height: 0.96153843
+    Uv:
+      serializedVersion: 2
+      x: 0.51283485
+      y: 0.30588943
+      width: 0.046875
+      height: 0.060096152
+  - Id: 78
+    Advance: 0.578
+    Plane:
+      serializedVersion: 2
+      x: -0.09946154
+      y: -0.11696154
+      width: 0.8269231
+      height: 0.5769231
+    Uv:
+      serializedVersion: 2
+      x: 0.1266741
+      y: 0.8503606
+      width: 0.04799107
+      height: 0.036057692
+  - Id: 79
+    Advance: 0.525
+    Plane:
+      serializedVersion: 2
+      x: -0.10403846
+      y: -0.10234615
+      width: 0.6730769
+      height: 0.5576923
+    Uv:
+      serializedVersion: 2
+      x: 0.8655134
+      y: 0.8503606
+      width: 0.0390625
+      height: 0.034855768
+  - Id: 80
+    Advance: 0.685
+    Plane:
+      serializedVersion: 2
+      x: -0.07134616
+      y: -0.331
+      width: 0.8076923
+      height: 0.75
+    Uv:
+      serializedVersion: 2
+      x: 0.5608259
+      y: 0.7145433
+      width: 0.046875
+      height: 0.046875
+  - Id: 83
+    Advance: 0.73
+    Plane:
+      serializedVersion: 2
+      x: -0.06615385
+      y: -0.32976922
+      width: 0.9423077
+      height: 0.71153843
+    Uv:
+      serializedVersion: 2
+      x: 0.85435265
+      y: 0.7145433
+      width: 0.0546875
+      height: 0.044471152
+  - Id: 84
+    Advance: 0.672
+    Plane:
+      serializedVersion: 2
+      x: -0.08284616
+      y: -0.11026923
+      width: 0.8076923
+      height: 0.71153843
+    Uv:
+      serializedVersion: 2
+      x: 0.00055803574
+      y: 0.76382214
+      width: 0.046875
+      height: 0.044471152
+  - Id: 85
+    Advance: 0.486
+    Plane:
+      serializedVersion: 2
+      x: -0.07276923
+      y: -0.10988461
+      width: 0.71153843
+      height: 0.7307692
+    Uv:
+      serializedVersion: 2
+      x: 0.7405134
+      y: 0.7145433
+      width: 0.04129464
+      height: 0.045673076
+  - Id: 86
+    Advance: 0.507
+    Plane:
+      serializedVersion: 2
+      x: -0.0965
+      y: -0.31396154
+      width: 0.75
+      height: 0.8269231
+    Uv:
+      serializedVersion: 2
+      x: 0.11662947
+      y: 0.66165864
+      width: 0.043526787
+      height: 0.051682692
+  - Id: 87
+    Advance: 0.574
+    Plane:
+      serializedVersion: 2
+      x: -0.10088462
+      y: -0.11026923
+      width: 0.7307692
+      height: 0.71153843
+    Uv:
+      serializedVersion: 2
+      x: 0.14453125
+      y: 0.76382214
+      width: 0.042410713
+      height: 0.044471152
+  - Id: 88
+    Advance: 0.405
+    Plane:
+      serializedVersion: 2
+      x: -0.06673077
+      y: -0.10103846
+      width: 0.53846157
+      height: 0.6730769
+    Uv:
+      serializedVersion: 2
+      x: 0.41238838
+      y: 0.76382214
+      width: 0.03125
+      height: 0.042067308
+  - Id: 89
+    Advance: 0.479
+    Plane:
+      serializedVersion: 2
+      x: -0.081269234
+      y: -0.10773077
+      width: 0.71153843
+      height: 0.53846157
+    Uv:
+      serializedVersion: 2
+      x: 0.29743305
+      y: 0.8876202
+      width: 0.04129464
+      height: 0.033653848
+  - Id: 90
+    Advance: 0.438
+    Plane:
+      serializedVersion: 2
+      x: -0.102153845
+      y: -0.3738077
+      width: 0.6923077
+      height: 0.63461536
+    Uv:
+      serializedVersion: 2
+      x: 0.14453125
+      y: 0.8094952
+      width: 0.04017857
+      height: 0.03966346
+  - Id: 91
+    Advance: 0.269
+    Plane:
+      serializedVersion: 2
+      x: -0.10203846
+      y: -0.28673077
+      width: 0.42307693
+      height: 0.78846157
+    Uv:
+      serializedVersion: 2
+      x: 0.94810265
+      y: 0.66165864
+      width: 0.02455357
+      height: 0.049278848
+  - Id: 92
+    Advance: 0.405
+    Plane:
+      serializedVersion: 2
+      x: -0.06673077
+      y: -0.10103846
+      width: 0.53846157
+      height: 0.6730769
+    Uv:
+      serializedVersion: 2
+      x: 0.44475445
+      y: 0.76382214
+      width: 0.03125
+      height: 0.042067308
+  - Id: 93
+    Advance: 0.672
+    Plane:
+      serializedVersion: 2
+      x: -0.08284616
+      y: -0.11026923
+      width: 0.8076923
+      height: 0.71153843
+    Uv:
+      serializedVersion: 2
+      x: 0.04854911
+      y: 0.76382214
+      width: 0.046875
+      height: 0.044471152
+  - Id: 94
+    Advance: 0.614
+    Plane:
+      serializedVersion: 2
+      x: -0.083576925
+      y: -0.31396154
+      width: 0.84615386
+      height: 0.8269231
+    Uv:
+      serializedVersion: 2
+      x: 0.06640625
+      y: 0.66165864
+      width: 0.04910714
+      height: 0.051682692
+  - Id: 95
+    Advance: 0.694
+    Plane:
+      serializedVersion: 2
+      x: -0.08203846
+      y: -0.11026923
+      width: 0.9230769
+      height: 0.71153843
+    Uv:
+      serializedVersion: 2
+      x: 0.91015625
+      y: 0.7145433
+      width: 0.05357143
+      height: 0.044471152
+  - Id: 96
+    Advance: 0.507
+    Plane:
+      serializedVersion: 2
+      x: -0.0965
+      y: -0.31396154
+      width: 0.75
+      height: 0.8269231
+    Uv:
+      serializedVersion: 2
+      x: 0.16127232
+      y: 0.66165864
+      width: 0.043526787
+      height: 0.051682692
+  - Id: 97
+    Advance: 0.547
+    Plane:
+      serializedVersion: 2
+      x: -0.10534615
+      y: -0.11026923
+      width: 0.8076923
+      height: 0.71153843
+    Uv:
+      serializedVersion: 2
+      x: 0.096540175
+      y: 0.76382214
+      width: 0.046875
+      height: 0.044471152
+  - Id: 98
+    Advance: 0.447
+    Plane:
+      serializedVersion: 2
+      x: -0.062846154
+      y: -0.3311154
+      width: 0.5576923
+      height: 0.7692308
+    Uv:
+      serializedVersion: 2
+      x: 0.34207588
+      y: 0.7145433
+      width: 0.03236607
+      height: 0.048076924
+  - Id: 99
+    Advance: 0.447
+    Plane:
+      serializedVersion: 2
+      x: -0.062846154
+      y: -0.3316154
+      width: 0.5576923
+      height: 0.7692308
+    Uv:
+      serializedVersion: 2
+      x: 0.37555805
+      y: 0.7145433
+      width: 0.03236607
+      height: 0.048076924
+  - Id: 100
+    Advance: 0.472
+    Plane:
+      serializedVersion: 2
+      x: -0.065153845
+      y: -0.3311154
+      width: 0.6923077
+      height: 0.7692308
+    Uv:
+      serializedVersion: 2
+      x: 0.1780134
+      y: 0.7145433
+      width: 0.04017857
+      height: 0.048076924
+  - Id: 101
+    Advance: 0.472
+    Plane:
+      serializedVersion: 2
+      x: -0.065153845
+      y: -0.33511537
+      width: 0.6923077
+      height: 0.7692308
+    Uv:
+      serializedVersion: 2
+      x: 0.21930803
+      y: 0.7145433
+      width: 0.04017857
+      height: 0.048076924
+  - Id: 103
+    Advance: 0.76
+    Plane:
+      serializedVersion: 2
+      x: -0.07453846
+      y: -0.3295769
+      width: 0.9230769
+      height: 0.84615386
+    Uv:
+      serializedVersion: 2
+      x: 0.66015625
+      y: 0.6051683
+      width: 0.05357143
+      height: 0.052884616
+  - Id: 104
+    Advance: 0.736
+    Plane:
+      serializedVersion: 2
+      x: -0.07276923
+      y: -0.33569232
+      width: 0.96153843
+      height: 0.61538464
+    Uv:
+      serializedVersion: 2
+      x: 0.5217634
+      y: 0.8094952
+      width: 0.05580357
+      height: 0.03846154
+  - Id: 105
+    Advance: 0.942
+    Plane:
+      serializedVersion: 2
+      x: -0.06896154
+      y: -0.12053846
+      width: 1.0769231
+      height: 0.6730769
+    Uv:
+      serializedVersion: 2
+      x: 0.26841518
+      y: 0.76382214
+      width: 0.0625
+      height: 0.042067308
+  - Id: 106
+    Advance: 0.549
+    Plane:
+      serializedVersion: 2
+      x: -0.104346156
+      y: -0.37934616
+      width: 0.8076923
+      height: 0.5576923
+    Uv:
+      serializedVersion: 2
+      x: 0.7728795
+      y: 0.8503606
+      width: 0.046875
+      height: 0.034855768
+  - Id: 111
+    Advance: 0.27
+    Plane:
+      serializedVersion: 2
+      x: -0.09961539
+      y: -0.10823077
+      width: 0.5192308
+      height: 0.28846154
+    Uv:
+      serializedVersion: 2
+      x: 0.00055803574
+      y: 0.97896636
+      width: 0.03013393
+      height: 0.018028846
+  - Id: 112
+    Advance: 0.47
+    Plane:
+      serializedVersion: 2
+      x: -0.09769231
+      y: -0.10823077
+      width: 0.61538464
+      height: 0.28846154
+    Uv:
+      serializedVersion: 2
+      x: 0.94921875
+      y: 0.95252407
+      width: 0.035714287
+      height: 0.018028846
+  - Id: 115
+    Advance: 0.181
+    Plane:
+      serializedVersion: 2
+      x: -0.08119231
+      y: -0.09824359
+      width: 0.3653846
+      height: 0.42307693
+    Uv:
+      serializedVersion: 2
+      x: 0.6032366
+      y: 0.92367786
+      width: 0.021205356
+      height: 0.026442308
+  - Id: 116
+    Advance: 0.351
+    Plane:
+      serializedVersion: 2
+      x: -0.084115386
+      y: -0.11042308
+      width: 0.5192308
+      height: 0.40384614
+    Uv:
+      serializedVersion: 2
+      x: 0.7672991
+      y: 0.92367786
+      width: 0.03013393
+      height: 0.025240384
+  - Id: 118
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: -0.05053846
+      y: -0.113653846
+      width: 0.6730769
+      height: 0.9423077
+    Uv:
+      serializedVersion: 2
+      x: 0.2405134
+      y: 0.36959136
+      width: 0.0390625
+      height: 0.058894232
+  - Id: 119
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: -0.008769231
+      y: -0.10453846
+      width: 0.46153846
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.40792412
+      y: 0.48858172
+      width: 0.026785715
+      height: 0.057692308
+  - Id: 120
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: -0.052538462
+      y: -0.09953846
+      width: 0.6730769
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.00055803574
+      y: 0.48858172
+      width: 0.0390625
+      height: 0.057692308
+  - Id: 121
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: -0.056538463
+      y: -0.11415385
+      width: 0.6730769
+      height: 0.9423077
+    Uv:
+      serializedVersion: 2
+      x: 0.28069195
+      y: 0.36959136
+      width: 0.0390625
+      height: 0.058894232
+  - Id: 122
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: -0.07888462
+      y: -0.10253846
+      width: 0.7307692
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.8666295
+      y: 0.4296875
+      width: 0.042410713
+      height: 0.057692308
+  - Id: 123
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: -0.037923075
+      y: -0.10953846
+      width: 0.65384614
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.16127232
+      y: 0.48858172
+      width: 0.03794643
+      height: 0.057692308
+  - Id: 124
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: -0.04653846
+      y: -0.11415385
+      width: 0.6730769
+      height: 0.9423077
+    Uv:
+      serializedVersion: 2
+      x: 0.32087055
+      y: 0.36959136
+      width: 0.0390625
+      height: 0.058894232
+  - Id: 125
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: -0.053038463
+      y: -0.10453846
+      width: 0.6730769
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.04073661
+      y: 0.48858172
+      width: 0.0390625
+      height: 0.057692308
+  - Id: 126
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: -0.051038463
+      y: -0.11415385
+      width: 0.6730769
+      height: 0.9423077
+    Uv:
+      serializedVersion: 2
+      x: 0.36104912
+      y: 0.36959136
+      width: 0.0390625
+      height: 0.058894232
+  - Id: 127
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: -0.05153846
+      y: -0.11415385
+      width: 0.6730769
+      height: 0.9423077
+    Uv:
+      serializedVersion: 2
+      x: 0.40122768
+      y: 0.36959136
+      width: 0.0390625
+      height: 0.058894232
+  - Id: 128
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: 0.103807695
+      y: 0.107307695
+      width: 0.3653846
+      height: 0.3653846
+    Uv:
+      serializedVersion: 2
+      x: 0.32979912
+      y: 0.95252407
+      width: 0.021205356
+      height: 0.022836538
+  - Id: 129
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: 0.103307694
+      y: -0.103807695
+      width: 0.3653846
+      height: 0.88461536
+    Uv:
+      serializedVersion: 2
+      x: 0.06975447
+      y: 0.6051683
+      width: 0.021205356
+      height: 0.05528846
+  - Id: 130
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: -0.021692308
+      y: -0.103807695
+      width: 0.61538464
+      height: 0.88461536
+    Uv:
+      serializedVersion: 2
+      x: 0.49720982
+      y: 0.54747593
+      width: 0.035714287
+      height: 0.05528846
+  - Id: 131
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: -0.06976923
+      y: -0.10280769
+      width: 0.71153843
+      height: 0.88461536
+    Uv:
+      serializedVersion: 2
+      x: 0.26060268
+      y: 0.54747593
+      width: 0.04129464
+      height: 0.05528846
+  - Id: 132
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: -0.021192309
+      y: -0.103807695
+      width: 0.61538464
+      height: 0.88461536
+    Uv:
+      serializedVersion: 2
+      x: 0.53404015
+      y: 0.54747593
+      width: 0.035714287
+      height: 0.05528846
+  - Id: 133
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: -0.012076923
+      y: -0.11038461
+      width: 0.59615386
+      height: 0.7307692
+    Uv:
+      serializedVersion: 2
+      x: 0.7829241
+      y: 0.7145433
+      width: 0.034598213
+      height: 0.045673076
+  - Id: 134
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: -0.031307694
+      y: -0.103807695
+      width: 0.63461536
+      height: 0.88461536
+    Uv:
+      serializedVersion: 2
+      x: 0.34542412
+      y: 0.54747593
+      width: 0.03683036
+      height: 0.05528846
+  - Id: 135
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: -0.07938462
+      y: -0.10942308
+      width: 0.7307692
+      height: 0.90384614
+    Uv:
+      serializedVersion: 2
+      x: 0.874442
+      y: 0.48858172
+      width: 0.042410713
+      height: 0.056490384
+  - Id: 136
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: -0.07938462
+      y: -0.11942308
+      width: 0.7307692
+      height: 0.90384614
+    Uv:
+      serializedVersion: 2
+      x: 0.91796875
+      y: 0.48858172
+      width: 0.042410713
+      height: 0.056490384
+  - Id: 137
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: -0.012076923
+      y: -0.10530769
+      width: 0.59615386
+      height: 0.88461536
+    Uv:
+      serializedVersion: 2
+      x: 0.828683
+      y: 0.54747593
+      width: 0.034598213
+      height: 0.05528846
+  - Id: 138
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: 0.103807695
+      y: 0.107307695
+      width: 0.3653846
+      height: 0.3653846
+    Uv:
+      serializedVersion: 2
+      x: 0.35212055
+      y: 0.95252407
+      width: 0.021205356
+      height: 0.022836538
+  - Id: 139
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: -0.021692308
+      y: -0.103807695
+      width: 0.61538464
+      height: 0.88461536
+    Uv:
+      serializedVersion: 2
+      x: 0.5708705
+      y: 0.54747593
+      width: 0.035714287
+      height: 0.05528846
+  - Id: 140
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: -0.021192309
+      y: -0.103307694
+      width: 0.61538464
+      height: 0.88461536
+    Uv:
+      serializedVersion: 2
+      x: 0.6077009
+      y: 0.54747593
+      width: 0.035714287
+      height: 0.05528846
+  - Id: 141
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: -0.021192309
+      y: -0.10230769
+      width: 0.61538464
+      height: 0.88461536
+    Uv:
+      serializedVersion: 2
+      x: 0.64453125
+      y: 0.54747593
+      width: 0.035714287
+      height: 0.05528846
+  - Id: 142
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: -0.0024615384
+      y: -0.10430769
+      width: 0.5769231
+      height: 0.88461536
+    Uv:
+      serializedVersion: 2
+      x: 0.00055803574
+      y: 0.6051683
+      width: 0.03348214
+      height: 0.05528846
+  - Id: 143
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: -0.07938462
+      y: -0.10942308
+      width: 0.7307692
+      height: 0.90384614
+    Uv:
+      serializedVersion: 2
+      x: 0.00055803574
+      y: 0.54747593
+      width: 0.042410713
+      height: 0.056490384
+  - Id: 160
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: -0.031307694
+      y: -0.10080769
+      width: 0.63461536
+      height: 0.88461536
+    Uv:
+      serializedVersion: 2
+      x: 0.38337055
+      y: 0.54747593
+      width: 0.03683036
+      height: 0.05528846
+  - Id: 161
+    Advance: 0.572
+    Plane:
+      serializedVersion: 2
+      x: -0.011576924
+      y: -0.10080769
+      width: 0.59615386
+      height: 0.88461536
+    Uv:
+      serializedVersion: 2
+      x: 0.86439735
+      y: 0.54747593
+      width: 0.034598213
+      height: 0.05528846
+  - Id: 164
+    Advance: 0.245
+    Plane:
+      serializedVersion: 2
+      x: -0.09771412
+      y: -0.25523075
+      width: 0.40384614
+      height: 0.53846157
+    Uv:
+      serializedVersion: 2
+      x: 0.36774555
+      y: 0.8876202
+      width: 0.0234375
+      height: 0.033653848
+  - Id: 165
+    Advance: 0.245
+    Plane:
+      serializedVersion: 2
+      x: -0.061132032
+      y: 0.23476923
+      width: 0.40384614
+      height: 0.53846157
+    Uv:
+      serializedVersion: 2
+      x: 0.39229912
+      y: 0.8876202
+      width: 0.0234375
+      height: 0.033653848
+  - Id: 172
+    Advance: 0.268
+    Plane:
+      serializedVersion: 2
+      x: -0.029461538
+      y: -0.11957692
+      width: 0.32692307
+      height: 0.34615386
+    Uv:
+      serializedVersion: 2
+      x: 0.5083705
+      y: 0.95252407
+      width: 0.018973215
+      height: 0.021634616
+  - Id: 173
+    Advance: 0.268
+    Plane:
+      serializedVersion: 2
+      x: -0.056576923
+      y: -0.22765385
+      width: 0.34615386
+      height: 0.44230768
+    Uv:
+      serializedVersion: 2
+      x: 0.26395088
+      y: 0.92367786
+      width: 0.020089285
+      height: 0.02764423
+  - Id: 174
+    Advance: 0.268
+    Plane:
+      serializedVersion: 2
+      x: -0.029461538
+      y: -0.116615385
+      width: 0.32692307
+      height: 0.7692308
+    Uv:
+      serializedVersion: 2
+      x: 0.5407366
+      y: 0.7145433
+      width: 0.018973215
+      height: 0.048076924
+  - Id: 175
+    Advance: 0.299
+    Plane:
+      serializedVersion: 2
+      x: -0.061653845
+      y: -0.10573077
+      width: 0.44230768
+      height: 0.28846154
+    Uv:
+      serializedVersion: 2
+      x: 0.031808037
+      y: 0.97896636
+      width: 0.025669644
+      height: 0.018028846
+  - Id: 176
+    Advance: 0.328
+    Plane:
+      serializedVersion: 2
+      x: -0.009461539
+      y: -0.10203846
+      width: 0.32692307
+      height: 0.42307693
+    Uv:
+      serializedVersion: 2
+      x: 0.6702009
+      y: 0.92367786
+      width: 0.018973215
+      height: 0.026442308
+  - Id: 177
+    Advance: 0.344
+    Plane:
+      serializedVersion: 2
+      x: -0.029692307
+      y: -0.11276923
+      width: 0.3653846
+      height: 0.71153843
+    Uv:
+      serializedVersion: 2
+      x: 0.22377232
+      y: 0.76382214
+      width: 0.021205356
+      height: 0.044471152
+  - Id: 178
+    Advance: 0.328
+    Plane:
+      serializedVersion: 2
+      x: -0.009461539
+      y: -0.22203846
+      width: 0.32692307
+      height: 0.42307693
+    Uv:
+      serializedVersion: 2
+      x: 0.69029015
+      y: 0.92367786
+      width: 0.018973215
+      height: 0.026442308
+  - Id: 179
+    Advance: 0.344
+    Plane:
+      serializedVersion: 2
+      x: -0.029692307
+      y: -0.106769234
+      width: 0.3653846
+      height: 0.71153843
+    Uv:
+      serializedVersion: 2
+      x: 0.24609375
+      y: 0.76382214
+      width: 0.021205356
+      height: 0.044471152
+  - Id: 180
+    Advance: 0.289
+    Plane:
+      serializedVersion: 2
+      x: -0.076653846
+      y: -0.10142308
+      width: 0.44230768
+      height: 0.40384614
+    Uv:
+      serializedVersion: 2
+      x: 0.858817
+      y: 0.92367786
+      width: 0.025669644
+      height: 0.025240384
+  - Id: 182
+    Advance: 0.365
+    Plane:
+      serializedVersion: 2
+      x: -0.07176923
+      y: -0.29534614
+      width: 0.46153846
+      height: 0.5576923
+    Uv:
+      serializedVersion: 2
+      x: 0.00055803574
+      y: 0.8876202
+      width: 0.026785715
+      height: 0.034855768
+  - Id: 183
+    Advance: 0.434
+    Plane:
+      serializedVersion: 2
+      x: -0.08807693
+      y: -0.11615384
+      width: 0.59615386
+      height: 0.9423077
+    Uv:
+      serializedVersion: 2
+      x: 0.6422991
+      y: 0.36959136
+      width: 0.034598213
+      height: 0.058894232
+  - Id: 186
+    Advance: 0.498
+    Plane:
+      serializedVersion: 2
+      x: -0.08753846
+      y: -0.09842308
+      width: 0.6730769
+      height: 0.65384614
+    Uv:
+      serializedVersion: 2
+      x: 0.7282366
+      y: 0.76382214
+      width: 0.0390625
+      height: 0.040865384
+  - Id: 187
+    Advance: 0.999
+    Plane:
+      serializedVersion: 2
+      x: -0.057692308
+      y: -0.2966923
+      width: 1.1153846
+      height: 1.1153846
+    Uv:
+      serializedVersion: 2
+      x: 0.625558
+      y: 0.094350964
+      width: 0.06473214
+      height: 0.069711536
+  - Id: 188
+    Advance: 0.608
+    Plane:
+      serializedVersion: 2
+      x: -0.061384615
+      y: -0.10453846
+      width: 0.7307692
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.91015625
+      y: 0.4296875
+      width: 0.042410713
+      height: 0.057692308
+  - Id: 217
+    Advance: 0.904
+    Plane:
+      serializedVersion: 2
+      x: -0.08146154
+      y: -0.12384615
+      width: 1.0769231
+      height: 0.5576923
+    Uv:
+      serializedVersion: 2
+      x: 0.656808
+      y: 0.8503606
+      width: 0.0625
+      height: 0.034855768
+  - Id: 219
+    Advance: 0.322
+    Plane:
+      serializedVersion: 2
+      x: -0.060153846
+      y: 0.12376923
+      width: 0.44230768
+      height: 0.28846154
+    Uv:
+      serializedVersion: 2
+      x: 0.05859375
+      y: 0.97896636
+      width: 0.025669644
+      height: 0.018028846
+  - Id: 221
+    Advance: 0.269
+    Plane:
+      serializedVersion: 2
+      x: -0.029461538
+      y: -0.11153846
+      width: 0.32692307
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.48828125
+      y: 0.48858172
+      width: 0.018973215
+      height: 0.057692308
+  - Id: 225
+    Advance: 0.473
+    Plane:
+      serializedVersion: 2
+      x: -0.04696154
+      y: -0.13103846
+      width: 0.5769231
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.31194195
+      y: 0.48858172
+      width: 0.03348214
+      height: 0.057692308
+  - Id: 226
+    Advance: 0.649
+    Plane:
+      serializedVersion: 2
+      x: -0.055115383
+      y: -0.13103846
+      width: 0.7692308
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.77622765
+      y: 0.4296875
+      width: 0.04464286
+      height: 0.057692308
+  - Id: 227
+    Advance: 0.833
+    Plane:
+      serializedVersion: 2
+      x: -0.049653847
+      y: -0.13103846
+      width: 0.9423077
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.31082588
+      y: 0.4296875
+      width: 0.0546875
+      height: 0.057692308
+  - Id: 230
+    Advance: 0.622
+    Plane:
+      serializedVersion: 2
+      x: -0.08823077
+      y: -0.100423075
+      width: 0.78846157
+      height: 0.90384614
+    Uv:
+      serializedVersion: 2
+      x: 0.780692
+      y: 0.48858172
+      width: 0.04575893
+      height: 0.056490384
+  - Id: 231
+    Advance: 0.622
+    Plane:
+      serializedVersion: 2
+      x: -0.08823077
+      y: -0.10142308
+      width: 0.78846157
+      height: 0.90384614
+    Uv:
+      serializedVersion: 2
+      x: 0.827567
+      y: 0.48858172
+      width: 0.04575893
+      height: 0.056490384
+  - Id: 233
+    Advance: 1.284
+    Plane:
+      serializedVersion: 2
+      x: -0.06780769
+      y: -0.10415385
+      width: 1.3846154
+      height: 1.1923077
+    Uv:
+      serializedVersion: 2
+      x: 0.906808
+      y: 0.00060096156
+      width: 0.08035714
+      height: 0.07451923
+  - Id: 259
+    Advance: 1.109
+    Plane:
+      serializedVersion: 2
+      x: -0.080115385
+      y: -0.3768077
+      width: 1.2692307
+      height: 0.88461536
+    Uv:
+      serializedVersion: 2
+      x: 0.1311384
+      y: 0.54747593
+      width: 0.07366072
+      height: 0.05528846
+  - Id: 260
+    Advance: 0.447
+    Plane:
+      serializedVersion: 2
+      x: -0.09707692
+      y: -0.3318077
+      width: 0.59615386
+      height: 1.1346154
+    Uv:
+      serializedVersion: 2
+      x: 0.45033482
+      y: 0.094350964
+      width: 0.034598213
+      height: 0.070913464
+  - Id: 261
+    Advance: 0.521
+    Plane:
+      serializedVersion: 2
+      x: -0.13757692
+      y: -0.4985769
+      width: 0.84615386
+      height: 1.0961539
+    Uv:
+      serializedVersion: 2
+      x: 0.030691965
+      y: 0.1688702
+      width: 0.04910714
+      height: 0.068509616
+  - Id: 262
+    Advance: 0.484
+    Plane:
+      serializedVersion: 2
+      x: -0.085307695
+      y: -0.49588463
+      width: 0.63461536
+      height: 0.9807692
+    Uv:
+      serializedVersion: 2
+      x: 0.20368303
+      y: 0.30588943
+      width: 0.03683036
+      height: 0.061298076
+  - Id: 263
+    Advance: 0.904
+    Plane:
+      serializedVersion: 2
+      x: -0.038384616
+      y: -0.30961537
+      width: 0.9807692
+      height: 0.7692308
+    Uv:
+      serializedVersion: 2
+      x: 0.065290175
+      y: 0.7145433
+      width: 0.05691964
+      height: 0.048076924
+  - Id: 264
+    Advance: 0.411
+    Plane:
+      serializedVersion: 2
+      x: -0.082346156
+      y: -0.33673078
+      width: 0.5576923
+      height: 0.78846157
+    Uv:
+      serializedVersion: 2
+      x: 0.9146205
+      y: 0.66165864
+      width: 0.03236607
+      height: 0.049278848
+  - Id: 282
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.078346156
+      y: 0.46165386
+      width: 0.30769232
+      height: 0.30769232
+    Uv:
+      serializedVersion: 2
+      x: 0.8733259
+      y: 0.95252407
+      width: 0.017857144
+      height: 0.01923077
+  - Id: 287
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.07715385
+      y: 0.46165386
+      width: 0.44230768
+      height: 0.30769232
+    Uv:
+      serializedVersion: 2
+      x: 0.72154015
+      y: 0.95252407
+      width: 0.025669644
+      height: 0.01923077
+  - Id: 288
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.07753846
+      y: 0.6769231
+      width: 0.42307693
+      height: 0.34615386
+    Uv:
+      serializedVersion: 2
+      x: 0.45814732
+      y: 0.95252407
+      width: 0.02455357
+      height: 0.021634616
+  - Id: 289
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.09315385
+      y: 0.45865384
+      width: 0.44230768
+      height: 0.30769232
+    Uv:
+      serializedVersion: 2
+      x: 0.7483259
+      y: 0.95252407
+      width: 0.025669644
+      height: 0.01923077
+  - Id: 291
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.07884616
+      y: 0.46846154
+      width: 0.30769232
+      height: 0.42307693
+    Uv:
+      serializedVersion: 2
+      x: 0.7103795
+      y: 0.92367786
+      width: 0.017857144
+      height: 0.026442308
+  - Id: 292
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.076653846
+      y: 0.46857694
+      width: 0.44230768
+      height: 0.40384614
+    Uv:
+      serializedVersion: 2
+      x: 0.88560265
+      y: 0.92367786
+      width: 0.025669644
+      height: 0.025240384
+  - Id: 293
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.10310576
+      y: 0.42036074
+      width: 0.42307693
+      height: 0.42307693
+    Uv:
+      serializedVersion: 2
+      x: 0.47488838
+      y: 0.92367786
+      width: 0.02455357
+      height: 0.026442308
+  - Id: 294
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.076653846
+      y: 0.46857694
+      width: 0.44230768
+      height: 0.40384614
+    Uv:
+      serializedVersion: 2
+      x: 0.9123884
+      y: 0.92367786
+      width: 0.025669644
+      height: 0.025240384
+  - Id: 295
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.076653846
+      y: 0.46857694
+      width: 0.44230768
+      height: 0.40384614
+    Uv:
+      serializedVersion: 2
+      x: 0.9391741
+      y: 0.92367786
+      width: 0.025669644
+      height: 0.025240384
+  - Id: 296
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.076653846
+      y: 0.46646154
+      width: 0.44230768
+      height: 0.42307693
+    Uv:
+      serializedVersion: 2
+      x: 0.39453125
+      y: 0.92367786
+      width: 0.025669644
+      height: 0.026442308
+  - Id: 297
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.07742307
+      y: 0.47484615
+      width: 0.40384614
+      height: 0.44230768
+    Uv:
+      serializedVersion: 2
+      x: 0.1657366
+      y: 0.92367786
+      width: 0.0234375
+      height: 0.02764423
+  - Id: 298
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.07742307
+      y: 0.47484615
+      width: 0.40384614
+      height: 0.44230768
+    Uv:
+      serializedVersion: 2
+      x: 0.19029018
+      y: 0.92367786
+      width: 0.0234375
+      height: 0.02764423
+  - Id: 299
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.0975
+      y: 0.48796153
+      width: 0.5
+      height: 0.42307693
+    Uv:
+      serializedVersion: 2
+      x: 0.30524555
+      y: 0.92367786
+      width: 0.029017856
+      height: 0.026442308
+  - Id: 300
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.0765
+      y: 0.4971923
+      width: 0.5
+      height: 0.3846154
+    Uv:
+      serializedVersion: 2
+      x: 0.104352675
+      y: 0.95252407
+      width: 0.029017856
+      height: 0.024038462
+  - Id: 301
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.10473077
+      y: 0.50165385
+      width: 0.53846157
+      height: 0.30769232
+    Uv:
+      serializedVersion: 2
+      x: 0.656808
+      y: 0.95252407
+      width: 0.03125
+      height: 0.01923077
+  - Id: 302
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.098038465
+      y: 0.46307692
+      width: 0.42307693
+      height: 0.40384614
+    Uv:
+      serializedVersion: 2
+      x: 0.02734375
+      y: 0.95252407
+      width: 0.02455357
+      height: 0.025240384
+  - Id: 303
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.098038465
+      y: 0.45507693
+      width: 0.42307693
+      height: 0.40384614
+    Uv:
+      serializedVersion: 2
+      x: 0.05301339
+      y: 0.95252407
+      width: 0.02455357
+      height: 0.025240384
+  - Id: 304
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.09784615
+      y: 0.47684616
+      width: 0.5576923
+      height: 0.44230768
+    Uv:
+      serializedVersion: 2
+      x: 0.91908485
+      y: 0.8876202
+      width: 0.03236607
+      height: 0.02764423
+  - Id: 306
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.09646154
+      y: 0.43234617
+      width: 0.32692307
+      height: 0.44230768
+    Uv:
+      serializedVersion: 2
+      x: 0.28515625
+      y: 0.92367786
+      width: 0.018973215
+      height: 0.02764423
+  - Id: 310
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.08276923
+      y: 0.45773077
+      width: 0.46153846
+      height: 0.46153846
+    Uv:
+      serializedVersion: 2
+      x: 0.72265625
+      y: 0.8876202
+      width: 0.026785715
+      height: 0.028846154
+  - Id: 316
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.078346156
+      y: -0.29234615
+      width: 0.30769232
+      height: 0.30769232
+    Uv:
+      serializedVersion: 2
+      x: 0.8922991
+      y: 0.95252407
+      width: 0.017857144
+      height: 0.01923077
+  - Id: 318
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.07715385
+      y: -0.29334617
+      width: 0.44230768
+      height: 0.30769232
+    Uv:
+      serializedVersion: 2
+      x: 0.7751116
+      y: 0.95252407
+      width: 0.025669644
+      height: 0.01923077
+  - Id: 320
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.077846155
+      y: -0.41253847
+      width: 0.30769232
+      height: 0.42307693
+    Uv:
+      serializedVersion: 2
+      x: 0.72935265
+      y: 0.92367786
+      width: 0.017857144
+      height: 0.026442308
+  - Id: 323
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.076653846
+      y: -0.39442307
+      width: 0.44230768
+      height: 0.40384614
+    Uv:
+      serializedVersion: 2
+      x: 0.96595985
+      y: 0.92367786
+      width: 0.025669644
+      height: 0.025240384
+  - Id: 324
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.076653846
+      y: -0.41153845
+      width: 0.44230768
+      height: 0.42307693
+    Uv:
+      serializedVersion: 2
+      x: 0.42131695
+      y: 0.92367786
+      width: 0.025669644
+      height: 0.026442308
+  - Id: 325
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.07742307
+      y: -0.40615386
+      width: 0.40384614
+      height: 0.44230768
+    Uv:
+      serializedVersion: 2
+      x: 0.21484375
+      y: 0.92367786
+      width: 0.0234375
+      height: 0.02764423
+  - Id: 326
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.0975
+      y: -0.39303845
+      width: 0.5
+      height: 0.42307693
+    Uv:
+      serializedVersion: 2
+      x: 0.33537945
+      y: 0.92367786
+      width: 0.029017856
+      height: 0.026442308
+  - Id: 327
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.098038465
+      y: -0.35842308
+      width: 0.42307693
+      height: 0.40384614
+    Uv:
+      serializedVersion: 2
+      x: 0.07868303
+      y: 0.95252407
+      width: 0.02455357
+      height: 0.025240384
+  - Id: 329
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.08330769
+      y: -0.11330769
+      width: 0.3846154
+      height: 0.3846154
+    Uv:
+      serializedVersion: 2
+      x: 0.2126116
+      y: 0.95252407
+      width: 0.02232143
+      height: 0.024038462
+  - Id: 333
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.078346156
+      y: -0.15334615
+      width: 0.30769232
+      height: 0.30769232
+    Uv:
+      serializedVersion: 2
+      x: 0.91127235
+      y: 0.95252407
+      width: 0.017857144
+      height: 0.01923077
+  - Id: 336
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.07715385
+      y: -0.15434615
+      width: 0.44230768
+      height: 0.30769232
+    Uv:
+      serializedVersion: 2
+      x: 0.80189735
+      y: 0.95252407
+      width: 0.025669644
+      height: 0.01923077
+  - Id: 338
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.07884616
+      y: -0.21203846
+      width: 0.30769232
+      height: 0.42307693
+    Uv:
+      serializedVersion: 2
+      x: 0.7483259
+      y: 0.92367786
+      width: 0.017857144
+      height: 0.026442308
+  - Id: 340
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.07765385
+      y: -0.20142308
+      width: 0.44230768
+      height: 0.40384614
+    Uv:
+      serializedVersion: 2
+      x: 0.00055803574
+      y: 0.95252407
+      width: 0.025669644
+      height: 0.025240384
+  - Id: 341
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.076653846
+      y: -0.21153846
+      width: 0.44230768
+      height: 0.42307693
+    Uv:
+      serializedVersion: 2
+      x: 0.44810268
+      y: 0.92367786
+      width: 0.025669644
+      height: 0.026442308
+  - Id: 358
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: 0.24157692
+      y: 0.10276923
+      width: 0.40384614
+      height: 0.53846157
+    Uv:
+      serializedVersion: 2
+      x: 0.41685268
+      y: 0.8876202
+      width: 0.0234375
+      height: 0.033653848
+  - Id: 359
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.08330769
+      y: -0.11330769
+      width: 0.3846154
+      height: 0.3846154
+    Uv:
+      serializedVersion: 2
+      x: 0.2360491
+      y: 0.95252407
+      width: 0.02232143
+      height: 0.024038462
+  - Id: 360
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.08330769
+      y: -0.11330769
+      width: 0.3846154
+      height: 0.3846154
+    Uv:
+      serializedVersion: 2
+      x: 0.25948662
+      y: 0.95252407
+      width: 0.02232143
+      height: 0.024038462
+  - Id: 363
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.09888461
+      y: -0.16411538
+      width: 0.48076922
+      height: 0.26923078
+    Uv:
+      serializedVersion: 2
+      x: 0.10323661
+      y: 0.97896636
+      width: 0.027901785
+      height: 0.016826924
+  - Id: 366
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.10126923
+      y: -0.019576924
+      width: 0.46153846
+      height: 0.34615386
+    Uv:
+      serializedVersion: 2
+      x: 0.43024555
+      y: 0.95252407
+      width: 0.026785715
+      height: 0.021634616
+  - Id: 367
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.07888462
+      y: 0.49257693
+      width: 0.48076922
+      height: 0.40384614
+    Uv:
+      serializedVersion: 2
+      x: 0.8297991
+      y: 0.92367786
+      width: 0.027901785
+      height: 0.025240384
+  - Id: 368
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.06488462
+      y: 0.70053846
+      width: 0.48076922
+      height: 0.5769231
+    Uv:
+      serializedVersion: 2
+      x: 0.22154018
+      y: 0.8503606
+      width: 0.027901785
+      height: 0.036057692
+  - Id: 369
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.06488462
+      y: 0.6980769
+      width: 0.48076922
+      height: 0.65384614
+    Uv:
+      serializedVersion: 2
+      x: 0.89564735
+      y: 0.76382214
+      width: 0.027901785
+      height: 0.040865384
+  - Id: 370
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.05953846
+      y: 0.49953845
+      width: 0.42307693
+      height: 0.32692307
+    Uv:
+      serializedVersion: 2
+      x: 0.52845985
+      y: 0.95252407
+      width: 0.02455357
+      height: 0.020432692
+  - Id: 371
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.08265384
+      y: 0.48384616
+      width: 0.44230768
+      height: 0.44230768
+    Uv:
+      serializedVersion: 2
+      x: 0.05970982
+      y: 0.92367786
+      width: 0.025669644
+      height: 0.02764423
+  - Id: 372
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.061653845
+      y: 0.49284616
+      width: 0.44230768
+      height: 0.44230768
+    Uv:
+      serializedVersion: 2
+      x: 0.08649553
+      y: 0.92367786
+      width: 0.025669644
+      height: 0.02764423
+  - Id: 373
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.039653845
+      y: 0.46384615
+      width: 0.44230768
+      height: 0.44230768
+    Uv:
+      serializedVersion: 2
+      x: 0.11328125
+      y: 0.92367786
+      width: 0.025669644
+      height: 0.02764423
+  - Id: 374
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.05953846
+      y: 0.50396156
+      width: 0.42307693
+      height: 0.42307693
+    Uv:
+      serializedVersion: 2
+      x: 0.500558
+      y: 0.92367786
+      width: 0.02455357
+      height: 0.026442308
+  - Id: 375
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.098115385
+      y: 0.49384615
+      width: 0.5192308
+      height: 0.44230768
+    Uv:
+      serializedVersion: 2
+      x: 0.952567
+      y: 0.8876202
+      width: 0.03013393
+      height: 0.02764423
+  - Id: 378
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.073807694
+      y: 0.52169234
+      width: 0.3846154
+      height: 0.3846154
+    Uv:
+      serializedVersion: 2
+      x: 0.28292412
+      y: 0.95252407
+      width: 0.02232143
+      height: 0.024038462
+  - Id: 379
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.06419231
+      y: 0.47815385
+      width: 0.3653846
+      height: 0.30769232
+    Uv:
+      serializedVersion: 2
+      x: 0.828683
+      y: 0.95252407
+      width: 0.021205356
+      height: 0.01923077
+  - Id: 380
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.07069231
+      y: 0.48446155
+      width: 0.3653846
+      height: 0.42307693
+    Uv:
+      serializedVersion: 2
+      x: 0.625558
+      y: 0.92367786
+      width: 0.021205356
+      height: 0.026442308
+  - Id: 386
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.06953846
+      y: 0.5325
+      width: 0.42307693
+      height: 0.25
+    Uv:
+      serializedVersion: 2
+      x: 0.13225447
+      y: 0.97896636
+      width: 0.02455357
+      height: 0.015625
+  - Id: 387
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.05953846
+      y: 0.48384616
+      width: 0.42307693
+      height: 0.44230768
+    Uv:
+      serializedVersion: 2
+      x: 0.14006697
+      y: 0.92367786
+      width: 0.02455357
+      height: 0.02764423
+  - Id: 390
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.09228414
+      y: 0.49292308
+      width: 0.40384614
+      height: 0.34615386
+    Uv:
+      serializedVersion: 2
+      x: 0.48381695
+      y: 0.95252407
+      width: 0.0234375
+      height: 0.021634616
+  - Id: 400
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.09042308
+      y: 0.48484614
+      width: 0.40384614
+      height: 0.44230768
+    Uv:
+      serializedVersion: 2
+      x: 0.23939732
+      y: 0.92367786
+      width: 0.0234375
+      height: 0.02764423
+  - Id: 401
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.073807694
+      y: 0.5096923
+      width: 0.3846154
+      height: 0.3846154
+    Uv:
+      serializedVersion: 2
+      x: 0.30636162
+      y: 0.95252407
+      width: 0.02232143
+      height: 0.024038462
+  - Id: 402
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.05553846
+      y: 0.5341923
+      width: 0.42307693
+      height: 0.3846154
+    Uv:
+      serializedVersion: 2
+      x: 0.1623884
+      y: 0.95252407
+      width: 0.02455357
+      height: 0.024038462
+  - Id: 403
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.08203846
+      y: 0.49196154
+      width: 0.42307693
+      height: 0.42307693
+    Uv:
+      serializedVersion: 2
+      x: 0.52622765
+      y: 0.92367786
+      width: 0.02455357
+      height: 0.026442308
+  - Id: 404
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.078461535
+      y: 0.5235385
+      width: 0.32692307
+      height: 0.32692307
+    Uv:
+      serializedVersion: 2
+      x: 0.5797991
+      y: 0.95252407
+      width: 0.018973215
+      height: 0.020432692
+  - Id: 406
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.10473077
+      y: 0.50165385
+      width: 0.53846157
+      height: 0.30769232
+    Uv:
+      serializedVersion: 2
+      x: 0.6891741
+      y: 0.95252407
+      width: 0.03125
+      height: 0.01923077
+  - Id: 410
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.059115384
+      y: 0.5048077
+      width: 0.26923078
+      height: 0.3653846
+    Uv:
+      serializedVersion: 2
+      x: 0.39676338
+      y: 0.95252407
+      width: 0.015625
+      height: 0.022836538
+  - Id: 413
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.06469231
+      y: 0.38773078
+      width: 0.3653846
+      height: 0.46153846
+    Uv:
+      serializedVersion: 2
+      x: 0.8030134
+      y: 0.8876202
+      width: 0.021205356
+      height: 0.028846154
+  - Id: 416
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.084115386
+      y: 0.49457693
+      width: 0.5192308
+      height: 0.40384614
+    Uv:
+      serializedVersion: 2
+      x: 0.7985491
+      y: 0.92367786
+      width: 0.03013393
+      height: 0.025240384
+  - Id: 419
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.08988462
+      y: 0.5054615
+      width: 0.48076922
+      height: 0.42307693
+    Uv:
+      serializedVersion: 2
+      x: 0.36551338
+      y: 0.92367786
+      width: 0.027901785
+      height: 0.026442308
+  - Id: 420
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.06696154
+      y: 0.4705
+      width: 0.5769231
+      height: 0.5
+    Uv:
+      serializedVersion: 2
+      x: 0.47488838
+      y: 0.8876202
+      width: 0.03348214
+      height: 0.03125
+  - Id: 421
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.0775
+      y: 0.47684616
+      width: 0.5
+      height: 0.44230768
+    Uv:
+      serializedVersion: 2
+      x: 0.00055803574
+      y: 0.92367786
+      width: 0.029017856
+      height: 0.02764423
+  - Id: 422
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.07738461
+      y: 0.47584614
+      width: 0.48076922
+      height: 0.44230768
+    Uv:
+      serializedVersion: 2
+      x: 0.030691965
+      y: 0.92367786
+      width: 0.027901785
+      height: 0.02764423
+  - Id: 423
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.07769231
+      y: 0.51415384
+      width: 0.61538464
+      height: 0.30769232
+    Uv:
+      serializedVersion: 2
+      x: 0.61997765
+      y: 0.95252407
+      width: 0.035714287
+      height: 0.01923077
+  - Id: 426
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.05953846
+      y: -0.27346155
+      width: 0.42307693
+      height: 0.32692307
+    Uv:
+      serializedVersion: 2
+      x: 0.5541295
+      y: 0.95252407
+      width: 0.02455357
+      height: 0.020432692
+  - Id: 427
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.05953846
+      y: -0.37403846
+      width: 0.42307693
+      height: 0.42307693
+    Uv:
+      serializedVersion: 2
+      x: 0.55189735
+      y: 0.92367786
+      width: 0.02455357
+      height: 0.026442308
+  - Id: 430
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.06419231
+      y: -0.29484615
+      width: 0.3653846
+      height: 0.30769232
+    Uv:
+      serializedVersion: 2
+      x: 0.8510045
+      y: 0.95252407
+      width: 0.021205356
+      height: 0.01923077
+  - Id: 440
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.06403846
+      y: -0.38603845
+      width: 0.42307693
+      height: 0.42307693
+    Uv:
+      serializedVersion: 2
+      x: 0.577567
+      y: 0.92367786
+      width: 0.02455357
+      height: 0.026442308
+  - Id: 441
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.078461535
+      y: -0.31946152
+      width: 0.32692307
+      height: 0.32692307
+    Uv:
+      serializedVersion: 2
+      x: 0.5998884
+      y: 0.95252407
+      width: 0.018973215
+      height: 0.020432692
+  - Id: 445
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.059115384
+      y: -0.3231923
+      width: 0.26923078
+      height: 0.3653846
+    Uv:
+      serializedVersion: 2
+      x: 0.41350445
+      y: 0.95252407
+      width: 0.015625
+      height: 0.022836538
+  - Id: 446
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.06469231
+      y: -0.45626923
+      width: 0.3653846
+      height: 0.46153846
+    Uv:
+      serializedVersion: 2
+      x: 0.82533485
+      y: 0.8876202
+      width: 0.021205356
+      height: 0.028846154
+  - Id: 449
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.087576926
+      y: -0.37565383
+      width: 0.59615386
+      height: 0.44230768
+    Uv:
+      serializedVersion: 2
+      x: 0.84765625
+      y: 0.8876202
+      width: 0.034598213
+      height: 0.02764423
+  - Id: 450
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.07742307
+      y: 0.9746923
+      width: 0.40384614
+      height: 0.3846154
+    Uv:
+      serializedVersion: 2
+      x: 0.18805803
+      y: 0.95252407
+      width: 0.0234375
+      height: 0.024038462
+  - Id: 451
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.065038465
+      y: 0.9675
+      width: 0.42307693
+      height: 0.5
+    Uv:
+      serializedVersion: 2
+      x: 0.5396205
+      y: 0.8876202
+      width: 0.02455357
+      height: 0.03125
+  - Id: 452
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.09219231
+      y: 0.975
+      width: 0.3653846
+      height: 0.5
+    Uv:
+      serializedVersion: 2
+      x: 0.56529015
+      y: 0.8876202
+      width: 0.021205356
+      height: 0.03125
+  - Id: 453
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.087576926
+      y: 0.97034615
+      width: 0.59615386
+      height: 0.44230768
+    Uv:
+      serializedVersion: 2
+      x: 0.8833705
+      y: 0.8876202
+      width: 0.034598213
+      height: 0.02764423
+  - Id: 455
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.08276923
+      y: 0.9707308
+      width: 0.46153846
+      height: 0.46153846
+    Uv:
+      serializedVersion: 2
+      x: 0.750558
+      y: 0.8876202
+      width: 0.026785715
+      height: 0.028846154
+  - Id: 458
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.04426923
+      y: 0.9681923
+      width: 0.46153846
+      height: 0.3846154
+    Uv:
+      serializedVersion: 2
+      x: 0.1344866
+      y: 0.95252407
+      width: 0.026785715
+      height: 0.024038462
+  - Id: 459
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.07153846
+      y: 0.9681154
+      width: 0.42307693
+      height: 0.48076922
+    Uv:
+      serializedVersion: 2
+      x: 0.6969866
+      y: 0.8876202
+      width: 0.02455357
+      height: 0.030048076
+  - Id: 460
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.07914293
+      y: 0.97546154
+      width: 0.3653846
+      height: 0.42307693
+    Uv:
+      serializedVersion: 2
+      x: 0.6478795
+      y: 0.92367786
+      width: 0.021205356
+      height: 0.026442308
+  - Id: 469
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.08169231
+      y: 0.9681154
+      width: 0.61538464
+      height: 0.48076922
+    Uv:
+      serializedVersion: 2
+      x: 0.624442
+      y: 0.8876202
+      width: 0.035714287
+      height: 0.030048076
+  - Id: 470
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.085
+      y: 0.972
+      width: 0.5
+      height: 0.5
+    Uv:
+      serializedVersion: 2
+      x: 0.5094866
+      y: 0.8876202
+      width: 0.029017856
+      height: 0.03125
+  - Id: 471
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.105576925
+      y: 0.96865386
+      width: 0.59615386
+      height: 0.5576923
+    Uv:
+      serializedVersion: 2
+      x: 0.905692
+      y: 0.8503606
+      width: 0.034598213
+      height: 0.034855768
+  - Id: 479
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.05053846
+      y: -0.113653846
+      width: 0.6730769
+      height: 0.9423077
+    Uv:
+      serializedVersion: 2
+      x: 0.44140625
+      y: 0.36959136
+      width: 0.0390625
+      height: 0.058894232
+  - Id: 480
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.008769231
+      y: -0.10453846
+      width: 0.46153846
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.43582588
+      y: 0.48858172
+      width: 0.026785715
+      height: 0.057692308
+  - Id: 481
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.052538462
+      y: -0.09953846
+      width: 0.6730769
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.080915175
+      y: 0.48858172
+      width: 0.0390625
+      height: 0.057692308
+  - Id: 482
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.056538463
+      y: -0.11415385
+      width: 0.6730769
+      height: 0.9423077
+    Uv:
+      serializedVersion: 2
+      x: 0.48158482
+      y: 0.36959136
+      width: 0.0390625
+      height: 0.058894232
+  - Id: 483
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.07888462
+      y: -0.10253846
+      width: 0.7307692
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.953683
+      y: 0.4296875
+      width: 0.042410713
+      height: 0.057692308
+  - Id: 484
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.037923075
+      y: -0.10953846
+      width: 0.65384614
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.20033482
+      y: 0.48858172
+      width: 0.03794643
+      height: 0.057692308
+  - Id: 485
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.04653846
+      y: -0.11415385
+      width: 0.6730769
+      height: 0.9423077
+    Uv:
+      serializedVersion: 2
+      x: 0.5217634
+      y: 0.36959136
+      width: 0.0390625
+      height: 0.058894232
+  - Id: 486
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.053038463
+      y: -0.10453846
+      width: 0.6730769
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.12109375
+      y: 0.48858172
+      width: 0.0390625
+      height: 0.057692308
+  - Id: 487
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.051038463
+      y: -0.11415385
+      width: 0.6730769
+      height: 0.9423077
+    Uv:
+      serializedVersion: 2
+      x: 0.561942
+      y: 0.36959136
+      width: 0.0390625
+      height: 0.058894232
+  - Id: 488
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.05153846
+      y: -0.11415385
+      width: 0.6730769
+      height: 0.9423077
+    Uv:
+      serializedVersion: 2
+      x: 0.6021205
+      y: 0.36959136
+      width: 0.0390625
+      height: 0.058894232
+  - Id: 489
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: 0.103807695
+      y: 0.107307695
+      width: 0.3653846
+      height: 0.3653846
+    Uv:
+      serializedVersion: 2
+      x: 0.37444195
+      y: 0.95252407
+      width: 0.021205356
+      height: 0.022836538
+  - Id: 490
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: 0.103307694
+      y: -0.103807695
+      width: 0.3653846
+      height: 0.88461536
+    Uv:
+      serializedVersion: 2
+      x: 0.09207589
+      y: 0.6051683
+      width: 0.021205356
+      height: 0.05528846
+  - Id: 491
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.021692308
+      y: -0.103807695
+      width: 0.61538464
+      height: 0.88461536
+    Uv:
+      serializedVersion: 2
+      x: 0.6813616
+      y: 0.54747593
+      width: 0.035714287
+      height: 0.05528846
+  - Id: 492
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.06976923
+      y: -0.10280769
+      width: 0.71153843
+      height: 0.88461536
+    Uv:
+      serializedVersion: 2
+      x: 0.30301338
+      y: 0.54747593
+      width: 0.04129464
+      height: 0.05528846
+  - Id: 493
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.021192309
+      y: -0.103807695
+      width: 0.61538464
+      height: 0.88461536
+    Uv:
+      serializedVersion: 2
+      x: 0.718192
+      y: 0.54747593
+      width: 0.035714287
+      height: 0.05528846
+  - Id: 494
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.012076923
+      y: -0.11038461
+      width: 0.59615386
+      height: 0.7307692
+    Uv:
+      serializedVersion: 2
+      x: 0.8186384
+      y: 0.7145433
+      width: 0.034598213
+      height: 0.045673076
+  - Id: 495
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.031307694
+      y: -0.103807695
+      width: 0.63461536
+      height: 0.88461536
+    Uv:
+      serializedVersion: 2
+      x: 0.42131695
+      y: 0.54747593
+      width: 0.03683036
+      height: 0.05528846
+  - Id: 496
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.07938462
+      y: -0.10942308
+      width: 0.7307692
+      height: 0.90384614
+    Uv:
+      serializedVersion: 2
+      x: 0.04408482
+      y: 0.54747593
+      width: 0.042410713
+      height: 0.056490384
+  - Id: 497
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.07938462
+      y: -0.11942308
+      width: 0.7307692
+      height: 0.90384614
+    Uv:
+      serializedVersion: 2
+      x: 0.08761161
+      y: 0.54747593
+      width: 0.042410713
+      height: 0.056490384
+  - Id: 498
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.012076923
+      y: -0.10530769
+      width: 0.59615386
+      height: 0.88461536
+    Uv:
+      serializedVersion: 2
+      x: 0.9001116
+      y: 0.54747593
+      width: 0.034598213
+      height: 0.05528846
+  - Id: 499
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.021192309
+      y: -0.103307694
+      width: 0.61538464
+      height: 0.88461536
+    Uv:
+      serializedVersion: 2
+      x: 0.75502235
+      y: 0.54747593
+      width: 0.035714287
+      height: 0.05528846
+  - Id: 500
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.031307694
+      y: -0.10080769
+      width: 0.63461536
+      height: 0.88461536
+    Uv:
+      serializedVersion: 2
+      x: 0.45926338
+      y: 0.54747593
+      width: 0.03683036
+      height: 0.05528846
+  - Id: 501
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.021192309
+      y: -0.10230769
+      width: 0.61538464
+      height: 0.88461536
+    Uv:
+      serializedVersion: 2
+      x: 0.79185265
+      y: 0.54747593
+      width: 0.035714287
+      height: 0.05528846
+  - Id: 502
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.0024615384
+      y: -0.10430769
+      width: 0.5769231
+      height: 0.88461536
+    Uv:
+      serializedVersion: 2
+      x: 0.03515625
+      y: 0.6051683
+      width: 0.03348214
+      height: 0.05528846
+  - Id: 504
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.011576924
+      y: -0.10080769
+      width: 0.59615386
+      height: 0.88461536
+    Uv:
+      serializedVersion: 2
+      x: 0.9358259
+      y: 0.54747593
+      width: 0.034598213
+      height: 0.05528846
+  - Id: 505
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.067
+      y: -0.10753846
+      width: 0.5
+      height: 0.6730769
+    Uv:
+      serializedVersion: 2
+      x: 0.47712055
+      y: 0.76382214
+      width: 0.029017856
+      height: 0.042067308
+  - Id: 506
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.040692307
+      y: -0.09842308
+      width: 0.3653846
+      height: 0.65384614
+    Uv:
+      serializedVersion: 2
+      x: 0.92466515
+      y: 0.76382214
+      width: 0.021205356
+      height: 0.040865384
+  - Id: 507
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.068
+      y: -0.105038464
+      width: 0.5
+      height: 0.6730769
+    Uv:
+      serializedVersion: 2
+      x: 0.5072545
+      y: 0.76382214
+      width: 0.029017856
+      height: 0.042067308
+  - Id: 508
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.0705
+      y: -0.10803846
+      width: 0.5
+      height: 0.6730769
+    Uv:
+      serializedVersion: 2
+      x: 0.5373884
+      y: 0.76382214
+      width: 0.029017856
+      height: 0.042067308
+  - Id: 509
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.08623077
+      y: -0.096923076
+      width: 0.53846157
+      height: 0.65384614
+    Uv:
+      serializedVersion: 2
+      x: 0.76841515
+      y: 0.76382214
+      width: 0.03125
+      height: 0.040865384
+  - Id: 510
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.065
+      y: -0.11103846
+      width: 0.5
+      height: 0.6730769
+    Uv:
+      serializedVersion: 2
+      x: 0.56752235
+      y: 0.76382214
+      width: 0.029017856
+      height: 0.042067308
+  - Id: 511
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.0645
+      y: -0.10803846
+      width: 0.5
+      height: 0.6730769
+    Uv:
+      serializedVersion: 2
+      x: 0.59765625
+      y: 0.76382214
+      width: 0.029017856
+      height: 0.042067308
+  - Id: 512
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.0685
+      y: -0.09842308
+      width: 0.5
+      height: 0.65384614
+    Uv:
+      serializedVersion: 2
+      x: 0.8655134
+      y: 0.76382214
+      width: 0.029017856
+      height: 0.040865384
+  - Id: 513
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.0675
+      y: -0.10803846
+      width: 0.5
+      height: 0.6730769
+    Uv:
+      serializedVersion: 2
+      x: 0.62779015
+      y: 0.76382214
+      width: 0.029017856
+      height: 0.042067308
+  - Id: 514
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.0675
+      y: -0.10803846
+      width: 0.5
+      height: 0.6730769
+    Uv:
+      serializedVersion: 2
+      x: 0.6579241
+      y: 0.76382214
+      width: 0.029017856
+      height: 0.042067308
+  - Id: 515
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: 0.029653845
+      y: 0.031653848
+      width: 0.30769232
+      height: 0.30769232
+    Uv:
+      serializedVersion: 2
+      x: 0.9302455
+      y: 0.95252407
+      width: 0.017857144
+      height: 0.01923077
+  - Id: 516
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: 0.029153846
+      y: -0.10080769
+      width: 0.30769232
+      height: 0.63461536
+    Uv:
+      serializedVersion: 2
+      x: 0.50279015
+      y: 0.8094952
+      width: 0.017857144
+      height: 0.03966346
+  - Id: 517
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.04776923
+      y: -0.10080769
+      width: 0.46153846
+      height: 0.63461536
+    Uv:
+      serializedVersion: 2
+      x: 0.30970982
+      y: 0.8094952
+      width: 0.026785715
+      height: 0.03966346
+  - Id: 518
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.076615386
+      y: -0.100307696
+      width: 0.5192308
+      height: 0.63461536
+    Uv:
+      serializedVersion: 2
+      x: 0.2204241
+      y: 0.8094952
+      width: 0.03013393
+      height: 0.03966346
+  - Id: 519
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.047269233
+      y: -0.10080769
+      width: 0.46153846
+      height: 0.63461536
+    Uv:
+      serializedVersion: 2
+      x: 0.33761162
+      y: 0.8094952
+      width: 0.026785715
+      height: 0.03966346
+  - Id: 520
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.04776923
+      y: -0.10573077
+      width: 0.46153846
+      height: 0.53846157
+    Uv:
+      serializedVersion: 2
+      x: 0.33984375
+      y: 0.8876202
+      width: 0.026785715
+      height: 0.033653848
+  - Id: 521
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.057384614
+      y: -0.10080769
+      width: 0.48076922
+      height: 0.63461536
+    Uv:
+      serializedVersion: 2
+      x: 0.25167412
+      y: 0.8094952
+      width: 0.027901785
+      height: 0.03966346
+  - Id: 522
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.08623077
+      y: -0.107923076
+      width: 0.53846157
+      height: 0.65384614
+    Uv:
+      serializedVersion: 2
+      x: 0.80078125
+      y: 0.76382214
+      width: 0.03125
+      height: 0.040865384
+  - Id: 523
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.08623077
+      y: -0.11392308
+      width: 0.53846157
+      height: 0.65384614
+    Uv:
+      serializedVersion: 2
+      x: 0.83314735
+      y: 0.76382214
+      width: 0.03125
+      height: 0.040865384
+  - Id: 524
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.04776923
+      y: -0.10130769
+      width: 0.46153846
+      height: 0.63461536
+    Uv:
+      serializedVersion: 2
+      x: 0.36551338
+      y: 0.8094952
+      width: 0.026785715
+      height: 0.03966346
+  - Id: 525
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.047269233
+      y: -0.100307696
+      width: 0.46153846
+      height: 0.63461536
+    Uv:
+      serializedVersion: 2
+      x: 0.39341518
+      y: 0.8094952
+      width: 0.026785715
+      height: 0.03966346
+  - Id: 526
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.057384614
+      y: -0.09880769
+      width: 0.48076922
+      height: 0.63461536
+    Uv:
+      serializedVersion: 2
+      x: 0.28069195
+      y: 0.8094952
+      width: 0.027901785
+      height: 0.03966346
+  - Id: 527
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.047269233
+      y: -0.099807695
+      width: 0.46153846
+      height: 0.63461536
+    Uv:
+      serializedVersion: 2
+      x: 0.42131695
+      y: 0.8094952
+      width: 0.026785715
+      height: 0.03966346
+  - Id: 528
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.038153846
+      y: -0.10080769
+      width: 0.44230768
+      height: 0.63461536
+    Uv:
+      serializedVersion: 2
+      x: 0.44921875
+      y: 0.8094952
+      width: 0.025669644
+      height: 0.03966346
+  - Id: 529
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.037653845
+      y: -0.09880769
+      width: 0.44230768
+      height: 0.63461536
+    Uv:
+      serializedVersion: 2
+      x: 0.47600445
+      y: 0.8094952
+      width: 0.025669644
+      height: 0.03966346
+  - Id: 530
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.07465385
+      y: -0.10546154
+      width: 0.44230768
+      height: 0.5769231
+    Uv:
+      serializedVersion: 2
+      x: 0.27957588
+      y: 0.8503606
+      width: 0.025669644
+      height: 0.036057692
+  - Id: 531
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.059076924
+      y: -0.10546154
+      width: 0.34615386
+      height: 0.5769231
+    Uv:
+      serializedVersion: 2
+      x: 0.49386162
+      y: 0.8503606
+      width: 0.020089285
+      height: 0.036057692
+  - Id: 532
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.07565384
+      y: -0.10296154
+      width: 0.44230768
+      height: 0.5769231
+    Uv:
+      serializedVersion: 2
+      x: 0.30636162
+      y: 0.8503606
+      width: 0.025669644
+      height: 0.036057692
+  - Id: 533
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.07765385
+      y: -0.10546154
+      width: 0.44230768
+      height: 0.5769231
+    Uv:
+      serializedVersion: 2
+      x: 0.33314732
+      y: 0.8503606
+      width: 0.025669644
+      height: 0.036057692
+  - Id: 534
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.093384616
+      y: -0.104461536
+      width: 0.48076922
+      height: 0.5769231
+    Uv:
+      serializedVersion: 2
+      x: 0.25055805
+      y: 0.8503606
+      width: 0.027901785
+      height: 0.036057692
+  - Id: 535
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.073153846
+      y: -0.107961535
+      width: 0.44230768
+      height: 0.5769231
+    Uv:
+      serializedVersion: 2
+      x: 0.35993305
+      y: 0.8503606
+      width: 0.025669644
+      height: 0.036057692
+  - Id: 536
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.072653845
+      y: -0.10546154
+      width: 0.44230768
+      height: 0.5769231
+    Uv:
+      serializedVersion: 2
+      x: 0.38671875
+      y: 0.8503606
+      width: 0.025669644
+      height: 0.036057692
+  - Id: 537
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.07565384
+      y: -0.10546154
+      width: 0.44230768
+      height: 0.5769231
+    Uv:
+      serializedVersion: 2
+      x: 0.41350445
+      y: 0.8503606
+      width: 0.025669644
+      height: 0.036057692
+  - Id: 538
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.07515384
+      y: -0.10546154
+      width: 0.44230768
+      height: 0.5769231
+    Uv:
+      serializedVersion: 2
+      x: 0.44029018
+      y: 0.8503606
+      width: 0.025669644
+      height: 0.036057692
+  - Id: 539
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.07515384
+      y: -0.10546154
+      width: 0.44230768
+      height: 0.5769231
+    Uv:
+      serializedVersion: 2
+      x: 0.46707588
+      y: 0.8503606
+      width: 0.025669644
+      height: 0.036057692
+  - Id: 540
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: 0.0022692308
+      y: 0.0037692308
+      width: 0.28846154
+      height: 0.28846154
+    Uv:
+      serializedVersion: 2
+      x: 0.08537947
+      y: 0.97896636
+      width: 0.01674107
+      height: 0.018028846
+  - Id: 541
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: 0.0022692308
+      y: -0.10534615
+      width: 0.28846154
+      height: 0.5576923
+    Uv:
+      serializedVersion: 2
+      x: 0.27957588
+      y: 0.8876202
+      width: 0.01674107
+      height: 0.034855768
+  - Id: 542
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.05592308
+      y: -0.10534615
+      width: 0.40384614
+      height: 0.5576923
+    Uv:
+      serializedVersion: 2
+      x: 0.13337053
+      y: 0.8876202
+      width: 0.0234375
+      height: 0.034855768
+  - Id: 543
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.08426923
+      y: -0.10484616
+      width: 0.46153846
+      height: 0.5576923
+    Uv:
+      serializedVersion: 2
+      x: 0.02845982
+      y: 0.8876202
+      width: 0.026785715
+      height: 0.034855768
+  - Id: 544
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.055423077
+      y: -0.10584615
+      width: 0.40384614
+      height: 0.5576923
+    Uv:
+      serializedVersion: 2
+      x: 0.1579241
+      y: 0.8876202
+      width: 0.0234375
+      height: 0.034855768
+  - Id: 545
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.055423077
+      y: -0.10026923
+      width: 0.40384614
+      height: 0.46153846
+    Uv:
+      serializedVersion: 2
+      x: 0.77845985
+      y: 0.8876202
+      width: 0.0234375
+      height: 0.028846154
+  - Id: 546
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.065038465
+      y: -0.10584615
+      width: 0.42307693
+      height: 0.5576923
+    Uv:
+      serializedVersion: 2
+      x: 0.05636161
+      y: 0.8876202
+      width: 0.02455357
+      height: 0.034855768
+  - Id: 547
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.09388462
+      y: -0.103346154
+      width: 0.48076922
+      height: 0.5576923
+    Uv:
+      serializedVersion: 2
+      x: 0.94140625
+      y: 0.8503606
+      width: 0.027901785
+      height: 0.034855768
+  - Id: 548
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.09388462
+      y: -0.10834616
+      width: 0.48076922
+      height: 0.5576923
+    Uv:
+      serializedVersion: 2
+      x: 0.9704241
+      y: 0.8503606
+      width: 0.027901785
+      height: 0.034855768
+  - Id: 549
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.055423077
+      y: -0.10634615
+      width: 0.40384614
+      height: 0.5576923
+    Uv:
+      serializedVersion: 2
+      x: 0.18247768
+      y: 0.8876202
+      width: 0.0234375
+      height: 0.034855768
+  - Id: 550
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.055423077
+      y: -0.10534615
+      width: 0.40384614
+      height: 0.5576923
+    Uv:
+      serializedVersion: 2
+      x: 0.20703125
+      y: 0.8876202
+      width: 0.0234375
+      height: 0.034855768
+  - Id: 551
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.065038465
+      y: -0.103846155
+      width: 0.42307693
+      height: 0.5576923
+    Uv:
+      serializedVersion: 2
+      x: 0.08203125
+      y: 0.8876202
+      width: 0.02455357
+      height: 0.034855768
+  - Id: 552
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.065038465
+      y: -0.10484616
+      width: 0.42307693
+      height: 0.5576923
+    Uv:
+      serializedVersion: 2
+      x: 0.10770089
+      y: 0.8876202
+      width: 0.02455357
+      height: 0.034855768
+  - Id: 553
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.045807693
+      y: -0.10584615
+      width: 0.3846154
+      height: 0.5576923
+    Uv:
+      serializedVersion: 2
+      x: 0.25613838
+      y: 0.8876202
+      width: 0.02232143
+      height: 0.034855768
+  - Id: 554
+    Advance: 0
+    Plane:
+      serializedVersion: 2
+      x: -0.055423077
+      y: -0.103846155
+      width: 0.40384614
+      height: 0.5576923
+    Uv:
+      serializedVersion: 2
+      x: 0.23158482
+      y: 0.8876202
+      width: 0.0234375
+      height: 0.034855768
+  - Id: 579
+    Advance: 0.235
+    Plane:
+      serializedVersion: 2
+      x: -0.16173077
+      y: -0.10323077
+      width: 0.53846157
+      height: 1.0384616
+    Uv:
+      serializedVersion: 2
+      x: 0.1657366
+      y: 0.23978366
+      width: 0.03125
+      height: 0.06490385
+  - Id: 580
+    Advance: 0.235
+    Plane:
+      serializedVersion: 2
+      x: -0.093423076
+      y: -0.09730769
+      width: 0.40384614
+      height: 1.1346154
+    Uv:
+      serializedVersion: 2
+      x: 0.516183
+      y: 0.094350964
+      width: 0.0234375
+      height: 0.070913464
+  - Id: 581
+    Advance: 0.238
+    Plane:
+      serializedVersion: 2
+      x: -0.051423077
+      y: -0.40026924
+      width: 0.40384614
+      height: 1.2115384
+    Uv:
+      serializedVersion: 2
+      x: 0.8822545
+      y: 0.00060096156
+      width: 0.0234375
+      height: 0.07572115
+  - Id: 582
+    Advance: 0.235
+    Plane:
+      serializedVersion: 2
+      x: -0.1225
+      y: -0.09769231
+      width: 0.5
+      height: 1.1153846
+    Uv:
+      serializedVersion: 2
+      x: 0.00055803574
+      y: 0.1688702
+      width: 0.029017856
+      height: 0.069711536
+  - Id: 583
+    Advance: 0.235
+    Plane:
+      serializedVersion: 2
+      x: -0.1135
+      y: -0.09730769
+      width: 0.5
+      height: 1.1346154
+    Uv:
+      serializedVersion: 2
+      x: 0.48604912
+      y: 0.094350964
+      width: 0.029017856
+      height: 0.070913464
+  - Id: 584
+    Advance: 0.238
+    Plane:
+      serializedVersion: 2
+      x: -0.1605
+      y: -0.39676923
+      width: 0.5
+      height: 1.2115384
+    Uv:
+      serializedVersion: 2
+      x: 0.8521205
+      y: 0.00060096156
+      width: 0.029017856
+      height: 0.07572115
+  - Id: 606
+    Advance: 0.993
+    Plane:
+      serializedVersion: 2
+      x: -0.07119231
+      y: -0.30784616
+      width: 1.1153846
+      height: 0.8076923
+    Uv:
+      serializedVersion: 2
+      x: 0.46819195
+      y: 0.66165864
+      width: 0.06473214
+      height: 0.050480768
+  - Id: 607
+    Advance: 0.993
+    Plane:
+      serializedVersion: 2
+      x: -0.07119231
+      y: -0.12588462
+      width: 1.1153846
+      height: 0.7307692
+    Uv:
+      serializedVersion: 2
+      x: 0.67466515
+      y: 0.7145433
+      width: 0.06473214
+      height: 0.045673076
+  - Id: 608
+    Advance: 0.993
+    Plane:
+      serializedVersion: 2
+      x: -0.07119231
+      y: -0.118961535
+      width: 1.1153846
+      height: 0.8269231
+    Uv:
+      serializedVersion: 2
+      x: 0.9123884
+      y: 0.6051683
+      width: 0.06473214
+      height: 0.051682692
+  - Id: 609
+    Advance: 0.993
+    Plane:
+      serializedVersion: 2
+      x: -0.07119231
+      y: -0.11942308
+      width: 1.1153846
+      height: 0.90384614
+    Uv:
+      serializedVersion: 2
+      x: 0.60546875
+      y: 0.48858172
+      width: 0.06473214
+      height: 0.056490384
+  - Id: 610
+    Advance: 0.993
+    Plane:
+      serializedVersion: 2
+      x: -0.07119231
+      y: -0.11907692
+      width: 1.1153846
+      height: 0.84615386
+    Uv:
+      serializedVersion: 2
+      x: 0.40011162
+      y: 0.6051683
+      width: 0.06473214
+      height: 0.052884616
+  - Id: 611
+    Advance: 0.993
+    Plane:
+      serializedVersion: 2
+      x: -0.07119231
+      y: -0.44015384
+      width: 1.1153846
+      height: 0.9423077
+    Uv:
+      serializedVersion: 2
+      x: 0.8677455
+      y: 0.30588943
+      width: 0.06473214
+      height: 0.058894232
+  - Id: 612
+    Advance: 0.993
+    Plane:
+      serializedVersion: 2
+      x: -0.07119231
+      y: -0.24957693
+      width: 1.1153846
+      height: 0.84615386
+    Uv:
+      serializedVersion: 2
+      x: 0.46595982
+      y: 0.6051683
+      width: 0.06473214
+      height: 0.052884616
+  - Id: 613
+    Advance: 0.993
+    Plane:
+      serializedVersion: 2
+      x: -0.07119231
+      y: -0.118961535
+      width: 1.1153846
+      height: 0.8269231
+    Uv:
+      serializedVersion: 2
+      x: 0.00055803574
+      y: 0.66165864
+      width: 0.06473214
+      height: 0.051682692
+  - Id: 614
+    Advance: 0.993
+    Plane:
+      serializedVersion: 2
+      x: -0.07119231
+      y: -0.42253846
+      width: 1.1153846
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.8108259
+      y: 0.36959136
+      width: 0.06473214
+      height: 0.057692308
+  - Id: 615
+    Advance: 0.993
+    Plane:
+      serializedVersion: 2
+      x: -0.07119231
+      y: -0.12107693
+      width: 1.1153846
+      height: 0.84615386
+    Uv:
+      serializedVersion: 2
+      x: 0.531808
+      y: 0.6051683
+      width: 0.06473214
+      height: 0.052884616
+  - Id: 616
+    Advance: 0.993
+    Plane:
+      serializedVersion: 2
+      x: -0.07119231
+      y: -0.43815383
+      width: 1.1153846
+      height: 0.9423077
+    Uv:
+      serializedVersion: 2
+      x: 0.93359375
+      y: 0.30588943
+      width: 0.06473214
+      height: 0.058894232
+  - Id: 632
+    Advance: 0.639
+    Plane:
+      serializedVersion: 2
+      x: -0.08973077
+      y: -0.49861538
+      width: 0.78846157
+      height: 1.0192307
+    Uv:
+      serializedVersion: 2
+      x: 0.781808
+      y: 0.23978366
+      width: 0.04575893
+      height: 0.06370192
+  - Id: 633
+    Advance: 0.639
+    Plane:
+      serializedVersion: 2
+      x: -0.08973077
+      y: -0.49376923
+      width: 0.78846157
+      height: 1.2115384
+    Uv:
+      serializedVersion: 2
+      x: 0.8052455
+      y: 0.00060096156
+      width: 0.04575893
+      height: 0.07572115
+  - Id: 634
+    Advance: 0.639
+    Plane:
+      serializedVersion: 2
+      x: -0.08973077
+      y: -0.49484617
+      width: 0.78846157
+      height: 1.3076923
+    Uv:
+      serializedVersion: 2
+      x: 0.39899555
+      y: 0.00060096156
+      width: 0.04575893
+      height: 0.08173077
+  - Id: 635
+    Advance: 0.639
+    Plane:
+      serializedVersion: 2
+      x: -0.08973077
+      y: -0.49657694
+      width: 0.78846157
+      height: 1.3461539
+    Uv:
+      serializedVersion: 2
+      x: 0.30524555
+      y: 0.00060096156
+      width: 0.04575893
+      height: 0.084134616
+  - Id: 636
+    Advance: 0.659
+    Plane:
+      serializedVersion: 2
+      x: -0.089346156
+      y: -0.49861538
+      width: 0.8076923
+      height: 1.0192307
+    Uv:
+      serializedVersion: 2
+      x: 0.59095985
+      y: 0.23978366
+      width: 0.046875
+      height: 0.06370192
+  - Id: 637
+    Advance: 0.639
+    Plane:
+      serializedVersion: 2
+      x: -0.08973077
+      y: -0.49861538
+      width: 0.78846157
+      height: 1.0192307
+    Uv:
+      serializedVersion: 2
+      x: 0.828683
+      y: 0.23978366
+      width: 0.04575893
+      height: 0.06370192
+  - Id: 638
+    Advance: 0.639
+    Plane:
+      serializedVersion: 2
+      x: -0.08973077
+      y: -0.49646154
+      width: 0.78846157
+      height: 1.3269231
+    Uv:
+      serializedVersion: 2
+      x: 0.35212055
+      y: 0.00060096156
+      width: 0.04575893
+      height: 0.082932696
+  - Id: 639
+    Advance: 0.659
+    Plane:
+      serializedVersion: 2
+      x: -0.089346156
+      y: -0.49861538
+      width: 0.8076923
+      height: 1.0192307
+    Uv:
+      serializedVersion: 2
+      x: 0.6389509
+      y: 0.23978366
+      width: 0.046875
+      height: 0.06370192
+  - Id: 640
+    Advance: 0.659
+    Plane:
+      serializedVersion: 2
+      x: -0.089346156
+      y: -0.49861538
+      width: 0.8076923
+      height: 1.0192307
+    Uv:
+      serializedVersion: 2
+      x: 0.686942
+      y: 0.23978366
+      width: 0.046875
+      height: 0.06370192
+  - Id: 641
+    Advance: 0.659
+    Plane:
+      serializedVersion: 2
+      x: -0.089346156
+      y: -0.49376923
+      width: 0.8076923
+      height: 1.2115384
+    Uv:
+      serializedVersion: 2
+      x: 0.7572545
+      y: 0.00060096156
+      width: 0.046875
+      height: 0.07572115
+  - Id: 653
+    Advance: 0.477
+    Plane:
+      serializedVersion: 2
+      x: -0.064576924
+      y: -0.106192306
+      width: 0.59615386
+      height: 0.86538464
+    Uv:
+      serializedVersion: 2
+      x: 0.114397325
+      y: 0.6051683
+      width: 0.034598213
+      height: 0.05408654
+  - Id: 654
+    Advance: 0.477
+    Plane:
+      serializedVersion: 2
+      x: -0.064576924
+      y: -0.10934615
+      width: 0.59615386
+      height: 1.0576923
+    Uv:
+      serializedVersion: 2
+      x: 0.7751116
+      y: 0.1688702
+      width: 0.034598213
+      height: 0.06610577
+  - Id: 655
+    Advance: 0.477
+    Plane:
+      serializedVersion: 2
+      x: -0.064576924
+      y: -0.23734616
+      width: 0.59615386
+      height: 0.8076923
+    Uv:
+      serializedVersion: 2
+      x: 0.6489955
+      y: 0.66165864
+      width: 0.034598213
+      height: 0.050480768
+  - Id: 656
+    Advance: 0.477
+    Plane:
+      serializedVersion: 2
+      x: -0.064576924
+      y: -0.29369232
+      width: 0.59615386
+      height: 0.86538464
+    Uv:
+      serializedVersion: 2
+      x: 0.1501116
+      y: 0.6051683
+      width: 0.034598213
+      height: 0.05408654
+  - Id: 657
+    Advance: 0.477
+    Plane:
+      serializedVersion: 2
+      x: -0.064576924
+      y: -0.28838462
+      width: 0.59615386
+      height: 1.2307693
+    Uv:
+      serializedVersion: 2
+      x: 0.72154015
+      y: 0.00060096156
+      width: 0.034598213
+      height: 0.07692308
+  - Id: 658
+    Advance: 0.477
+    Plane:
+      serializedVersion: 2
+      x: -0.064576924
+      y: -0.106192306
+      width: 0.59615386
+      height: 0.86538464
+    Uv:
+      serializedVersion: 2
+      x: 0.1858259
+      y: 0.6051683
+      width: 0.034598213
+      height: 0.05408654
+  - Id: 659
+    Advance: 0.477
+    Plane:
+      serializedVersion: 2
+      x: -0.064576924
+      y: -0.2951923
+      width: 0.59615386
+      height: 0.86538464
+    Uv:
+      serializedVersion: 2
+      x: 0.22154018
+      y: 0.6051683
+      width: 0.034598213
+      height: 0.05408654
+  - Id: 660
+    Advance: 0.477
+    Plane:
+      serializedVersion: 2
+      x: -0.064576924
+      y: -0.10888462
+      width: 0.59615386
+      height: 0.9807692
+    Uv:
+      serializedVersion: 2
+      x: 0.24162947
+      y: 0.30588943
+      width: 0.034598213
+      height: 0.061298076
+  - Id: 661
+    Advance: 0.477
+    Plane:
+      serializedVersion: 2
+      x: -0.064576924
+      y: -0.10888462
+      width: 0.59615386
+      height: 0.9807692
+    Uv:
+      serializedVersion: 2
+      x: 0.27734375
+      y: 0.30588943
+      width: 0.034598213
+      height: 0.061298076
+  - Id: 662
+    Advance: 0.477
+    Plane:
+      serializedVersion: 2
+      x: -0.064576924
+      y: -0.111
+      width: 0.59615386
+      height: 1
+    Uv:
+      serializedVersion: 2
+      x: 0.09430803
+      y: 0.30588943
+      width: 0.034598213
+      height: 0.0625
+  - Id: 663
+    Advance: 0.477
+    Plane:
+      serializedVersion: 2
+      x: -0.064576924
+      y: -0.1105
+      width: 0.59615386
+      height: 1
+    Uv:
+      serializedVersion: 2
+      x: 0.13002232
+      y: 0.30588943
+      width: 0.034598213
+      height: 0.0625
+  - Id: 667
+    Advance: 0.367
+    Plane:
+      serializedVersion: 2
+      x: -0.12161539
+      y: -0.3288846
+      width: 0.5192308
+      height: 0.9807692
+    Uv:
+      serializedVersion: 2
+      x: 0.31305805
+      y: 0.30588943
+      width: 0.03013393
+      height: 0.061298076
+  - Id: 668
+    Advance: 0.367
+    Plane:
+      serializedVersion: 2
+      x: -0.13034615
+      y: -0.33203846
+      width: 0.5576923
+      height: 1.1730769
+    Uv:
+      serializedVersion: 2
+      x: 0.11774553
+      y: 0.094350964
+      width: 0.03236607
+      height: 0.073317304
+  - Id: 669
+    Advance: 0.367
+    Plane:
+      serializedVersion: 2
+      x: -0.12161539
+      y: -0.3291923
+      width: 0.5192308
+      height: 1.1153846
+    Uv:
+      serializedVersion: 2
+      x: 0.906808
+      y: 0.094350964
+      width: 0.03013393
+      height: 0.069711536
+  - Id: 670
+    Advance: 0.367
+    Plane:
+      serializedVersion: 2
+      x: -0.122346155
+      y: -0.33011538
+      width: 0.5576923
+      height: 0.7692308
+    Uv:
+      serializedVersion: 2
+      x: 0.40904018
+      y: 0.7145433
+      width: 0.03236607
+      height: 0.048076924
+  - Id: 671
+    Advance: 0.367
+    Plane:
+      serializedVersion: 2
+      x: -0.12161539
+      y: -0.50165385
+      width: 0.5192308
+      height: 0.9423077
+    Uv:
+      serializedVersion: 2
+      x: 0.6780134
+      y: 0.36959136
+      width: 0.03013393
+      height: 0.058894232
+  - Id: 672
+    Advance: 0.367
+    Plane:
+      serializedVersion: 2
+      x: -0.12161539
+      y: -0.51976925
+      width: 0.5192308
+      height: 0.96153843
+    Uv:
+      serializedVersion: 2
+      x: 0.69252235
+      y: 0.30588943
+      width: 0.03013393
+      height: 0.060096152
+  - Id: 673
+    Advance: 0.367
+    Plane:
+      serializedVersion: 2
+      x: -0.12161539
+      y: -0.50165385
+      width: 0.5192308
+      height: 0.9423077
+    Uv:
+      serializedVersion: 2
+      x: 0.7092634
+      y: 0.36959136
+      width: 0.03013393
+      height: 0.058894232
+  - Id: 674
+    Advance: 0.367
+    Plane:
+      serializedVersion: 2
+      x: -0.12161539
+      y: -0.3288846
+      width: 0.5192308
+      height: 0.9807692
+    Uv:
+      serializedVersion: 2
+      x: 0.34430805
+      y: 0.30588943
+      width: 0.03013393
+      height: 0.061298076
+  - Id: 675
+    Advance: 0.367
+    Plane:
+      serializedVersion: 2
+      x: -0.12161539
+      y: -0.3315769
+      width: 0.5192308
+      height: 1.0961539
+    Uv:
+      serializedVersion: 2
+      x: 0.1936384
+      y: 0.1688702
+      width: 0.03013393
+      height: 0.068509616
+  - Id: 676
+    Advance: 0.367
+    Plane:
+      serializedVersion: 2
+      x: -0.12161539
+      y: -0.3336923
+      width: 0.5192308
+      height: 1.1153846
+    Uv:
+      serializedVersion: 2
+      x: 0.938058
+      y: 0.094350964
+      width: 0.03013393
+      height: 0.069711536
+  - Id: 677
+    Advance: 0.367
+    Plane:
+      serializedVersion: 2
+      x: -0.12161539
+      y: -0.33319232
+      width: 0.5192308
+      height: 1.1153846
+    Uv:
+      serializedVersion: 2
+      x: 0.969308
+      y: 0.094350964
+      width: 0.03013393
+      height: 0.069711536
+  - Id: 684
+    Advance: 1.209
+    Plane:
+      serializedVersion: 2
+      x: -0.06896154
+      y: -0.33246154
+      width: 1.3269231
+      height: 1.0769231
+    Uv:
+      serializedVersion: 2
+      x: 0.2248884
+      y: 0.1688702
+      width: 0.077008925
+      height: 0.067307696
+  - Id: 685
+    Advance: 1.209
+    Plane:
+      serializedVersion: 2
+      x: -0.06896154
+      y: -0.32976922
+      width: 1.3269231
+      height: 0.96153843
+    Uv:
+      serializedVersion: 2
+      x: 0.37555805
+      y: 0.30588943
+      width: 0.077008925
+      height: 0.060096152
+  - Id: 686
+    Advance: 1.209
+    Plane:
+      serializedVersion: 2
+      x: -0.06896154
+      y: -0.40292308
+      width: 1.3269231
+      height: 0.90384614
+    Uv:
+      serializedVersion: 2
+      x: 0.52734375
+      y: 0.48858172
+      width: 0.077008925
+      height: 0.056490384
+  - Id: 687
+    Advance: 1.209
+    Plane:
+      serializedVersion: 2
+      x: -0.06896154
+      y: -0.40742308
+      width: 1.3269231
+      height: 1.1538461
+    Uv:
+      serializedVersion: 2
+      x: 0.15122768
+      y: 0.094350964
+      width: 0.077008925
+      height: 0.072115384
+  - Id: 688
+    Advance: 1.209
+    Plane:
+      serializedVersion: 2
+      x: -0.06896154
+      y: -0.33246154
+      width: 1.3269231
+      height: 1.0769231
+    Uv:
+      serializedVersion: 2
+      x: 0.30301338
+      y: 0.1688702
+      width: 0.077008925
+      height: 0.067307696
+  - Id: 694
+    Advance: 1.306
+    Plane:
+      serializedVersion: 2
+      x: -0.07565384
+      y: -0.33761537
+      width: 1.4423077
+      height: 1.0192307
+    Uv:
+      serializedVersion: 2
+      x: 0.19810268
+      y: 0.23978366
+      width: 0.08370536
+      height: 0.06370192
+  - Id: 695
+    Advance: 1.306
+    Plane:
+      serializedVersion: 2
+      x: -0.07565384
+      y: -0.33284616
+      width: 1.4423077
+      height: 0.8076923
+    Uv:
+      serializedVersion: 2
+      x: 0.38337055
+      y: 0.66165864
+      width: 0.08370536
+      height: 0.050480768
+  - Id: 696
+    Advance: 1.306
+    Plane:
+      serializedVersion: 2
+      x: -0.07565384
+      y: -0.33069232
+      width: 1.4423077
+      height: 1.1153846
+    Uv:
+      serializedVersion: 2
+      x: 0.5407366
+      y: 0.094350964
+      width: 0.08370536
+      height: 0.069711536
+  - Id: 697
+    Advance: 1.306
+    Plane:
+      serializedVersion: 2
+      x: -0.07565384
+      y: -0.33761537
+      width: 1.4423077
+      height: 1.0192307
+    Uv:
+      serializedVersion: 2
+      x: 0.28292412
+      y: 0.23978366
+      width: 0.08370536
+      height: 0.06370192
+  - Id: 699
+    Advance: 0.788
+    Plane:
+      serializedVersion: 2
+      x: -0.08003846
+      y: -0.11103846
+      width: 0.9230769
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.42131695
+      y: 0.4296875
+      width: 0.05357143
+      height: 0.057692308
+  - Id: 700
+    Advance: 0.788
+    Plane:
+      serializedVersion: 2
+      x: -0.08003846
+      y: -0.11103846
+      width: 0.9230769
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.47600445
+      y: 0.4296875
+      width: 0.05357143
+      height: 0.057692308
+  - Id: 704
+    Advance: 0.507
+    Plane:
+      serializedVersion: 2
+      x: -0.091115385
+      y: -0.49073076
+      width: 0.7692308
+      height: 1.2884616
+    Uv:
+      serializedVersion: 2
+      x: 0.44587055
+      y: 0.00060096156
+      width: 0.04464286
+      height: 0.08052885
+  - Id: 705
+    Advance: 0.507
+    Plane:
+      serializedVersion: 2
+      x: -0.091115385
+      y: -0.49342307
+      width: 0.7692308
+      height: 1.4038461
+    Uv:
+      serializedVersion: 2
+      x: 0.14899553
+      y: 0.00060096156
+      width: 0.04464286
+      height: 0.087740384
+  - Id: 706
+    Advance: 0.507
+    Plane:
+      serializedVersion: 2
+      x: -0.091115385
+      y: -0.49073076
+      width: 0.7692308
+      height: 1.2884616
+    Uv:
+      serializedVersion: 2
+      x: 0.49162945
+      y: 0.00060096156
+      width: 0.04464286
+      height: 0.08052885
+  - Id: 712
+    Advance: 0.983
+    Plane:
+      serializedVersion: 2
+      x: -0.07369231
+      y: -0.12053846
+      width: 1.1153846
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.8766741
+      y: 0.36959136
+      width: 0.06473214
+      height: 0.057692308
+  - Id: 713
+    Advance: 0.983
+    Plane:
+      serializedVersion: 2
+      x: -0.07369231
+      y: -0.31653845
+      width: 1.1153846
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.00055803574
+      y: 0.4296875
+      width: 0.06473214
+      height: 0.057692308
+  - Id: 714
+    Advance: 0.983
+    Plane:
+      serializedVersion: 2
+      x: -0.07369231
+      y: -0.3116923
+      width: 1.1153846
+      height: 1.1153846
+    Uv:
+      serializedVersion: 2
+      x: 0.69140625
+      y: 0.094350964
+      width: 0.06473214
+      height: 0.069711536
+  - Id: 715
+    Advance: 0.983
+    Plane:
+      serializedVersion: 2
+      x: -0.07369231
+      y: -0.12323077
+      width: 1.1153846
+      height: 1.0384616
+    Uv:
+      serializedVersion: 2
+      x: 0.844308
+      y: 0.1688702
+      width: 0.06473214
+      height: 0.06490385
+  - Id: 716
+    Advance: 0.983
+    Plane:
+      serializedVersion: 2
+      x: -0.07369231
+      y: -0.4216154
+      width: 1.1153846
+      height: 1.0192307
+    Uv:
+      serializedVersion: 2
+      x: 0.36774555
+      y: 0.23978366
+      width: 0.06473214
+      height: 0.06370192
+  - Id: 717
+    Advance: 0.983
+    Plane:
+      serializedVersion: 2
+      x: -0.07369231
+      y: -0.12534615
+      width: 1.1153846
+      height: 1.0576923
+    Uv:
+      serializedVersion: 2
+      x: 0.5876116
+      y: 0.1688702
+      width: 0.06473214
+      height: 0.06610577
+  - Id: 722
+    Advance: 0.774
+    Plane:
+      serializedVersion: 2
+      x: -0.07242308
+      y: -0.285
+      width: 0.90384614
+      height: 1
+    Uv:
+      serializedVersion: 2
+      x: 0.875558
+      y: 0.23978366
+      width: 0.05245536
+      height: 0.0625
+  - Id: 723
+    Advance: 0.774
+    Plane:
+      serializedVersion: 2
+      x: -0.07242308
+      y: -0.285
+      width: 0.90384614
+      height: 1
+    Uv:
+      serializedVersion: 2
+      x: 0.9291295
+      y: 0.23978366
+      width: 0.05245536
+      height: 0.0625
+  - Id: 724
+    Advance: 0.774
+    Plane:
+      serializedVersion: 2
+      x: -0.07242308
+      y: -0.2876923
+      width: 0.90384614
+      height: 1.1153846
+    Uv:
+      serializedVersion: 2
+      x: 0.7572545
+      y: 0.094350964
+      width: 0.05245536
+      height: 0.069711536
+  - Id: 729
+    Advance: 0.882
+    Plane:
+      serializedVersion: 2
+      x: -0.07438235
+      y: -0.124653846
+      width: 1
+      height: 0.9423077
+    Uv:
+      serializedVersion: 2
+      x: 0.12332589
+      y: 0.36959136
+      width: 0.058035713
+      height: 0.058894232
+  - Id: 730
+    Advance: 0.882
+    Plane:
+      serializedVersion: 2
+      x: -0.07438235
+      y: -0.12626924
+      width: 1
+      height: 0.96153843
+    Uv:
+      serializedVersion: 2
+      x: 0.45368305
+      y: 0.30588943
+      width: 0.058035713
+      height: 0.060096152
+  - Id: 731
+    Advance: 0.882
+    Plane:
+      serializedVersion: 2
+      x: -0.07438235
+      y: -0.11934616
+      width: 1
+      height: 1.0576923
+    Uv:
+      serializedVersion: 2
+      x: 0.71595985
+      y: 0.1688702
+      width: 0.058035713
+      height: 0.06610577
+  - Id: 732
+    Advance: 0.882
+    Plane:
+      serializedVersion: 2
+      x: -0.07438235
+      y: -0.4188846
+      width: 1
+      height: 1.2307693
+    Uv:
+      serializedVersion: 2
+      x: 0.6623884
+      y: 0.00060096156
+      width: 0.058035713
+      height: 0.07692308
+  - Id: 735
+    Advance: 0.877
+    Plane:
+      serializedVersion: 2
+      x: -0.070346154
+      y: -0.12434615
+      width: 1.0576923
+      height: 1.0576923
+    Uv:
+      serializedVersion: 2
+      x: 0.65345985
+      y: 0.1688702
+      width: 0.06138393
+      height: 0.06610577
+  - Id: 736
+    Advance: 0.877
+    Plane:
+      serializedVersion: 2
+      x: -0.070346154
+      y: -0.42238462
+      width: 1.0576923
+      height: 1.2307693
+    Uv:
+      serializedVersion: 2
+      x: 0.5373884
+      y: 0.00060096156
+      width: 0.06138393
+      height: 0.07692308
+  - Id: 737
+    Advance: 0.877
+    Plane:
+      serializedVersion: 2
+      x: -0.06984615
+      y: -0.11853846
+      width: 1.0576923
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.19140625
+      y: 0.4296875
+      width: 0.06138393
+      height: 0.057692308
+  - Id: 738
+    Advance: 0.877
+    Plane:
+      serializedVersion: 2
+      x: -0.070346154
+      y: -0.11923077
+      width: 1.0576923
+      height: 1.0384616
+    Uv:
+      serializedVersion: 2
+      x: 0.91015625
+      y: 0.1688702
+      width: 0.06138393
+      height: 0.06490385
+  - Id: 739
+    Advance: 0.877
+    Plane:
+      serializedVersion: 2
+      x: -0.06984615
+      y: -0.11923077
+      width: 1.0576923
+      height: 1.0384616
+    Uv:
+      serializedVersion: 2
+      x: 0.00055803574
+      y: 0.23978366
+      width: 0.06138393
+      height: 0.06490385
+  - Id: 740
+    Advance: 0.877
+    Plane:
+      serializedVersion: 2
+      x: -0.070346154
+      y: -0.12092308
+      width: 1.0576923
+      height: 1.1538461
+    Uv:
+      serializedVersion: 2
+      x: 0.22935268
+      y: 0.094350964
+      width: 0.06138393
+      height: 0.072115384
+  - Id: 741
+    Advance: 0.877
+    Plane:
+      serializedVersion: 2
+      x: -0.070346154
+      y: -0.3098846
+      width: 1.0576923
+      height: 1.2307693
+    Uv:
+      serializedVersion: 2
+      x: 0.5998884
+      y: 0.00060096156
+      width: 0.06138393
+      height: 0.07692308
+  - Id: 742
+    Advance: 0.877
+    Plane:
+      serializedVersion: 2
+      x: -0.070346154
+      y: -0.4406923
+      width: 1.0576923
+      height: 1.3653846
+    Uv:
+      serializedVersion: 2
+      x: 0.19475447
+      y: 0.00060096156
+      width: 0.06138393
+      height: 0.085336536
+  - Id: 743
+    Advance: 0.877
+    Plane:
+      serializedVersion: 2
+      x: -0.070346154
+      y: -0.12141346
+      width: 1.0576923
+      height: 1.1730769
+    Uv:
+      serializedVersion: 2
+      x: 0.00055803574
+      y: 0.094350964
+      width: 0.06138393
+      height: 0.073317304
+  - Id: 751
+    Advance: 0.695
+    Plane:
+      serializedVersion: 2
+      x: -0.073076926
+      y: -0.33138463
+      width: 0.84615386
+      height: 1.4807693
+    Uv:
+      serializedVersion: 2
+      x: 0.00055803574
+      y: 0.00060096156
+      width: 0.04910714
+      height: 0.09254808
+  - Id: 752
+    Advance: 0.695
+    Plane:
+      serializedVersion: 2
+      x: -0.073573425
+      y: -0.33107692
+      width: 0.8076923
+      height: 1.3461539
+    Uv:
+      serializedVersion: 2
+      x: 0.25725445
+      y: 0.00060096156
+      width: 0.046875
+      height: 0.084134616
+  - Id: 753
+    Advance: 0.695
+    Plane:
+      serializedVersion: 2
+      x: -0.069076926
+      y: -0.33376923
+      width: 0.84615386
+      height: 1.4615384
+    Uv:
+      serializedVersion: 2
+      x: 0.05078125
+      y: 0.00060096156
+      width: 0.04910714
+      height: 0.09134615
+  - Id: 754
+    Advance: 0.695
+    Plane:
+      serializedVersion: 2
+      x: -0.073573425
+      y: -0.63015383
+      width: 0.8076923
+      height: 1.4423077
+    Uv:
+      serializedVersion: 2
+      x: 0.10100447
+      y: 0.00060096156
+      width: 0.046875
+      height: 0.09014423
+  - Id: 761
+    Advance: 0.685
+    Plane:
+      serializedVersion: 2
+      x: -0.07134616
+      y: -0.32803845
+      width: 0.8076923
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.68247765
+      y: 0.4296875
+      width: 0.046875
+      height: 0.057692308
+  - Id: 762
+    Advance: 0.685
+    Plane:
+      serializedVersion: 2
+      x: -0.07134616
+      y: -0.5181923
+      width: 0.8076923
+      height: 1.1153846
+    Uv:
+      serializedVersion: 2
+      x: 0.8108259
+      y: 0.094350964
+      width: 0.046875
+      height: 0.069711536
+  - Id: 763
+    Advance: 0.685
+    Plane:
+      serializedVersion: 2
+      x: -0.07134616
+      y: -0.3311923
+      width: 0.8076923
+      height: 1.1153846
+    Uv:
+      serializedVersion: 2
+      x: 0.858817
+      y: 0.094350964
+      width: 0.046875
+      height: 0.069711536
+  - Id: 764
+    Advance: 0.685
+    Plane:
+      serializedVersion: 2
+      x: -0.07134616
+      y: -0.47496155
+      width: 0.8076923
+      height: 1.0769231
+    Uv:
+      serializedVersion: 2
+      x: 0.43917412
+      y: 0.1688702
+      width: 0.046875
+      height: 0.067307696
+  - Id: 765
+    Advance: 0.685
+    Plane:
+      serializedVersion: 2
+      x: -0.07134616
+      y: -0.33073077
+      width: 0.8076923
+      height: 1.0384616
+    Uv:
+      serializedVersion: 2
+      x: 0.11774553
+      y: 0.23978366
+      width: 0.046875
+      height: 0.06490385
+  - Id: 771
+    Advance: 0.405
+    Plane:
+      serializedVersion: 2
+      x: -0.06673077
+      y: -0.10319231
+      width: 0.53846157
+      height: 0.86538464
+    Uv:
+      serializedVersion: 2
+      x: 0.25725445
+      y: 0.6051683
+      width: 0.03125
+      height: 0.05408654
+  - Id: 772
+    Advance: 0.405
+    Plane:
+      serializedVersion: 2
+      x: -0.06673077
+      y: -0.10426923
+      width: 0.53846157
+      height: 0.96153843
+    Uv:
+      serializedVersion: 2
+      x: 0.62779015
+      y: 0.30588943
+      width: 0.03125
+      height: 0.060096152
+  - Id: 773
+    Advance: 0.405
+    Plane:
+      serializedVersion: 2
+      x: -0.06673077
+      y: -0.10426923
+      width: 0.53846157
+      height: 0.96153843
+    Uv:
+      serializedVersion: 2
+      x: 0.66015625
+      y: 0.30588943
+      width: 0.03125
+      height: 0.060096152
+  - Id: 774
+    Advance: 0.405
+    Plane:
+      serializedVersion: 2
+      x: -0.06673077
+      y: -0.10319231
+      width: 0.53846157
+      height: 0.86538464
+    Uv:
+      serializedVersion: 2
+      x: 0.28962055
+      y: 0.6051683
+      width: 0.03125
+      height: 0.05408654
+  - Id: 775
+    Advance: 0.672
+    Plane:
+      serializedVersion: 2
+      x: -0.08284616
+      y: -0.1115
+      width: 0.8076923
+      height: 1
+    Uv:
+      serializedVersion: 2
+      x: 0.00055803574
+      y: 0.30588943
+      width: 0.046875
+      height: 0.0625
+  - Id: 776
+    Advance: 0.447
+    Plane:
+      serializedVersion: 2
+      x: -0.062846154
+      y: -0.32734615
+      width: 0.5576923
+      height: 1.0576923
+    Uv:
+      serializedVersion: 2
+      x: 0.8108259
+      y: 0.1688702
+      width: 0.03236607
+      height: 0.06610577
+  - Id: 777
+    Advance: 0.447
+    Plane:
+      serializedVersion: 2
+      x: -0.062846154
+      y: -0.3316154
+      width: 0.5576923
+      height: 0.7692308
+    Uv:
+      serializedVersion: 2
+      x: 0.44252232
+      y: 0.7145433
+      width: 0.03236607
+      height: 0.048076924
+  - Id: 778
+    Advance: 0.447
+    Plane:
+      serializedVersion: 2
+      x: -0.062846154
+      y: -0.3316154
+      width: 0.5576923
+      height: 0.7692308
+    Uv:
+      serializedVersion: 2
+      x: 0.47600445
+      y: 0.7145433
+      width: 0.03236607
+      height: 0.048076924
+  - Id: 780
+    Advance: 0.447
+    Plane:
+      serializedVersion: 2
+      x: -0.062846154
+      y: -0.32657692
+      width: 0.5576923
+      height: 1.0961539
+    Uv:
+      serializedVersion: 2
+      x: 0.1266741
+      y: 0.1688702
+      width: 0.03236607
+      height: 0.068509616
+  - Id: 781
+    Advance: 0.447
+    Plane:
+      serializedVersion: 2
+      x: -0.062846154
+      y: -0.32696155
+      width: 0.5576923
+      height: 1.0769231
+    Uv:
+      serializedVersion: 2
+      x: 0.48716518
+      y: 0.1688702
+      width: 0.03236607
+      height: 0.067307696
+  - Id: 782
+    Advance: 0.447
+    Plane:
+      serializedVersion: 2
+      x: -0.062846154
+      y: -0.32696155
+      width: 0.5576923
+      height: 1.0769231
+    Uv:
+      serializedVersion: 2
+      x: 0.52064735
+      y: 0.1688702
+      width: 0.03236607
+      height: 0.067307696
+  - Id: 783
+    Advance: 0.447
+    Plane:
+      serializedVersion: 2
+      x: -0.062846154
+      y: -0.33057693
+      width: 0.5576923
+      height: 1.0961539
+    Uv:
+      serializedVersion: 2
+      x: 0.16015625
+      y: 0.1688702
+      width: 0.03236607
+      height: 0.068509616
+  - Id: 784
+    Advance: 0.447
+    Plane:
+      serializedVersion: 2
+      x: -0.062846154
+      y: -0.32626924
+      width: 0.5576923
+      height: 0.96153843
+    Uv:
+      serializedVersion: 2
+      x: 0.5608259
+      y: 0.30588943
+      width: 0.03236607
+      height: 0.060096152
+  - Id: 785
+    Advance: 0.447
+    Plane:
+      serializedVersion: 2
+      x: -0.062846154
+      y: -0.32896155
+      width: 0.5576923
+      height: 1.0769231
+    Uv:
+      serializedVersion: 2
+      x: 0.5541295
+      y: 0.1688702
+      width: 0.03236607
+      height: 0.067307696
+  - Id: 786
+    Advance: 0.447
+    Plane:
+      serializedVersion: 2
+      x: -0.062846154
+      y: -0.32626924
+      width: 0.5576923
+      height: 0.96153843
+    Uv:
+      serializedVersion: 2
+      x: 0.594308
+      y: 0.30588943
+      width: 0.03236607
+      height: 0.060096152
+  - Id: 789
+    Advance: 0.531
+    Plane:
+      serializedVersion: 2
+      x: -0.07365385
+      y: -0.3295769
+      width: 0.6923077
+      height: 0.84615386
+    Uv:
+      serializedVersion: 2
+      x: 0.82421875
+      y: 0.6051683
+      width: 0.04017857
+      height: 0.052884616
+  - Id: 790
+    Advance: 0.76
+    Plane:
+      serializedVersion: 2
+      x: -0.07453846
+      y: -0.3353077
+      width: 0.9230769
+      height: 0.88461536
+    Uv:
+      serializedVersion: 2
+      x: 0.20591518
+      y: 0.54747593
+      width: 0.05357143
+      height: 0.05528846
+  - Id: 791
+    Advance: 0.76
+    Plane:
+      serializedVersion: 2
+      x: -0.07453846
+      y: -0.32892308
+      width: 0.9230769
+      height: 0.90384614
+    Uv:
+      serializedVersion: 2
+      x: 0.671317
+      y: 0.48858172
+      width: 0.05357143
+      height: 0.056490384
+  - Id: 792
+    Advance: 0.76
+    Plane:
+      serializedVersion: 2
+      x: -0.07453846
+      y: -0.3295769
+      width: 0.9230769
+      height: 0.84615386
+    Uv:
+      serializedVersion: 2
+      x: 0.71484375
+      y: 0.6051683
+      width: 0.05357143
+      height: 0.052884616
+  - Id: 793
+    Advance: 0.76
+    Plane:
+      serializedVersion: 2
+      x: -0.07453846
+      y: -0.33692306
+      width: 0.9230769
+      height: 0.90384614
+    Uv:
+      serializedVersion: 2
+      x: 0.7260045
+      y: 0.48858172
+      width: 0.05357143
+      height: 0.056490384
+  - Id: 794
+    Advance: 0.76
+    Plane:
+      serializedVersion: 2
+      x: -0.07453846
+      y: -0.52023077
+      width: 0.9230769
+      height: 1.0384616
+    Uv:
+      serializedVersion: 2
+      x: 0.06305803
+      y: 0.23978366
+      width: 0.05357143
+      height: 0.06490385
+  - Id: 795
+    Advance: 0.76
+    Plane:
+      serializedVersion: 2
+      x: -0.07453846
+      y: -0.3295769
+      width: 0.9230769
+      height: 0.84615386
+    Uv:
+      serializedVersion: 2
+      x: 0.76953125
+      y: 0.6051683
+      width: 0.05357143
+      height: 0.052884616
+  - Id: 796
+    Advance: 0.76
+    Plane:
+      serializedVersion: 2
+      x: -0.21434616
+      y: -0.3295769
+      width: 1.0576923
+      height: 0.84615386
+    Uv:
+      serializedVersion: 2
+      x: 0.59765625
+      y: 0.6051683
+      width: 0.06138393
+      height: 0.052884616
+  - Id: 797
+    Advance: 0.76
+    Plane:
+      serializedVersion: 2
+      x: -0.07453846
+      y: -0.33453846
+      width: 0.9230769
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.530692
+      y: 0.4296875
+      width: 0.05357143
+      height: 0.057692308
+  - Id: 798
+    Advance: 0.76
+    Plane:
+      serializedVersion: 2
+      x: -0.07453846
+      y: -0.65103847
+      width: 0.9230769
+      height: 1.1730769
+    Uv:
+      serializedVersion: 2
+      x: 0.06305803
+      y: 0.094350964
+      width: 0.05357143
+      height: 0.073317304
+  - Id: 799
+    Advance: 0.76
+    Plane:
+      serializedVersion: 2
+      x: -0.07453846
+      y: -0.6334231
+      width: 0.9230769
+      height: 1.1538461
+    Uv:
+      serializedVersion: 2
+      x: 0.34765625
+      y: 0.094350964
+      width: 0.05357143
+      height: 0.072115384
+  - Id: 807
+    Advance: 0.942
+    Plane:
+      serializedVersion: 2
+      x: -0.06896154
+      y: -0.12565385
+      width: 1.0769231
+      height: 0.9423077
+    Uv:
+      serializedVersion: 2
+      x: 0.00055803574
+      y: 0.36959136
+      width: 0.0625
+      height: 0.058894232
+  - Id: 811
+    Advance: 0.649
+    Plane:
+      serializedVersion: 2
+      x: -0.032
+      y: -0.10453846
+      width: 0.75
+      height: 0.9230769
+    Uv:
+      serializedVersion: 2
+      x: 0.8219866
+      y: 0.4296875
+      width: 0.043526787
+      height: 0.057692308
+  - Id: 812
+    Advance: 0.858
+    Plane:
+      serializedVersion: 2
+      x: -0.058884617
+      y: -0.33315384
+      width: 0.9807692
+      height: 0.9423077
+    Uv:
+      serializedVersion: 2
+      x: 0.18247768
+      y: 0.36959136
+      width: 0.05691964
+      height: 0.058894232
+  - Id: 813
+    Advance: 0.858
+    Plane:
+      serializedVersion: 2
+      x: -0.058884617
+      y: -0.32696155
+      width: 0.9807692
+      height: 1.0769231
+    Uv:
+      serializedVersion: 2
+      x: 0.38113838
+      y: 0.1688702
+      width: 0.05691964
+      height: 0.067307696
+  - Id: 814
+    Advance: 1.171
+    Plane:
+      serializedVersion: 2
+      x: -0.070846155
+      y: -0.33415386
+      width: 1.3076923
+      height: 0.9423077
+    Uv:
+      serializedVersion: 2
+      x: 0.72377235
+      y: 0.30588943
+      width: 0.07589286
+      height: 0.058894232
+  - Id: 815
+    Advance: 0.546
+    Plane:
+      serializedVersion: 2
+      x: -0.07161538
+      y: -0.33046153
+      width: 0.7692308
+      height: 0.5769231
+    Uv:
+      serializedVersion: 2
+      x: 0.17578125
+      y: 0.8503606
+      width: 0.04464286
+      height: 0.036057692
+  - Id: 1398
+    Advance: 0.472
+    Plane:
+      serializedVersion: 2
+      x: -0.065153845
+      y: -0.33511537
+      width: 0.6923077
+      height: 0.7692308
+    Uv:
+      serializedVersion: 2
+      x: 0.26060268
+      y: 0.7145433
+      width: 0.04017857
+      height: 0.048076924
+  kerning:
+    First: 
+    Second: 
+    Values: 
+    Columns: 0
+    Unit: 0
+  characters: 20000000210000002c0000002d0000002e000000300000003100000032000000330000003400000035000000360000003700000038000000390000003a000000060600000706000008060000090600000a0600000b0600000c0600000d0600000e0600000f060000100600001106000012060000130600001406000015060000160600001706000018060000190600001a0600001b0600001e0600001f060000200600002106000022060000230600002406000025060000260600002706000028060000290600002a0600002b0600002c0600002d0600002e0600002f060000300600003106000032060000330600003406000035060000360600003706000038060000390600003a0600003b0600003c0600003d0600003e0600003f060000400600004106000042060000430600004406000045060000460600004706000048060000490600004a0600004b0600004c0600004d0600004e0600004f060000500600005106000052060000530600005406000055060000560600005706000058060000590600005a0600005b0600005c0600005d0600005e0600005f060000600600006106000062060000630600006406000065060000660600006706000068060000690600006a0600006b0600006c0600006d0600006e0600006f060000700600007106000072060000730600007406000075060000760600007706000078060000790600007a0600007b0600007c0600007d0600007e0600007f060000800600008106000082060000830600008406000085060000860600008706000088060000890600008a0600008b0600008c0600008d0600008e0600008f060000900600009106000092060000930600009406000095060000960600009706000098060000990600009a0600009b0600009c0600009d0600009e0600009f060000a0060000a1060000a2060000a3060000a4060000a5060000a6060000a7060000a8060000a9060000aa060000ab060000ac060000ad060000ae060000af060000b0060000b1060000b2060000b3060000b4060000b5060000b6060000b7060000b8060000b9060000ba060000bb060000bc060000bd060000be060000bf060000c0060000c1060000c2060000c3060000c4060000c5060000c6060000c7060000c8060000c9060000ca060000cb060000cc060000cd060000ce060000cf060000d0060000d1060000d2060000d3060000d4060000d5060000d6060000d7060000d8060000d9060000da060000db060000dc060000de060000df060000e0060000e1060000e2060000e3060000e4060000e5060000e6060000e7060000e8060000e9060000ea060000eb060000ec060000ed060000ee060000ef060000f0060000f1060000f2060000f3060000f4060000f5060000f6060000f7060000f8060000f9060000fa060000fb060000fc060000fd060000fe060000ff060000
+  characterGlyphs: 000000008f000000800000008e0000007f0000006100000062000000630000006400000065000000660000006700000068000000690000006a0000008100000093000000940000009600000091000000920000009700000083000000880000008d00000098000000dd000000de000000db000000dc000000df000000ec000000f2000000ea000000cd000000ce000000e2000000840000008700000089000000ab010000010000003e0100003f010000a101000040010000ac01000003000000440100009c01000045010000460100004f0100000f0000005001000015000000590100001700000064010000190000006f0100001d000000740100002100000078010000250000007a0100008a0100008b010000ad010000ae010000af0100005d0000007d0100008301000086010000390000003f00000097010000470000005500000059000000b0010000ca000000cb000000e1000000c6000000c7000000e0000000c3000000cc000000aa000000a6000000b5000000e5000000c8000000d1000000cf000000ab000000ac000000e4000000c9000000d0000000b60000006b0000006c0000006d0000006e0000006f0000007000000071000000720000007300000074000000900000007d0000007e0000008a000000090000002d000000d800000041010000420100004301000002000000b7010000b8010000b9010000ba0100004701000048010000490100004a0100004b0100004c0100004d0100004e010000510100005201000053010000540100005501000056010000570100005a0100005b0100005c0100005d0100005e0100005f01000060010000610100006201000065010000660100006701000068010000690100006a0100006b0100006c0100006d0100007001000071010000720100007501000076010000790100007b010000290000007e0100007f010000800100008101000082010000840100008501000033000000350000008c0100008701000088010000890100008d0100008e0100008f010000900100009101000092010000930100009401000095010000960100009801000045000000990100009a0100009b01000050000000580100009d0100004b0000009e0100009f010000a2010000a3010000a4010000a5010000a6010000a7010000a8010000a9010000b1010000b2010000b3010000aa010000b4010000b50100005b000000b6010000820000004f000000f0000000f1000000ed000000ef000000e9000000e8000000eb0000008b000000d3000000d2000000d4000000d9000000e7000000d70000005f00000060000000da000000ee0000008c000000e3000000d5000000d6000000e6000000630100006e010000750000006c000000760000006e0000007700000078000000790000007a000000730000007400000073010000770100007c0100009b00000099000000a0010000
+  gsub: 00010000000a006c0018000244464c5400c46172616200c8002900dc00e400ec00f400fc0104010c0114011c0124012c01dc01e60134013c0144014c0154015c0164016c0174017c0184018c0194019c01a401ac01f001fa0204020e01b401bc0218027a022201c401cc01d4001061616c74020e63636d700240646c696701d866696e6101de696e697402166c69676101e46c6f636c01ea6c6f636c01f06c6f636c01f66d656469021e706e756d01fc726c6967024c726c69670260726c6967027672746c6d0202746e756d0208022a0000022600054b534820029a4b555220024252484720025e534e4420027c55524420029a00010000000106ee000300000001050a00010000000102f200010000000102f600010000000103b60001000000010540000100000001057600010000000105ac000100000001025600010000000102540001000000010252000400000001026e0002000000010718000200000001026600010000000102c200010000000102a200010000000102a60001000000010220000200000001059200020000000105c800020000000105fe00010000000102060001000000010204000600000001028c00020000000102ba000600080001028e00010008000101ea000600000001029000010000000101e000040008000101ee000100000001032c000100000001034e00060010000101ea000000040010000101e80000000600100001027a000100010010000101c000010006001000010278000200010010000101b200020005000800020276028800040010000101b4000300000001002600000001001600000001002500000001001100000001001200000001001000000001002700000001001300000001002800000002000000010000000200140004000000020015000400050000000a031a02d20254033802ea026203a603560302027000000004000b000d000e000f000000080019001a001b001d001f0021002300240000000900180019001a001b001d001f0021002300240000000900170019001a001b001d001f0021002300240000ffff000b0000000100020003000400050009000a000b000e000f0000ffff000b0000000100020003000400050009000a000c000e000f0000ffff000c00000001000200030004000500070009000a000b000e000f0000ffff000c00000001000200030004000500080009000a000d000e000f0000ffff000c00000001000200030004000500060009000a000b000e000f0001078c0001000107520002000106ee00030001069c0001000106ac00010001069600010001069a0008000106c200010001069c000106a2000106a0000106a6000106b40001067a000106cc0002000106ce0001000106ae00010690000106a60001068c000106a4000106aa000206b80003000a000a0049000206b60003000b000b0047000206b4000300a0008600a1000206a800030084008600a1000207180006004b008600a100b200b301070003000106be0001071600000001000000040003000106e2000105fe000000010000001c0003000106700001061a0000000100000022000106f000070664066806a206900696066c0670000300000001061c0001072e00010000001e0003000000010612000106dc00010000002000030002000205d8069000000002000100020003000200020652067e000000030001000300020684000b013c013d013e013f01400142014301440148014a014c000300020001069c06ba00010005000300020001069606ac000100070003000200010690069e00010006000206d400120090009100920093009400950096009700980099009a009b009c009d009e009f00a200a3000206ba00120080008100820083008400850086008700880089008a008b008c008d008e008f00a000a1000300030003061e063c063c000000080001000500020005000300030003060e0624062400000008000100070002000700030003000305fe060c060c00000008000100060002000600030004000405d605f405f405f40000000900010005000200050003000500030004000405c005d605d605d60000000900010007000200070003000700030004000406ac05b805b805b800000009000100060002000600030006000107f2001605fe0606060e0616061e0626062e0636063e0646064e069a0656065e0666066e0676067e068605cc05d205d8000300050005044c05680568056805680000000a0001000600020006000300060004000600020544001c01df01e001e101e201e301e401e501e601e701e801e901ea01eb01ec01ed01ee01ef01f001f101f201e901eb01f301f501f601f001f401f800020506001c01f901fa01fb01fc01fd01fe01ff0200020102020203020402050206020702080209020a020b020c02030205020d020f0210020a020e0211000204c8001c02120213021402150216021702180219021a021b021c021d021e021f022002210222022302240225021c021e02260228022902230227022a00010712001c05c005940598059c05a005a405a805a805c805ac05b005b405b405c005bc05b805bc05c0062c05c40608060e061405c8061a06200626062c00010710001c05c2058e05920596059a059e05a205a605a605c605aa05ae05b205b205c205b605ba05be05c2061805f405fa060005c60606060c061206180001070e002505e005e405e805ec05f005f405f805fc060006040608063c0640060c061006140618061c06200644062806240628062c0630063406500638063c06400654065a066006440648064c06500002070c00420009000d0011001d001f00210039005500640065006a00700090009100920093009400950096009700980099009a009b009d0080008100820083008400850086008700880089008a008b008c008d008e008f00a200a300a000a100b200b300e50107013c013d013e013f01400142014301440148014a014c0033003700530576032f006800010ca000e3070a07100716071c07220728072e0734073a07400746074c07520758075e0764076a077007760b780b800b880b900b980ba0077c07820788078e0794079a07a007a60ba807ac07b207b807be07c40bb007ca0bb80bc007d007d607dc0bc80bd00bd807e20be00be807e807ee07f407fa08000806080c08120818081e0bf00824082a08300836083c08420bf80c000c080848084e0854085a086008660c10086c08720878087e0884088a0c1808900896089c08a208a808ae08b408ba0c2008c008c608cc08d208d808de08e408ea08f008f608fc0c2809020c300c380908090e0914091a09200926092c09320c400938093e0944094a09500956095c09620c480968096e0974097a09800986098c0c5009920998099e09a409aa0c5809b009b602a40c6009bc09c209c809ce09d409da09e009e609ec09f209f809fe0a040a0a0a100a160a1c0a220a280a2e0a340a3a0a400a460a4c0a520a580a5e0a640a6a0a700a760c680a7c0c700c780a820a880a8e0a940a9a0aa00aa60aac0ab20ab80abe0ac40aca0ad00ad60adc0ae20ae80aee0af40afa0b000b060b0c0b120b180b1e0b240b2a0b300b360b3c0b420c800c880c900b480b4e0b540b5a0b600b660b6c0c980b720001000100e400010001005e00010b0200010001005400010002005e006000010001016f00020af20af80001000102e20002003e013000010b0e00010ae800010002012001250001000100480001000200c300c700010001006f00010001000800020ac80ad600010002001000130001000200160018000100030009000d0048000100030009000d004600010003008c008e008f000100010166000100320001003600010050000100670001000800bd00c000c300c700cb00ce00d300d600010002001a001b0002003a01660002005001240001000100460002003601240001000900bd00c000c300c700cb00ce00d100d300d600020001000400750000000100020009000d00010006004a008e008f00b000b1010600020002014d014d0000014f015800010001000702d102d602d702d902fd0301031b0001000701500151015301540155015701580001000200d300d60001000200bd00c00001000500c300c700cb00ce00d1000200020076008f000000a000a1001a0001000f011f0124012701280133013401360139013e0141014201430144014a014c00020086009e000200a1009f0002003d003c000200020080008f000000a000a10010000200020090009f000000a200a30010000300130010000f0003001b001a0018000300250024002300030029002800270003002d002c002b000300310030002f000300350034003300030035003400370003003d003c003f000300430042004100030048004600450003004f004e004c000300130010005300030057005600550003005b005a0059000300570060005e0003001300100068000300a00084009c0001000400c300c700cb00ce0004004b004f004e004d0001001b00010025000100290001002d000100310001003500010043000100480001004f0001005b0001005700010013000100700001003d000100110001001a00010024000100280001002c000100300001003400010042000100460001004e000100560001005a00010060000100100001003c00020035013c00020035011a00020035011b00020013014300020013011a00020013014900020013013e00020034013c00020034011a00020034011b00020010014300020010011a00020010014900020010013e000100090001000d0001000f000100180001001d0001001f0001002100010023000100270001002b0001002f000100390001003f00010041000100450001004d0001004c00010059000100550001005e00010064000100650001006a000100330001003700010053000105760001032f000100680002003701240002003b016600020053012400010016000e001600220026002a002e00320036003e00400044004a004b005000540058005d0067008c008e008f02d90001001c000e001600220026002a002e00320036003e00400044004a004b005000540058005d00670069006f02d102d602d702d902fd03010315031b0001001c000e0014001600220026002a002e00320036003e00400044004a004b005000540058005d0067006902d102d602d702d902fd03010315031b000100250008000c000e0016001c001e002000220026002a002e003200360038003e00400044004a004b005000540058005c005d006200630067006902d102d602d702d902fd0301030a0315031b000100420008000c0014001c001e00200038005c006200630069006f0080008100820083008400850086008700880089008a008b008d0090009100920093009400950096009700980099009a009b009c009d009e009f00a000a100a200a300b000b100e40106014d014f01500151015201530154015501560157015802d102d60301030a0315031b0002000c012d0002000c01290002000801450002000c012c0002000c012b00020008014600020008013300020008013400020008015f00020008016000020008016500020008016400020008016100020008016200020008015900020008015c00020008015b00020008015a00020008011a00020008015e00020008015d0002000e013c0002000e011f0002000e01240002000e01360002000e01230002000e01400002000e01270002000e01430002000e01280002000e01440002000e01410002000e01420002000e01480002000e012e0002000e01470002000e01390002000e013800020016014d00020016011a00020016012900020016012300020016015000020016015200020016012400020016015400020016015500020016011f00020016015300020016015800020016015100020016013600020016015700020016014f0002001601560002001c011a0002001c01360002001c01670002001c013c0002001c011f0002001c013e0002001c01240002001c01270002001c01280002001c012f0002001c01480002001c01430002001e011a0002001e01360002001e012e0002001e01670002001e013c0002001e01470002001e011f0002001e01240002001e01280002001e012f0002001e016c0002001e01230002001e01290002001e01220002001e011d0002001e013a00020022012400020022014300020022012800020022012300020022012200020022013500020022012f00020026011a00020026013e0002002601240002002601430002002a011a0002002a01240002002a011f0002002a013c0002002a01430002002e011a0002002e01240002002e011f0002002e01270002002e01230002002e01540002002e011b00020032011a00020032013c00020032012400020032014300020032012800020032013e00020032014200020036011f00020036011a00020036013c000202d9011a000202d90125000202d90143000202d90120000202d9013c0002003e01200002003e01430002003e0168000202e20168000202e20120000202e2013e000202e20140000202e201250002003e011a0002003e01250002003e01420002003e01690002003e012e0002003e01310002003e014000020044012e00020044011a00020044012400020044014300020044016a00020044016d0002004401360002004a01240002004a011a0002004a013c00020050011a00020050013600020050011e00020050011c00020050012f0002005c011f0002005c012900020058012900020058011f0002005d012f00020062012900020063016800020063016b00020063014e00020062012e00020062013200020062019a00020062012f00020062011f00020062012400020062011a0002006201330002006201340002006701290002031b012f0002031b011f0002031b012400020067013e00020067016e0002031b012e0002006701400002006701430002031b01330002031b013400020067014a00020014013e0002006901290002006901330002006901340002006f013e000200050008000200050062000200050067000300080160011a000300080165011a000300080162011a0003000801600163000300080165016300030008016201630003000e011f01670003000e0124013c0003000e011f01420003000e011a013e0003000e0129013c0003000e013c013b0003000e0143013b0003000e012e01430003000e011f012e000300160154011a00030016014d011f000300160154012e00030016014d01240003001c0136013c0003001c013601400003001e014d013c00030022011a013c0003002201240143000300220124013c00030026011a013c0003002e011a014d00030032011a013c000300320124013c00030036011f013c00030050011a013c00030050011a016700030050011a013e00030067013e012900030067013e011a00030067013e013a000300050062013200020009024302d0000002d202d5008e02d802d8009202da02e1009302e302fc009b02fe030000b50302031400b80316031a00cb031c032e00d000ea0003004600550171000201ab0170000201aa012a0002012900e9000600480046016f019a005500e9000600480046016f019a005900010044000201290001000800010000000c
+  gpos: 00010000000a0018002c000244464c54005061726162006800036b65726e00466d61726b00fc6d6b6d6b004c0016010c006800700078008000880090009800a000a800b000b800c000c800d000d800e001160120012a0134013e011a00000000000100000000000500110012001300140015010200054b53482001024b5552200102524847200102534e4420010255524420010200040000000100ec00040000000100f000040000000100f400040000000100f800040000000100fc000400000001010000040000000101040004000000010108000400000001010c000400000001011000040000000101140004000000010118000400000001011c00040000000101200005000000010124000500000001012800000010000100020003000400050006000700080009000a000b000c000d000e000f00100002000800020144016800060010000100fe0004000600100001010000050006001000010102000600060010000101040007000600100001010600080000ffff0003000000010002000101ec02d20001023c02bc000101a401e8000101aa01b0000103e205500001092e09f8000102d801d800010472019e0001031a01cc000107040198000102d0033c0001059803240001026a01fe00010c4a05c6000101fc04960001028c046c000101fa02040001067601a4000102b0020200010326020c0001015601940001015c0162000105c404b600010d400a78000101f203c40001025e038c0001017801f0000101fa02040001035201740001089e013800010594016800010d1001320001033a02f00001088605c20001015801fc0001015e01de000101da01da00010bba06d20001056402e800010ce007a600010140024a00010146023c000104ba00040000000d037e02ec042c042c0344034e041a038c042c042c02f202f804a0000207460005000007240acc0004000800000000ffd8ffd8ffe2ffe2ffe7ffe7000000000000000000000000ffe2ffe2000000000000000000000000000000000000ffce00000000000000000000000000000000000000000000000000000000000000000000ffd300000000000000000000000000000000000000000000000000000000000000000000ffec0000000000010001012a000100000d7800020d780d7e00020d7e0d8400020d840d8a00010001016e000100000d8400020d840d8400020db20d8400020db60d8600010002016a016d0001000200470049000100020032003300030d820d880d70000100020067006800010002013001310001000200e900ea0001000101be000100000d5000010001019d000100000d4a000200000d6a00000d700002000100bd00d80000000100030167016801690002000101c201d8000000010003000300a600e8000200010008000b000000040d3a0d400d460d4c0001000301330134013500020001003c003f0000000200000d3400000d3400040d300d300d360d3600030d320d380d3e0002000101df022a000000050d320d320d380d3e0d440001000301aa01ab01ac0001000500440045004600470049000300000d2600000d2c00000d32000300000d2a00000d2a00000d3000020002013c01440000014c014c000900020002014d01580000016b016c000c00020002015b015e000001630165000400060d040d0a0cf80cfe0d040d0a0001000601720173017601770178017900020003014501480000014a014a000401aa01c10005000b0cdc0cdc0cdc0cdc0ce20ce20ce80cee0cf40cfa0d000001000b0016001700180019001e001f002e002f0063006500e8000700000cd400000cda00000ce000000ce600000cec00000cf200000cf800020004013c014a0000014c014c000f01670167001001aa01c1001100020004011a013600000138013b001d016601660021016f01a9002200010096ffec00010096ffc400010096001900020005013c014c0000015a015a001101610162001201aa01c1001401d901de002c00110c740c740c7a0c800c860c8c0c920c920c980c980c9e0c9e0ca40ca40caa0cb00cb600020096ffd30097ffe200020096ffc40097ffe20001001100080009000a000b00120015002200230024002500620064006700680069006a032f00030096ffba0097ffec0098ffec00030090ffec0096ffbf0097ffd8000a00000cb400000cb400000cd200000cba00000cc000000cc600000ccc00000ccc00000cd200000cd800140c180c1e0c240c2a0c300c300c360c3c0c420c480c4e0c540c5a0c600c660c6c0c720c780c7e0c8400010014000e000f0010001200130015001c001d001e001f003c003d003e003f00500053006200630064006500040090ffec0095ffe2009600190099001400040090ffce0095ffc40098ffce00990014000200070003006a0000006c0075006800a600a6007200e800e80073010301030074031503150075032f032f0076000200080003003100000034006a002f006c0075006600a600a6007000e800e80071010301030072031503150073032f032f007400060090ffb00095ffb00098ffb0009affb0009dffb000a3ffba0001000d00900091009200930094009500970098009b009c009d009f00a2000e00000bac00000ba000000ba600000c3c00000b7c00000bac00000c3c00000bb200000bb800000bbe00000bc400000bca00000bd000000bd6001c0ba20ba80bae0bb40bfc0bfc0bba0bf60bc00bfc0bc60bde0bde0bde0bcc0bd80bfc0bd20bd80bde0be40bea0bf00c080bfc0bf00c080bfc00020009011a01290000012b012f00100132013200150136013600160138013b001701590159001b015f0160001c01660166001e016f01a9001f00290b9a0ba00ba60bac0bb20bb80bbe0bbe0bc40bca0bd00bd60bdc0bee0be20be80bee0bf40bfa0c000c060c0c0c120c180c1e0c240c2a0c300c360c3c0c420c480c4e0c540c5a0c600c660c6c0c720c780c7e001700000c3000000c3600000c3c00000c4200000c4800000c5400000c4e00000c5400000c5a00000c6000000c6600000c6c00000c7200000c7800000c7e00000c8400000c8a00000c9000000c9600000c9c00000ca200000ca800000cae001d00000c5600000c5c00000c9800000c9800000c6200000cb600000cb600000cb600000a3400000c7a00000c6800000c6800000a3a00000cc200000c6e00000c7400000c7a00000c8000000c8600000c8c00000c9200000c9800000c9e00000c9e00000ca400000caa00000cb000000cb600000cbc004c0c520c520c520c520c520c520c520c520c520c520c520c520c520c520c520c520c520c520c520c520c520c520c520c520c520c520a5a0a5a0a5a0a5a0a5a0a5a0a5a0a5a0a5a0a5a0a5a0a5a0a5a0a5a0a5a0a5a0a5a0a5a0a5a0a5a0a5a0a5a0a5a0a5a0a5a0c580c580c580c580c580c580c580c580c580c580c580c580c580c580c580c580c580c580c580c580c580c580c580c580c5800010092000e0001000100000000000000020003000000000001000100000000000200010010001e001f0092009300970098009b009c009f029b029c029d029e02a002a502a6005d0b7e0b840b8a0b900b960b9c0ba20ba80bae0bb40bc00bba0bc00bc00bc60bd20bcc0bd20bd80d0a0bde0bde0be40bea0bf00bf60bfc0c020d280c080c0e0c140d2e0c1a0c200c260c2c0c320c380c3e0c440c4a0c500c560c5c0c620c680c6e0c740c7a0c800c860c8c0c920c980c9e0ca40caa0cb00cb60cbc0cc20cc80cce0cd40cda0ce00ce60cec0cf20cf80cfe0d040d0a0d100d100d160d1c0d220d280d2e0d340d3a0d400d400d460d4c0d520d580d5e0d640d6a0d7000320000080400000804000008220000080a00000810000008160000081c0000081c0000082200000a4400000a4a00000a8600000a8600000cba00000a5000000a5c0000082800000cc000000cc600000ccc00000aa400000aa400000aa40000082200000a6800000a5600000a560000082800000ab000000a5c00000a6200000a6800000a6e00000a7400000a7a00000a8000000a8600000a8c00000a8c00000a9200000a9800000a9e00000aa400000aaa00000cd200000cd800000cde00000ce400000cea00000cf000750c2c0c320c380c3e0c3e0c440c4a0c500c5609e60c5c0c620c680d760c6e0c6e0d7c0c740c740c7a0c800c7a0c800c860c8c0c920c980c9e0ca40caa0cb00cb60cbc0cc20cc20cc80cc80cce0cce0cd40cd40cda0cda0ce00ce60cec0cf20cf80cfe0d040d0a0d100d160d220d220d1c0d1c0d220d220d280d280d2e0d2e0d820d340d3a0d400d460d4c0d520d580d5e0d640d6a0d700d820d760d7c0d820dac08060db20d880da00d8e0d940d9a0da00dac0da60dac0db20db80dbe0dbe0dc40dc40dca0dd00dd60ddc0de20de80dee0df40dfa0e000e000e060e0c0e120e180e1e0e240e2a0e300e360077048a0d500d560d5c0d620d680d6e0d740d7a0d800d860d8c0d920eca0d980d9e0ed00da40daa0db00db60db00db60dbc0dc20dc80dce0dd40dda0de00de60dec0dec0df20df20df80df80dfe0dfe0e040e0a0e100e100e160e1c0e220e280e2e0e340e3a0e400e460e4c0e520e580f840f840e5e0e640e6a0e700e760e760e7c0e7c0e820e880e8e0e940e9a0ea00ea60eac0eb20eb80ebe0ec40ed60eca0ed00ed60f000f8a0f060edc0ef40ee20ee80eee0ef40f000efa0f000f060f0c0f120f120f180f1e0f1e0f240f240f2a0f300f360f3c0f420f480f4e0f4e0f540f5a0f600f6604900f6c0f720f780f7e0002001b000800080003000c000c0003001300150002001b001b0001001c001c00020022002200020025002600020029002a0002002d002d0002003100310003003200320002003500360002003a003a0003003d003e0001004000400001004300430001004800490003004a004b0001004f004f0001005200520007005400540001005700580001005c005d0001009500950004009800980005009900990006009d009d0004004c00000578000005780000057800000578000005780000057800000578000005780000057800000578000005780000057800000578000005780000057800000578000005780000057800000578000005780000057800000578000005780000057800000578000005780000057800000578000005780000057800000578000005780000057800000578000005780000057800000578000005780000057800000578000005780000057800000578000005780000057800000578000005780000057800000578000005780000057800000578000005780000057800000578000005780000057800000578000005780000057800000578000005780000057800000578000005780000057800000578000005780000057800000578000005780000057800000578000005780000057800000578005a00000ce600000ce600000cc800000cce00000cd400000cf200000cda00000ce00000044c00000ce600000cf200000cec00000cf200000cf200000cf200000cf800000cf800000cfe00000dca00000d0400000d0400000d0a00000de200000de200000d1000000d1600000de800000d1c00000d2200000d2800000cbc00000ddc00000d2e00000d3400000e1800000d3a00000d5e00000d4000000d4600000d4c00000e1800000d5200000d5800000d5e00000d6400000e1200000e1200000d6a00000e1200000ddc00000d7000000e0600000d7600000d7c00000dc400000da600000d8200000dac00000d8800000d8e00000d9400000d9a00000da000000dac00000da600000dac00000db200000db800000dbe00000dc400000dca00000dca00000dca00000dd000000dd600000ddc00000de200000de800000dee00000df400000dfa00000e0000000e1800000e0600000e0c00000e1200000e1800000e1e00000e2400000e2a0001008102590001ff9802180001ffa5023200010302ffe700010352ffe7000101e4ffe1000101ccffe70001010300c500010090009400030c900c9602b200030c940c9a0b1a0001014c024c00010092ff0000010092024c0001008201900001004101900004000000000000028400040000000000000aea000100a201bd000100a201a10001007a0176000100800176000100d9018c000100c50178000100a2028d000100a4028d00010275028d0001003cffa40001003cff9f0001003cff3b0001022401bc0001009401bc0001004f01e40001004002360001006d00a80001006d004f0001007d022400010094029e00010091029e0001003c030d0001002a031a0001003c02a90001000b02a40001015effbe00010027002400010129ffa100010126ff7500010064ffba00010065ffbb0001010a002f000100aa02af0001001402af000100d102d30001002802d3000100bf004f000100e702800001004f02800001004802ca0001002c02470001002502310001009401430001007a01940001037201da000101e901da000100b601b1000101120124000100bc01e50001010000b5000100540124000101e10019000101cb001f00010071003e0001007e0037000100950042000100e3002a000100d6002b000100f9ffd9000100f1ffd00001015102220001014e02210001031f022200010324022200010146ff400001014dff4a00010079fff800010087ff9900010088ffef00010088ff960001004cfffe0001008c00000001004c0001000100d000070001009100030001008d00000001006200000001004c00000001004eff350001004b00000001008f00000001009100000001007200000001006f00000001008500000001002fffe300010002fffa0001021a0050000101880050000100f500500001008a0000000102250000000100b700000001010b00000001011000000001013800000001005f00000001000a0000000101b500000001013300000001021b00000001016e0000000100000000000100900000000100fd00000001004cff440001004dfec300010090ff460001008cfeab0001004dfec5000100d0ff3000010091fed200010093febd0001007ffef3000100a7fed900010077ff0200010069ff040001005402100001007dfef80001006dfff600010091ff6000010093ff01000100befef1000100a2fee100010076ff5c000100a9ff10000100a8fe8c00010077fed300010081fed30001007fff1400010067ff3800010074ff380001003dff490001006cff4900010080fee800010055ff1b0001006bff0500010076fefb00010076ff050001004dff1d00010075fe8200010069fea50001009afe4e000100dcfee20001007d0406000100920406000100540406000100d30406000100ed0406000100790406000100970406000100bd04060001008e04060001006a0406000100fa0436000101ba0406000101d504060001014a0406000101320406000100fc0406000101550406000101420406000100e40406000100a70406000100c104060001017104060001006a0000000100c300000001004d03800001009400000001007f00000001006700000001007100000001003d00000001006b00000001008000000001005300000001006c000000010076000000010045000000010078ffdc0001006300000001008e0000000100c900000001008100000001023c00000001012500000001004202990001004a032100010074037a0001007403670001007e03b800010089029900010084039e00010080029e00010094016f0001004b031a0001002d02ec0001009103070001009403160001003d02bf0001007602de000100b7030b0001007402f50001009302d10001007f02ae0001003f030500010073033c0001009703440001004d03440001009f03df000100ab031c00010086035f000101d202100001009a0292000100c8042b000100a8048b0001009a027c000100b303340001008903130001008d03220001009c02c4000100b70328000100cb03290001011a03340001007a03210001007402ad00010076031c0001009902ca000100b40314000100de0354000100a704050001009f03350001008d029600010099032e0001008403210001007a03200001006e02cc0001006c033f0001008003320001007102f80001008502f8000100c702f8000100ff02f8000100a4032200010043030f00010079030f00010072033c0001007a031500010097032a00010082032f0001005502fa0001006c02f7000100ac02c5000100ac02d80001009502c5000100470307000100ab03070001009403320001005902f800010069033e0001008c032e000100be03100001009103d3000100a20328000100dc034f000100b2032a0001009c0330000100dd02c1000100c60318000100d003180001006d00bc00010055ff960001009bff9f00010050ff8b000101c4ffd300010156ffd300010207ffd300010165ffd300010155ffd3000100c9ffd300010082ff9c000100ce0000000100ce009700010052ffaa0001008400000001008800000001009f0000000100e00000000100860000000101e6ffe7000101cfffe7000100b4fffb00010071fffb00010168fe7600010172fe76000101050000000101170000000100e2fffb000100eafffb00010089ff2a0001007fff27000100afff27000100afff2800010347fffb00010350000000010182fffb00010388fff3000101e4ffee00010171fff300010132fffb00010157fe7600010129fe76000100fbfffb00010117fffb000100f3fffb000100cafffb00010146ff4400010146fef00001010eff3e00010136ff3e000100a300000001019affeb000101aeffe100010187fffb0001012aff180001009b00000001008900000001008200000001005c00000001010400000001028200000001029effec0001011900000001011cffec000101070000000100aafffb0001006bfffb00010139ff180001012c0000000100cefffb000100fbfef300010074ff45000100cf00000001019eff270001018e000000010133ff27000100fb0000000100e0ff10000100ebff1000010138fef200010164ff1800010146ff18000101d7ffeb000101b7fed6000100d2ff68000100beff04000100f8ff0d000100870000000100b9000000010081feee000100640000000100a8000000010093fff700010041ff9c0001014aff5d000101bdfef00001007fff1800010088ff18000100a6017e000100e3025e0001005200e600010052017d0001008102ca0001007002ca0001007b0238000100760228000100710284000100700284000101e6012a000101e7012a000100ca00b1000100c4011b000100d000d80001009301940001013701a00001014101a00001009c0160000100a60160000100d701c9000100dc01c9000100b0015f000100a2015f00010176015f00010164015f00010335014c000101ac014c0001041e01760001028b0171000102360176000102040176000101950171000100f101f300010126019b00010112019b0001010801b7000102f601f500010351019f000100f6019f000100de01f50001022501a000010238014b00010120019f00010148019f000100b6025d000100ca02680001029c026a000102a10262000101ee0212000101c702220001022e02ca0001023e02c60001009002ca0001002b02ca0001008202ca0001003002ca00010107017e000102ab0166000102ad016a0001013b016a0001012b016a0001013001660001009b011b0001007f01940001014b0127000100ed01c9000100c3014a0001009c00b70001006b01c6000100cf01c90001018f01a00001014601c90001011901a0000100b301c9000100e80151000100e80152000100e8014b000100d80096000100c201a0000100c30027000100d20123000100cb010e000100c50192000100820100000100b9010000010067006d0001006400ff0001009700ff000100a000ff00010159024f000102af014b0001fff300960001001a0096000101bc00cc000100f302100001007201cf0001006e01cf0001007a01cf0001008402ca0001008001cf0001004b01cf0001009b02040001008e01cf000100810206000100ba02060001007301ae0001004401ca0001009e02100001008801ca00010058027d0001009d0285000100510292000100be0292000100bb0292000100ae01ca0001008701ca000100a201c9000100b801ca0001010401ca0001007f01ca0001008101ca0001007301ca000100f801ca0001008c01ca0001009801ca0001007201ca0001008001ca0001008601ca000100c701d4000100fd01ca000100a101ca0001004301ca0001007001ca0001007101ca0001007b02240001008201ca0001005601ca0001006c01ca000100aa02060001009502060001004e01ca000100ab01ca0001008701ae0001007601bb0001006701cb000100ac01ca000100b601ca000100a402340001009501ca000100ce01ca000100b401ca000100a201ca000100e001d4000100c601ca000100d001ca0001039400000001028000000001039402ca0001027b01d9
+  gdef: 00010002000e000000540000007e0002000b0003006a0001006c0075000100a600a6000100bd00d8000100e800e8000100e900ea0002010301030001011a022a0003024202420003031503150001032f032f0001000800020010001c0001000200e900ea00030012001600080001041600020006000a000101f00001031c00010009000000280000002e00000050000000620000006a000000920000009e000000a8000000d00001000101290001000f011f0124012701280133013401360139013e0141014201430144014a014c00010007015001510153015401550157015800010002016f019a00020006013c014c0000015a015a001101610162001201670167001401aa01c1001501d901de002d0001000401aa01ab01ac01be0002000101df022a000000020006011a013600000138013b001d015901590021015f01600022016601660024016f01a9002500010007017201730176017701780179019d
+  unitsPerEm: 1000

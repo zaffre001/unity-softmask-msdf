@@ -64,6 +64,19 @@ namespace Zaffre.UI.EditorTools
         /// <summary>Glyph index of a character, 0 if the font does not have it.</summary>
         public int GlyphIndex(int codepoint) => _cmap.TryGetValue(codepoint, out var g) && g < _glyphCount ? g : 0;
 
+        /// <summary>Number of glyphs in the font.</summary>
+        public int GlyphCount => _glyphCount;
+
+        /// <summary>A copy of a table of the font (tag of four letters, such as "GSUB"), or null if it has none.</summary>
+        public byte[] Table(string tag)
+        {
+            if (!_tables.TryGetValue(tag, out var t) || t.length <= 0 || t.at + t.length > _d.Length)
+                return null;
+            var table = new byte[t.length];
+            Array.Copy(_d, t.at, table, 0, t.length);
+            return table;
+        }
+
         public int Advance(int glyph) => U16(_hmtx + 4 * Math.Min(glyph, _longMetrics - 1));
 
         public Shape Outline(int glyph)

@@ -24,6 +24,8 @@ namespace Demo
 
         public Font Font;
         public MsdfFont Msdf;
+        /// <summary>Fonts whose layout tables are used: Latin with kerning and contextual forms, and Arabic.</summary>
+        public MsdfFont Latin, Arabic;
         /// <summary>The desktop shader of TextMeshPro, without and with its glow. New font assets use the mobile one, which has no glow.</summary>
         public Material TmpDesktop, TmpGlow;
 
@@ -61,6 +63,8 @@ namespace Demo
 
             _out.AppendLine($"{SystemInfo.processorType}, {SystemInfo.graphicsDeviceName}, {SystemInfo.graphicsDeviceType}, Unity {Application.unityVersion}, {(Debug.isDebugBuild ? "development" : "release")}\n");
             Rebuild();
+            Save();
+            Shaping();
             Save();
             yield return Batches();
             Save();
@@ -108,6 +112,46 @@ namespace Demo
                         times[m].Add(watch.Elapsed.TotalMilliseconds * 1000.0 / Labels);
                 }
                 _out.AppendLine($"| {name} | " + string.Join(" | ", times.Select(t => t.Min().ToString("0.0"))) + " |");
+                Clear();
+            }
+            _out.AppendLine();
+        }
+
+        // ── Shaping ─────────────────────────────────────────────
+
+        /// <summary>The same as <see cref="Rebuild"/> for MSDF Text alone, with fonts that have more to shape.</summary>
+        void Shaping()
+        {
+            const string english = "Draw five cards when the battle starts. Playing three of one kind in a row doubles your next attack. ";
+            const string arabic = "عندما تبدأ المعركة تسحب خمس بطاقات. إذا لعبت ثلاث بطاقات من النوع نفسه تتضاعف قوة هجومك التالي. ";
+            _out.AppendLine("Microseconds to set a new text in MSDF Text and build its mesh, by font (wrapped)\n\n| | Characters | MSDF Text |\n|---|---|---|");
+            foreach (var (name, font, text) in new[]
+                     {
+                         ("English, LevelUp: nothing to shape", Msdf, english), ("English, Inter: kerning and contextual forms", Latin, english),
+                         ("Arabic, Noto Sans Arabic: joining, ligatures, right to left", Arabic, arabic)
+                     })
+            {
+                if (font == null)
+                    continue;
+                var texts = Enumerable.Range(0, 400).Select(i => text + i).ToArray();
+                var labels = Enumerable.Range(0, Labels).Select(_ =>
+                {
+                    var t = Add<MsdfText>(Panel(name), new Vector2(500f, 400f));
+                    (t.Font, t.FontSize, t.Alignment) = (font, 28f, TextAnchor.MiddleLeft);
+                    return t;
+                }).ToArray();
+                Canvas.ForceUpdateCanvases();
+                var times = new List<double>();
+                for (var round = 0; round < WarmUp + Rounds; round++)
+                {
+                    var watch = Stopwatch.StartNew();
+                    for (var i = 0; i < Labels; i++)
+                        labels[i].Text = texts[(round * 7 + i) % texts.Length];
+                    Canvas.ForceUpdateCanvases();
+                    if (round >= WarmUp)
+                        times.Add(watch.Elapsed.TotalMilliseconds * 1000.0 / Labels);
+                }
+                _out.AppendLine($"| {name} | {texts[0].Length} | {times.Min():0.0} |");
                 Clear();
             }
             _out.AppendLine();

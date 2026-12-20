@@ -17,15 +17,30 @@ namespace Zaffre.UI
         public float Alpha;
         /// <summary>Number of the underlined or struck part, so that two of them in a row are not joined. 0 for none.</summary>
         public int Underline, Strike;
+        /// <summary>The link it is in, counted from 1 (0: none).</summary>
+        public int Link;
+        /// <summary>The sprite it is, counted from 1 (0: a character). Tint: the sprite takes the color of the text.</summary>
+        public int Sprite;
+        public bool Tint;
     }
 
     /// <summary>
-    /// Reads the rich text tags of <see cref="MsdfText"/>: b, i, u, s, color, alpha, size, br and noparse. Anything else in angle brackets is plain text.
-    /// Holds the open tags of the one text that is being laid out (main thread only).
+    /// Reads the rich text tags of <see cref="MsdfText"/>: b, i, u, s, color, alpha, size, br, noparse, link and sprite (style is read before, by
+    /// <see cref="MsdfStyleSheet"/>). Anything else in angle brackets is plain text. Holds the open tags of the one text that is being laid out (main thread only).
     /// </summary>
     static class MsdfTags
     {
-        const int LongestTag = 64;
+        public enum Kind
+        {
+            /// <summary>A tag that changes how the characters after it look.</summary>
+            Style,
+            /// <summary>&lt;br&gt;: a new line.</summary>
+            Break,
+            /// <summary>&lt;sprite&gt;: a picture in the line, which the style now holds.</summary>
+            Sprite,
+        }
+
+        const int LongestTag = 256;
 
         static readonly Stack<(bool has, Color32 color)> Colors = new();
         static readonly Stack<float> Sizes = new();
@@ -41,14 +56,24 @@ namespace Zaffre.UI
             return new MsdfStyle { Size = size, Alpha = 1f };
         }
 
-        /// <summary>Reads the tag that starts at text[at]. False if there is none. end is its last character, and br is true for a line break.</summary>
-        public static bool TryRead(string text, int at, float baseSize, ref MsdfStyle style, out int end, out bool br)
+        /// <summary>
+        /// Reads the tag that starts at text[at]. False if there is none. end is its last character. Link names go to links, and sprites are looked up in sprites.
+        /// For a sprite, style is the style of the sprite: keep the one from before for the characters after it.
+        /// </summary>
+        public static bool TryRead(string text, int at, float baseSize, MsdfSpriteSheet sprites, List<string> links, ref MsdfStyle style, out int end, out Kind kind)
         {
-            br = false;
+            kind = Kind.Style;
             end = text.IndexOf('>', at, Math.Min(LongestTag, text.Length - at));
             if (end < at + 2)
                 return false;
             var tag = text.AsSpan(at + 1, end - at - 1);
+            if (!_plain && StartsWith(tag, "sprite"))
+            {
+                if (!TrySprite(tag[6..], sprites, ref style))
+                    return false;
+                kind = Kind.Sprite;
+                return true;
+            }
             var close = tag[0] == '/';
             if (close)
                 tag = tag[1..];
@@ -85,7 +110,17 @@ namespace Zaffre.UI
             else if (Is(tag, "s"))
                 style.Strike = Part(ref _strike, close, style.Strike);
             else if (Is(tag, "br") && !close)
-                br = true;
+                kind = Kind.Break;
+            else if (Is(tag, "link"))
+            {
+                if (!close)
+                {
+                    links.Add(value.ToString());
+                    style.Link = links.Count;
+                }
+                else
+                    style.Link = 0;
+            }
             else if (Is(tag, "noparse"))
                 _plain = !close;
             else if (Is(tag, "color"))
@@ -100,6 +135,69 @@ namespace Zaffre.UI
         }
 
         static bool Is(ReadOnlySpan<char> tag, string name) => tag.Equals(name.AsSpan(), StringComparison.OrdinalIgnoreCase);
+
+        static bool StartsWith(ReadOnlySpan<char> tag, string name) =>
+            tag.StartsWith(name.AsSpan(), StringComparison.OrdinalIgnoreCase) && (tag.Length == name.Length || tag[name.Length] is '=' or ' ');
+
+        /// <summary>
+        /// The rest of a sprite tag: =name, ="name", =3 (by number), or attributes name="name", index=3, and tint=1 to take the color of the text.
+        /// False if there is no such sprite.
+        /// </summary>
+        static bool TrySprite(ReadOnlySpan<char> rest, MsdfSpriteSheet sprites, ref MsdfStyle style)
+        {
+            if (sprites == null)
+                return false;
+            int index = -1;
+            var tint = false;
+            var first = true;
+            while (!rest.IsEmpty)
+            {
+                rest = rest.TrimStart();
+                if (rest.IsEmpty)
+                    break;
+                ReadOnlySpan<char> key = default;
+                if (!first || rest[0] != '=')
+                {
+                    var stop = rest.IndexOfAny('=', ' ');
+                    key = stop < 0 ? rest : rest[..stop];
+                    rest = stop < 0 ? ReadOnlySpan<char>.Empty : rest[stop..];
+                    if (rest.IsEmpty || rest[0] != '=')
+                        return false;
+                }
+                rest = rest[1..].TrimStart();
+                ReadOnlySpan<char> value;
+                if (!rest.IsEmpty && rest[0] == '"')
+                {
+                    var close = rest[1..].IndexOf('"');
+                    if (close < 0)
+                        return false;
+                    value = rest.Slice(1, close);
+                    rest = rest[(close + 2)..];
+                }
+                else
+                {
+                    var stop = rest.IndexOf(' ');
+                    value = stop < 0 ? rest : rest[..stop];
+                    rest = stop < 0 ? ReadOnlySpan<char>.Empty : rest[stop..];
+                }
+                if (key.IsEmpty)
+                    index = int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out var number) ? number : sprites.IndexOf(value);
+                else if (Is(key, "name"))
+                    index = sprites.IndexOf(value);
+                else if (Is(key, "index"))
+                    index = int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out var number) ? number : -1;
+                else if (Is(key, "tint"))
+                    tint = value.Length == 1 && value[0] == '1';
+                else
+                    return false;
+                first = false;
+            }
+            if (index < 0 || index >= sprites.Count)
+                return false;
+            style.Sprite = index + 1;
+            style.Tint = tint;
+            return true;
+        }
 
         /// <summary>Tags that take no value.</summary>
         static bool IsSwitch(ReadOnlySpan<char> tag) => Is(tag, "b") || Is(tag, "i") || Is(tag, "u") || Is(tag, "s") || Is(tag, "br") || Is(tag, "noparse");
