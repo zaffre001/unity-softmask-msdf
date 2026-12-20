@@ -192,9 +192,9 @@ Unity -batchmode -quit -projectPath . -executeMethod Zaffre.UI.EditorTools.MsdfF
 
 | | UI Text | TextMeshPro | MSDF 글자 |
 |---|---|---|---|
-| 12자 | 6.9 | 10.7 | 7.5 |
-| 102자, 줄바꿈 있음 | 35 | 89 | 43 |
-| 같은 글에 테 | 238 | 88 | 78 |
+| 12자 | 6.8 | 10.6 | 7.9 |
+| 102자, 줄바꿈 있음 | 34 | 88 | 45 |
+| 같은 글에 테 | 236 | 88 | 82 |
 
 **그리기 호출.** 테 모양이 열 가지인 글자 40개를 그릴 때 UI Text 1번, TextMeshPro 10번(모양마다 재질 프리셋 하나), MSDF 글자 1번입니다.
 
@@ -202,14 +202,14 @@ Unity -batchmode -quit -projectPath . -executeMethod Zaffre.UI.EditorTools.MsdfF
 
 | | 꾸밈 없음 | 테 |
 |---|---|---|
-| UI Text | 12 | 84 |
-| TextMeshPro, Mobile 셰이더(기본) | 11 | 14 |
-| TextMeshPro, Distance Field 셰이더 | 22 | 23 |
-| MSDF 글자 | 29 | 59 |
+| UI Text | 12 | 83 |
+| TextMeshPro, Mobile 셰이더(기본) | 10 | 14 |
+| TextMeshPro, Distance Field 셰이더 | 22 | 22 |
+| MSDF 글자 | 25 | 58 |
 
-테의 굵기가 서로 똑같지는 않으니 테 항목은 대략만 비교하세요. 효과는 더 무겁습니다. 안쪽 채움은 오로라 55µs, 홀로그램 66µs이고, 3px 글로우는 오로라 140µs, 홀로그램 151µs입니다. 화면을 가득 채운 리퀴드 글라스 패널은 300µs입니다.
+테의 굵기가 서로 똑같지는 않으니 테 항목은 대략만 비교하세요. 효과는 더 무겁습니다. 안쪽 채움은 오로라 44µs, 홀로그램 55µs이고, 3px 글로우는 오로라 126µs, 홀로그램 137µs입니다. TextMeshPro의 자체 글로우는 35µs입니다. 움직이지 않는 한 가지 색이고, 글자와 한 번에 그리기 때문에 앞 글자 위에도 빛이 덮입니다. 여기서는 글로우를 글 전체 밑에 따로 한 겹 깝니다. 화면을 가득 채운 리퀴드 글라스 패널은 298µs입니다.
 
-속도는 M5 Max의 macOS 플레이어(Mono, 릴리스)에서 쟀습니다. 아홉 번 잰 값의 중앙값입니다. 다른 프로그램이 같이 돌고 있었고, 몇 번은 GPU 값이 훨씬 느리게 나왔습니다. 휴대폰에서는 재지 않았습니다. 다시 재려면 TMP Essential Resources를 가져온 뒤 **Demo > Benchmark**를 씁니다.
+속도는 M5 Max의 macOS 플레이어(Mono, 릴리스)에서 쟀습니다. 여섯 번 잰 값의 중앙값입니다. 다른 프로그램이 같이 돌고 있었습니다. 휴대폰에서는 재지 않았습니다. 다시 재려면 TMP Essential Resources를 가져온 뒤 **Demo > Benchmark**를 씁니다.
 
 ## 확인한 환경
 

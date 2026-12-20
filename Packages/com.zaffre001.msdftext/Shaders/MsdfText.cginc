@@ -14,6 +14,9 @@
 
 #include "MsdfEffects.cginc"
 
+// How far red and blue of a hologram are moved (texels, the same value as MsdfText.Aside)
+#define HOLOGRAM_ASIDE 0.625
+
 struct appdata_t
 {
     float4 vertex    : POSITION;
@@ -27,12 +30,11 @@ struct v2f
     float4 vertex   : SV_POSITION;
     fixed4 color    : COLOR;
     float4 texcoord : TEXCOORD0;
-    float4 worldPosition : TEXCOORD1;
+    // xy place on the canvas, z fallback atlas, w number of the effect
+    float4 place : TEXCOORD1;
     float4 mask : TEXCOORD2;
-    // x fallback atlas, y number of the effect
-    float2 kind : TEXCOORD3;
 #ifdef MSDF_SOFTMASK
-    float4 softMask : TEXCOORD4;
+    float4 softMask : TEXCOORD3;
 #endif
     UNITY_VERTEX_OUTPUT_STEREO
 };
@@ -53,7 +55,6 @@ v2f vert(appdata_t v)
     UNITY_SETUP_INSTANCE_ID(v);
     UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(OUT);
     float4 vPosition = UnityObjectToClipPos(v.vertex);
-    OUT.worldPosition = v.vertex;
     OUT.vertex = vPosition;
 
     float2 pixelSize = vPosition.w;
@@ -61,7 +62,7 @@ v2f vert(appdata_t v)
 
     float4 clampedRect = clamp(_ClipRect, -2e10, 2e10);
     float code = floor(v.texcoord.x * 0.5);
-    OUT.kind = float2(fmod(code, 2.0), floor(code * 0.5));
+    OUT.place = float4(v.vertex.xy, fmod(code, 2.0), floor(code * 0.5));
     OUT.texcoord = float4(v.texcoord.x - 2.0 * code, v.texcoord.yzw);
     OUT.mask = float4(v.vertex.xy * 2 - clampedRect.xy - clampedRect.zw, 0.25 / (0.25 * half2(_UIMaskSoftnessX, _UIMaskSoftnessY) + abs(pixelSize.xy)));
 #ifdef MSDF_SOFTMASK
@@ -99,7 +100,7 @@ fixed4 frag(v2f IN) : SV_Target
     const half invAlphaPrecision = half(1.0 / alphaPrecision);
     IN.color.a = round(IN.color.a * alphaPrecision) * invAlphaPrecision;
 
-    bool fallback = IN.kind.x > 0.5;
+    bool fallback = IN.place.z > 0.5;
     float4 info = fallback ? _MsdfFallbackInfo : _MsdfInfo;
 
     // One screen pixel in atlas texels. The edge is always this wide, on tilted text too
@@ -120,18 +121,23 @@ fixed4 frag(v2f IN) : SV_Target
     half4 color = IN.color;
     // How much of the light is added to what is behind instead of covering it
     half add = 0.0;
-    float2 p = IN.worldPosition.xy;
+    float2 p = IN.place.xy;
     float pixelOnCanvas = fwidth(p.y);
 
+    bool hologram = IN.place.w > 1.5;
+    // The glow: 1 at the edge, 0 at its full width or where the distance field ends
+    float reach = max(min(blur, 0.5 * range - 0.5 - IN.texcoord.z), 1e-3);
+    half near = (half)saturate(1.0 + (d + IN.texcoord.z) / reach);
+    // The light is the expensive part, so it is left out where nobody sees it: outside, and under the face of an aurora.
+    // The face of a hologram is clear, and so is every face when the text is faded
+    bool lit = blur > 0.0 ? near > 0.03 && (hologram || IN.color.a < 0.999 || d + IN.texcoord.z < pixel) : d + grow + (hologram ? HOLOGRAM_ASIDE : 0.0) > -0.5 * w;
+    cover = IN.place.w > 0.5 && !lit ? 0.0 : cover;
+
     UNITY_BRANCH
-    if (IN.kind.y > 0.5)
+    if (IN.place.w > 0.5 && lit)
     {
-        bool hologram = IN.kind.y > 1.5;
         if (blur > 0.0)
         {
-            // The glow: 1 at the edge, 0 at its full width or where the distance field ends
-            float reach = max(min(blur, 0.5 * range - 0.5 - IN.texcoord.z), 1e-3);
-            half near = (half)saturate(1.0 + (d + IN.texcoord.z) / reach);
             half4 light = hologram ? HologramGlow(p, near, pixelOnCanvas) : AuroraGlow(p, near);
             color.rgb *= light.rgb;
             cover = light.a;
@@ -140,10 +146,12 @@ fixed4 frag(v2f IN) : SV_Target
         else if (hologram)
         {
             // Red and blue are read a little to the side
-            float2 side = dx * (1.25 * 0.5 / max(pixel, 1e-5)) / info.xy;
+            float2 side = dx * (HOLOGRAM_ASIDE / pixel) / info.xy;
             half red = (half)saturate((MsdfDistance(IN.texcoord.xy - side, fallback, info) + grow) / w + 0.5);
             half blue = (half)saturate((MsdfDistance(IN.texcoord.xy + side, fallback, info) + grow) / w + 0.5);
-            half3 split = half3(red, cover, blue);
+            // At the border that may be a neighbor in the atlas, so they get no more than this distance allows
+            half most = (half)saturate((d + HOLOGRAM_ASIDE + grow) / w + 0.5);
+            half3 split = half3(min(red, most), cover, min(blue, most));
             half4 light = HologramFace(p, (half)saturate(1.0 - (d + grow) / max(-IN.texcoord.w, 1e-3)), pixelOnCanvas);
             cover = max(split.r, max(split.g, split.b));
             color.rgb *= light.rgb * split / max(cover, 1e-3);

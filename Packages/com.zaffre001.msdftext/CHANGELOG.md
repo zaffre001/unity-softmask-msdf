@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- Less work for the GPU: the quads end where the style of the text ends, and the light of an effect is only computed where it is seen. The pictures stay the same.
+- Holograms no longer show thin lines from neighboring characters of the atlas.
+
 ## 0.2.0
 
 - Rich text: b, i, u, s, color, alpha, size, br and noparse. It is on by default. Turn off `RichText` to show tags as plain text.

@@ -194,6 +194,24 @@ namespace Tests
             Assert.That(Width(), Is.InRange(plain + 10f, plain + 2f * text.MaxOutline + 1f));
         }
 
+        [Test]
+        public void Quads_AreOnlyAsWideAsTheirLayer()
+        {
+            var text = Text(_stage.Root, "I", 100f);
+            float Width()
+            {
+                Canvas.ForceUpdateCanvases();
+                return text.canvasRenderer.GetMesh().bounds.size.x;
+            }
+            var plain = Width();
+            (text.Effect, text.GlowWidth) = (MsdfEffect.Aurora, 0f);
+            Assert.AreEqual(plain, Width(), 0.01f, "a fill needs no more room");
+            text.GlowWidth = 2f;
+            Assert.AreEqual(plain + 4f, Width(), 0.01f);
+            text.GlowWidth = 1000f;
+            Assert.That(Width(), Is.InRange(plain + 4f, plain + 2f * text.MaxOutline));
+        }
+
         // ── Kerning ─────────────────────────────────────────────
 
         // The numbers are from CoreText of macOS, which reads the same table on its own (font units, 2816 to the em)

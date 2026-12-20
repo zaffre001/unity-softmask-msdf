@@ -64,6 +64,8 @@ namespace Zaffre.UI
         const float UnderlineAt = -0.13f, StrikeAt = 0.3f;
         /// <summary>Width of the bright edge of a hologram, at font size 1.</summary>
         const float RimWidth = 0.04f;
+        /// <summary>How far a hologram moves red and blue aside, in texels (HOLOGRAM_ASIDE in MsdfText.cginc).</summary>
+        const float Aside = 0.625f;
         /// <summary>Seconds after which the effects repeat (EFFECT_PERIOD in MsdfEffects.cginc).</summary>
         public const float EffectPeriod = 8f;
         static readonly int EffectTimeId = Shader.PropertyToID("_MsdfEffectTime");
@@ -419,6 +421,9 @@ namespace Zaffre.UI
             var top = Mathf.Lerp(rect.yMax, rect.yMin + BlockHeight, ay) + offset.y;
             // The shader reads the effect from u, in steps of 4
             var mark = (int)light * 4f;
+            // How far the layer is seen outside the characters. A shadow has half of its blur inside
+            var reach = grow + (light == MsdfEffect.None ? blur * 0.5f : blur);
+            var aside = face && light == MsdfEffect.Hologram ? Aside : 0f;
             foreach (var line in Lines)
             {
                 var left = Mathf.Lerp(rect.xMin, rect.xMax - line.Width, ax) + offset.x;
@@ -433,13 +438,17 @@ namespace Zaffre.UI
                     var size = style.Size;
                     var bold = style.Bold ? BoldGrow * size : 0f;
                     float x = left + placed.X + bold, lean = style.Italic ? Slant * size : 0f;
-                    float x0 = x + g.Plane.xMin * size, x1 = x + g.Plane.xMax * size;
-                    float y0 = baseline + g.Plane.yMin * size, y1 = baseline + g.Plane.yMax * size;
                     // The shader wants texels of the atlas that the character is in
-                    var texels = (g.IsFallback ? MsdfFallback.EmSize : font.EmSize) / size;
-                    Quad(vh, new Vector2(x0, y0), new Vector2(x1, y1), g.Plane.yMin * lean, g.Plane.yMax * lean,
-                        Rect.MinMaxRect(g.Uv.xMin + mark, g.Uv.yMin, g.Uv.xMax + mark, g.Uv.yMax), (grow + bold) * texels, (face ? FaceWidth * size : blur) * texels,
-                        Tint(tint, style, face));
+                    var em = g.IsFallback ? MsdfFallback.EmSize : font.EmSize;
+                    var texels = em / size;
+                    // Pixels that stay empty cost as much as the others, so the quad ends where the layer does
+                    var spare = Spare((g.IsFallback ? MsdfFallback.Around : font.Range * 0.5f) - aside, reach + bold, size, texels);
+                    Rect plane = g.Plane, uv = g.Uv;
+                    float cut = spare / em, w = plane.width, h = plane.height, cutU = cut / w * uv.width, cutV = cut / h * uv.height;
+                    float x0 = plane.x + cut, x1 = plane.x + w - cut, y0 = plane.y + cut, y1 = plane.y + h - cut;
+                    Quad(vh, new Vector2(x + x0 * size, baseline + y0 * size), new Vector2(x + x1 * size, baseline + y1 * size), y0 * lean, y1 * lean,
+                        new Rect(uv.x + mark + cutU, uv.y + cutV, uv.width - 2f * cutU, uv.height - 2f * cutV),
+                        (grow + bold) * texels, (face ? FaceWidth * size : blur) * texels, Tint(tint, style, face));
                 }
                 for (var i = line.Start; i < line.End;)
                     i = AddStroke(vh, line, i, left, baseline, true, tint, grow, blur, mark, face);
@@ -447,6 +456,12 @@ namespace Zaffre.UI
                     i = AddStroke(vh, line, i, left, baseline, false, tint, grow, blur, mark, face);
             }
         }
+
+        /// <summary>
+        /// Texels at the border of a character that a layer does not need. around is how many there are, and reach how far the layer goes out (canvas pixels).
+        /// What is left has room for a smooth edge, also when the text is scaled down: to half its size, or to 16 px for larger text.
+        /// </summary>
+        static float Spare(float around, float reach, float size, float texels) => Mathf.Max(0f, around - (reach + Mathf.Max(1f, size / 32f)) * texels);
 
         static Color32 Tint(Color tint, in MsdfStyle style, bool face)
         {

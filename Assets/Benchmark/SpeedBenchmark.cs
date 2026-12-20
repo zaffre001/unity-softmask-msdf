@@ -24,8 +24,8 @@ namespace Demo
 
         public Font Font;
         public MsdfFont Msdf;
-        /// <summary>The desktop shader of TextMeshPro. New font assets use the mobile one.</summary>
-        public Shader TmpShader;
+        /// <summary>The desktop shader of TextMeshPro, without and with its glow. New font assets use the mobile one, which has no glow.</summary>
+        public Material TmpDesktop, TmpGlow;
 
         TMP_FontAsset _tmp;
         Camera _camera;
@@ -159,15 +159,23 @@ namespace Demo
                 (text.Effect, text.GlowWidth) = (effect, glow);
                 return set;
             };
-            Action<string> Desktop(Transform parent, float size, Vector2 box, int style)
+            Maker Desktop(Material from, int key) => (parent, size, box, style) =>
             {
                 var set = Tmp(parent, size, box, style);
                 var text = parent.GetComponentInChildren<TextMeshProUGUI>();
-                if (!_presets.TryGetValue(100 + style, out var material))
-                    _presets[100 + style] = material = new Material(text.fontSharedMaterial) { shader = TmpShader };
+                if (!_presets.TryGetValue(key + style, out var material))
+                {
+                    _presets[key + style] = material = new Material(text.fontSharedMaterial) { shader = from.shader };
+                    if (from.IsKeywordEnabled(ShaderUtilities.Keyword_Glow))
+                    {
+                        material.EnableKeyword(ShaderUtilities.Keyword_Glow);
+                        material.SetColor(ShaderUtilities.ID_GlowColor, Color.cyan);
+                        material.SetFloat(ShaderUtilities.ID_GlowOuter, 1f);
+                    }
+                }
                 text.fontSharedMaterial = material;
                 return set;
-            }
+            };
             Action<string> Glass(Transform parent, float size, Vector2 box, int style)
             {
                 var picture = Add<RawImage>(parent, box);
@@ -178,9 +186,9 @@ namespace Demo
             }
             var cases = new (string name, Maker make, int style)[]
             {
-                ("Empty", null, 0), ("UI Text", UiText, 0), ("TextMeshPro, Mobile shader", Tmp, 0), ("TextMeshPro, Distance Field shader", Desktop, 0), ("MSDF Text", MsdfLabel, 0),
-                ("UI Text, outline", UiText, 1), ("TextMeshPro, Mobile shader, outline", Tmp, 1), ("TextMeshPro, Distance Field shader, outline", Desktop, 1),
-                ("MSDF Text, outline", MsdfLabel, 1), ("MSDF Text, aurora fill", With(MsdfEffect.Aurora, 0f), 0), ("MSDF Text, aurora glow", With(MsdfEffect.Aurora, 3f), 0),
+                ("Empty", null, 0), ("UI Text", UiText, 0), ("TextMeshPro, Mobile shader", Tmp, 0), ("TextMeshPro, Distance Field shader", Desktop(TmpDesktop, 100), 0), ("MSDF Text", MsdfLabel, 0),
+                ("UI Text, outline", UiText, 1), ("TextMeshPro, Mobile shader, outline", Tmp, 1), ("TextMeshPro, Distance Field shader, outline", Desktop(TmpDesktop, 100), 1),
+                ("MSDF Text, outline", MsdfLabel, 1), ("TextMeshPro, Distance Field shader, its own glow", Desktop(TmpGlow, 200), 0), ("MSDF Text, aurora fill", With(MsdfEffect.Aurora, 0f), 0), ("MSDF Text, aurora glow", With(MsdfEffect.Aurora, 3f), 0),
                 ("MSDF Text, hologram fill", With(MsdfEffect.Hologram, 0f), 0), ("MSDF Text, hologram glow", With(MsdfEffect.Hologram, 3f), 0), ("Liquid Glass, whole screen", Glass, 0)
             };
             var page = string.Concat(Enumerable.Repeat(Paragraph, 24));
@@ -202,8 +210,8 @@ namespace Demo
                 for (var k = 0; k < cases.Length; k++)
                     groups[k].enabled = k == i;
                 Canvas.ForceUpdateCanvases();
-                // The first picture builds the batches. The others only draw, several in a row so that the GPU keeps its clock speed
-                Draw(1);
+                // The first picture builds the batches, and the others bring the GPU up to its clock speed
+                Draw(Repeats);
                 var watch = Stopwatch.StartNew();
                 Draw(Repeats);
                 if (round >= WarmUp)

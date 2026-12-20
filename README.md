@@ -192,9 +192,9 @@ Above about 150 px the compressed atlas looks worse than TextMeshPro in spite of
 
 | | UI Text | TextMeshPro | MSDF Text |
 |---|---|---|---|
-| 12 characters | 6.9 | 10.7 | 7.5 |
-| 102 characters, wrapped | 35 | 89 | 43 |
-| The same with an outline | 238 | 88 | 78 |
+| 12 characters | 6.8 | 10.6 | 7.9 |
+| 102 characters, wrapped | 34 | 88 | 45 |
+| The same with an outline | 236 | 88 | 82 |
 
 **Draw calls.** 40 labels in 10 outline styles: UI Text 1, TextMeshPro 10 (one material preset for each style), MSDF Text 1.
 
@@ -202,14 +202,14 @@ Above about 150 px the compressed atlas looks worse than TextMeshPro in spite of
 
 | | Plain | Outline |
 |---|---|---|
-| UI Text | 12 | 84 |
-| TextMeshPro, Mobile shader (default) | 11 | 14 |
-| TextMeshPro, Distance Field shader | 22 | 23 |
-| MSDF Text | 29 | 59 |
+| UI Text | 12 | 83 |
+| TextMeshPro, Mobile shader (default) | 10 | 14 |
+| TextMeshPro, Distance Field shader | 22 | 22 |
+| MSDF Text | 25 | 58 |
 
-The outlines are not equally wide, so compare them only roughly. Effects cost more: a fill takes 55 (aurora) or 66 µs (hologram), a 3 px glow 140 or 151 µs. A liquid glass panel that fills the screen takes 300 µs.
+The outlines are not equally wide, so compare them only roughly. Effects cost more: a fill takes 44 (aurora) or 55 µs (hologram), a 3 px glow 126 or 137 µs. TextMeshPro's own glow takes 35 µs. It has one still color and is drawn together with the letters, so it also falls on the letter before. Here the glow is a layer of its own under the whole text. A liquid glass panel that fills the screen takes 298 µs.
 
-The speeds are from a macOS player (Mono, release) on an M5 Max, each the median of nine runs. Other programs were running at the same time, and some runs came out much slower on the GPU. Phones have not been measured. To repeat this, import the TMP Essential Resources and use **Demo > Benchmark**.
+The speeds are from a macOS player (Mono, release) on an M5 Max, each the median of six runs. Other programs were running at the same time. Phones have not been measured. To repeat this, import the TMP Essential Resources and use **Demo > Benchmark**.
 
 ## What has been tested
 

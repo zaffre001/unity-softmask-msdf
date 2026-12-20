@@ -21,6 +21,8 @@ namespace Zaffre.UI
         public const float EmSize = 52f;
         /// <summary>Thickness of underlines in atlas texels.</summary>
         internal const int StrokeSize = 4;
+        /// <summary>Texels of distance field around every character. One less than the padding, because characters do not start on whole texels.</summary>
+        internal const float Around = Padding - 1f;
         const int Range = 10, Padding = Range / 2, FirstSize = 1024, LastSize = 2048, ScratchSize = 512;
 
         static readonly int TexId = Shader.PropertyToID("_MsdfFallbackTex"), InfoId = Shader.PropertyToID("_MsdfFallbackInfo");

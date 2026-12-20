@@ -122,9 +122,17 @@ namespace Demo
             var benchmark = new GameObject("Benchmark").AddComponent<SpeedBenchmark>();
             benchmark.Font = AssetDatabase.LoadAssetAtPath<Font>(FontFile);
             benchmark.Msdf = AssetDatabase.LoadAssetAtPath<MsdfFont>(BodyAsset);
-            // Named here so that the build keeps it
-            benchmark.TmpShader = Shader.Find("TextMeshPro/Distance Field");
             Directory.CreateDirectory(Folder);
+            // Assets, so that the build keeps the shader with and without its glow
+            Material Tmp(string name, bool glow)
+            {
+                var material = new Material(Shader.Find("TextMeshPro/Distance Field"));
+                if (glow)
+                    material.EnableKeyword("GLOW_ON");
+                AssetDatabase.CreateAsset(material, $"{Folder}/{name}.mat");
+                return material;
+            }
+            (benchmark.TmpDesktop, benchmark.TmpGlow) = (Tmp("TMP", false), Tmp("TMP Glow", true));
             const string scene = Folder + "/Speed.unity";
             EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene(), scene);
             var report = BuildPipeline.BuildPlayer(new[] { scene }, "Builds/Speed.app", BuildTarget.StandaloneOSX, BuildOptions.None);
