@@ -56,8 +56,8 @@ namespace Tests
             RenderTexture.active = active;
         }
 
-        /// <summary>Red at a point on the canvas, 0 to 1. White graphics on black, so this is how much of them is left.</summary>
-        public float At(float x, float y) => _picture.GetPixel(Mathf.FloorToInt(x + Size * 0.5f), Mathf.FloorToInt(y + Size * 0.5f)).r;
+        /// <summary>The brightest channel at a point on the canvas, 0 to 1. With white graphics on black, this is how much of them is left.</summary>
+        public float At(float x, float y) => _picture.GetPixel(Mathf.FloorToInt(x + Size * 0.5f), Mathf.FloorToInt(y + Size * 0.5f)).maxColorComponent;
 
         /// <summary>Sum over a rectangle of the canvas.</summary>
         public float Sum(Rect area)

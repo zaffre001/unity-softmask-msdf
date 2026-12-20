@@ -126,14 +126,15 @@ namespace Zaffre.UI.EditorTools
                 var unit = 1.0 / font.UnitsPerEm;
                 asset.SetBaked(atlas, material, em, range, (float)(font.Ascender * unit), (float)(font.Descender * unit),
                     (float)((font.Ascender - font.Descender + font.LineGap) * unit),
-                    chars.Select(c => ToGlyph(c.unicode, font.Advance(c.glyph) * unit, byGlyph[c.glyph], scale, em, w, h)).ToArray());
+                    chars.Select(c => ToGlyph(c.unicode, font.Advance(c.glyph) * unit, byGlyph[c.glyph], scale, em, w, h)).ToArray(),
+                    Kerning(font, chars.Select(c => c.glyph).ToArray()));
                 EditorUtility.SetDirty(asset);
                 AssetDatabase.SaveAssets();
                 foreach (var text in Object.FindObjectsByType<MsdfText>(FindObjectsInactive.Include, FindObjectsSortMode.None))
                     if (text.Font == asset)
                         text.SetAllDirty();
 
-                Debug.Log($"[MsdfFont] {asset.name}: {chars.Count} characters, atlas {Describe(atlas)}, {watch.Elapsed.TotalSeconds:0.0} s" +
+                Debug.Log($"[MsdfFont] {asset.name}: {chars.Count} characters, atlas {Describe(atlas)}, {(asset.HasKerning ? "kerning" : "no kerning")}, {watch.Elapsed.TotalSeconds:0.0} s" +
                           (missing.Count > 0 ? $"\n{missing.Count} characters are missing or empty in the font and left to the fallback: {string.Concat(missing.Take(60).Select(char.ConvertFromUtf32))}" : ""),
                     asset);
             }
@@ -183,6 +184,61 @@ namespace Zaffre.UI.EditorTools
             for (var i = 0; i < keep.Length; i++)
                 if (!keep[i])
                     cell.Field[i * 4] = cell.Field[i * 4 + 1] = cell.Field[i * 4 + 2] = cell.Field[i * 4 + 3];
+        }
+
+        /// <summary>
+        /// Kerning between all baked glyphs, with those that kern alike put in one class. A table of pairs would get huge for Korean and Chinese.
+        /// </summary>
+        static MsdfFont.KerningTable Kerning(SfntFont font, int[] glyphs)
+        {
+            var (first, second) = font.KernedGlyphs();
+            first.IntersectWith(glyphs);
+            second.IntersectWith(glyphs);
+            int[] rows = first.ToArray(), columns = second.ToArray();
+
+            // Glyphs with the same values against all others get the same class. Strings stand in for arrays of shorts, to compare them by content
+            var lines = new string[rows.Length];
+            Parallel.For(0, rows.Length, i => lines[i] = string.Create(columns.Length, rows[i], (line, glyph) =>
+            {
+                for (var k = 0; k < line.Length; k++)
+                    line[k] = (char)(short)Math.Clamp(font.Kerning(glyph, columns[k]), short.MinValue, short.MaxValue);
+            }));
+            var byRow = Group(rows, lines, out var kept);
+            var byColumn = Group(columns, columns.Select((_, k) => string.Create(kept.Count, k, (line, at) =>
+            {
+                for (var i = 0; i < line.Length; i++)
+                    line[i] = kept[i][at];
+            })).ToArray(), out var values);
+
+            var table = new MsdfFont.KerningTable { Columns = values.Count, Unit = 1f / font.UnitsPerEm };
+            if (values.Count == 0)
+                return table;
+            table.First = glyphs.Select(g => byRow.GetValueOrDefault(g)).ToArray();
+            table.Second = glyphs.Select(g => byColumn.GetValueOrDefault(g)).ToArray();
+            table.Values = new short[kept.Count * values.Count];
+            for (var i = 0; i < table.Values.Length; i++)
+                table.Values[i] = (short)values[i % values.Count][i / values.Count];
+            return table;
+        }
+
+        /// <summary>Numbers the different lines from 1. Lines of only zeros are 0 and not kept.</summary>
+        static Dictionary<int, ushort> Group(int[] glyphs, string[] lines, out List<string> kept)
+        {
+            kept = new List<string>();
+            var classes = new Dictionary<string, ushort>(StringComparer.Ordinal);
+            var byGlyph = new Dictionary<int, ushort>();
+            for (var i = 0; i < glyphs.Length; i++)
+            {
+                if (lines[i].All(c => c == 0))
+                    continue;
+                if (!classes.TryGetValue(lines[i], out var number))
+                {
+                    kept.Add(lines[i]);
+                    classes[lines[i]] = number = checked((ushort)kept.Count);
+                }
+                byGlyph[glyphs[i]] = number;
+            }
+            return byGlyph;
         }
 
         /// <summary>The outer half texel of a cell is not used, so that texels of neighbors do not mix in.</summary>
@@ -345,6 +401,7 @@ namespace Zaffre.UI.EditorTools
             if (asset.Atlas == null)
                 return;
             EditorGUILayout.LabelField("Baked", $"{asset.GlyphCount} characters, atlas {MsdfFontBaker.Describe(asset.Atlas)}");
+            EditorGUILayout.LabelField("Kerning", asset.HasKerning ? "Yes" : "None in the font file, or baked before it was supported");
             using (new EditorGUI.DisabledScope(true))
                 EditorGUILayout.ObjectField("Atlas", asset.Atlas, typeof(Texture2D), false);
         }

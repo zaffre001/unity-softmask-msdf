@@ -8,7 +8,7 @@ namespace Zaffre.UI.EditorTools
     /// Knows TrueType (glyf) and CFF version 1 outlines. Variable fonts give their default shape only. CFF2, bitmap and color fonts are not supported.
     /// Coordinates are in font units (<see cref="UnitsPerEm"/>), y up.
     /// </summary>
-    public sealed class SfntFont
+    public sealed partial class SfntFont
     {
         readonly byte[] _d;
         readonly Dictionary<string, (int at, int length)> _tables = new();

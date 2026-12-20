@@ -1,0 +1,14 @@
+{
+    "name": "Benchmark.Editor",
+    "rootNamespace": "Demo",
+    "references": ["Benchmark", "Zaffre.MsdfText", "Zaffre.MsdfText.Editor", "UnityEngine.UI", "Unity.TextMeshPro"],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

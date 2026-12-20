@@ -106,10 +106,16 @@ half SoftMaskLayer(float2 p, int slot, sampler2D tex, float4 texel)
 // In the fragment shader: how much of this pixel is left (0 to 1)
 half SoftMaskAlpha(float4 coords)
 {
-    half a = SoftMaskLayer(coords.xy, (int)_SoftMaskSlots.x, _SoftMaskTex0, _SoftMaskTex0_TexelSize);
+    half a = 1.0;
+    // The same for the whole draw call, so graphics outside any mask skip all of it
+    UNITY_BRANCH
+    if (_SoftMaskSlots.x > 0.5)
+    {
+        a = SoftMaskLayer(coords.xy, (int)_SoftMaskSlots.x, _SoftMaskTex0, _SoftMaskTex0_TexelSize);
 #ifdef _SOFTMASK_NESTED
-    a *= SoftMaskLayer(coords.zw, (int)_SoftMaskSlots.y, _SoftMaskTex1, _SoftMaskTex1_TexelSize);
+        a *= SoftMaskLayer(coords.zw, (int)_SoftMaskSlots.y, _SoftMaskTex1, _SoftMaskTex1_TexelSize);
 #endif
+    }
     return a;
 }
 

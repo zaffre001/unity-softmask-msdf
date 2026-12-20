@@ -13,22 +13,26 @@ using Object = UnityEngine.Object;
 namespace Demo
 {
     /// <summary>
-    /// Builds the two demo scenes from code and takes the pictures for the README.
+    /// Builds the demo scenes from code and takes the pictures for the README.
     ///   Unity -batchmode -quit -projectPath . -executeMethod Demo.DemoBuilder.RunFromCommandLine
     /// </summary>
     public static class DemoBuilder
     {
         const int W = 1600, H = 900;
         const string FontFile = "Assets/Demo/Fonts/LevelUp-Bold.ttf", BodyAsset = "Assets/Demo/Fonts/LevelUp-Bold MSDF.asset",
-            TitleAsset = "Assets/Demo/Fonts/LevelUp-Bold Title.asset", TitleCharacters = "Sharp at any size SOFT MASK Rag";
-        const string StarFile = "Assets/Demo/Star.png", SkyFile = "Assets/Demo/Sky.png";
+            TitleAsset = "Assets/Demo/Fonts/LevelUp-Bold Title.asset", TitleCharacters = "Sharp at any size SOFT MASK Rag",
+            GlowAsset = "Assets/Demo/Fonts/LevelUp-Bold Glow.asset", GlowCharacters = "AURORA HOLOGRAM 오로라홀로그램";
+        // The demo font has no kerning, this one has
+        const string KerningFontFile = "Assets/Demo/Fonts/Inter-Regular.otf", KerningAsset = "Assets/Demo/Fonts/Kerning Sample.asset";
+        const string StarFile = "Assets/Demo/Star.png", SkyFile = "Assets/Demo/Sky.png",
+            BackdropAsset = "Assets/Demo/Backdrop.renderTexture";
 
         static readonly Color Back = Rgb(0x151A2E), Panel = Rgb(0x222A47), White = Color.white, Dim = Rgb(0x9AA6CF), Gold = Rgb(0xFFD23F),
             Coral = Rgb(0xFF5D73), Mint = Rgb(0x3DDBB4), Ink = Rgb(0x0B0E1C);
 
-        static MsdfFont _body, _title;
+        static MsdfFont _body, _title, _glow, _kerned;
         static RectTransform _root;
-        static Camera _camera;
+        static Camera _camera, _back;
 
         [MenuItem("Demo/Rebuild Scenes and Pictures")]
         static void RunMenu()
@@ -37,16 +41,38 @@ namespace Demo
                 Run();
         }
 
-        public static void RunFromCommandLine() => Run();
+        /// <summary>With -effectFrames folder, also draws one round of the effects at 20 pictures a second (for an animation).</summary>
+        public static void RunFromCommandLine()
+        {
+            Run();
+            var args = Environment.GetCommandLineArgs();
+            var at = Array.IndexOf(args, "-effectFrames");
+            if (at < 0)
+                return;
+            foreach (var (name, build) in new (string, Action)[] { ("glow", Glows), ("fill", Fills) })
+            {
+                var folder = Directory.CreateDirectory($"{args[at + 1]}/{name}").FullName;
+                NewScene();
+                build();
+                const int count = (int)(MsdfText.EffectPeriod * 20f);
+                for (var i = 0; i < count; i++)
+                {
+                    MsdfText.EffectTime = i / 20f;
+                    Capture($"{folder}/{i:000}.png");
+                }
+            }
+            MsdfText.EffectTime = null;
+        }
 
         static void Run()
         {
             _body = AssetDatabase.LoadAssetAtPath<MsdfFont>(BodyAsset);
             if (_body == null || _body.Atlas == null)
                 _body = MsdfFontBaker.CreateAndBake(FontFile, null);
-            _title = AssetDatabase.LoadAssetAtPath<MsdfFont>(TitleAsset);
-            if (_title == null || _title.Atlas == null)
-                _title = BakeTitle();
+            // Separate assets for the large titles: not compressed, only the characters they need. Glows need a wider distance range
+            _title = Load(TitleAsset, FontFile, 0, TitleCharacters, 10);
+            _glow = Load(GlowAsset, FontFile, 0, GlowCharacters, 40);
+            _kerned = Load(KerningAsset, KerningFontFile, MsdfCharset.Ascii, "", 10);
             MakePicture(StarFile, 256, Star);
             MakePicture(SkyFile, 256, Sky);
             Directory.CreateDirectory("docs");
@@ -57,18 +83,34 @@ namespace Demo
             NewScene();
             Texts();
             Finish("MsdfText", "docs/msdf-text.png");
+            NewScene();
+            RichTexts();
+            Finish("RichText", "docs/rich-text.png");
+            NewScene();
+            Glows();
+            Finish("Glow", "docs/glow.png");
+            NewScene();
+            Fills();
+            Finish("Fill", "docs/fill.png");
+            NewScene();
+            Glass();
+            Finish("LiquidGlass", "docs/liquid-glass.png");
         }
 
-        /// <summary>A second asset from the same font file: not compressed, only the characters of the large titles.</summary>
-        static MsdfFont BakeTitle()
+        /// <summary>The asset, baked first if it is not there.</summary>
+        static MsdfFont Load(string path, string fontFile, MsdfCharset charset, string characters, int range)
         {
-            var font = ScriptableObject.CreateInstance<MsdfFont>();
-            font.Bake.fontGuid = AssetDatabase.AssetPathToGUID(FontFile);
-            font.Bake.charset = 0;
-            font.Bake.extra = TitleCharacters;
+            var font = AssetDatabase.LoadAssetAtPath<MsdfFont>(path);
+            if (font != null && font.Atlas != null)
+                return font;
+            font = ScriptableObject.CreateInstance<MsdfFont>();
+            font.Bake.fontGuid = AssetDatabase.AssetPathToGUID(fontFile);
+            font.Bake.charset = charset;
+            font.Bake.extra = characters;
+            font.Bake.range = range;
             font.Bake.compress = false;
-            font.Fallback = AssetDatabase.LoadAssetAtPath<Font>(FontFile);
-            AssetDatabase.CreateAsset(font, TitleAsset);
+            font.Fallback = AssetDatabase.LoadAssetAtPath<Font>(fontFile);
+            AssetDatabase.CreateAsset(font, path);
             MsdfFontBaker.Bake(font);
             return font;
         }
@@ -189,16 +231,176 @@ namespace Demo
             Label(_root, name, 24f, center + new Vector2(0f, -120f), new Vector2(370f, 32f), TextAnchor.MiddleCenter, Dim);
         }
 
+        // ── Rich text and kerning ───────────────────────────────
+
+        static void RichTexts()
+        {
+            (string tags, string text)[] rows =
+            {
+                ("<b>  <i>  <u>  <s>", "Plain <b>Bold</b> <i>Italic</i> <u>Under</u> <s>Strike</s>"),
+                ("<color=#3ddbb4>  <#ffd23f>  <alpha=#60>", "<color=#3ddbb4>Mint</color> <#ffd23f>Gold</color> <color=orange>Orange</color> <alpha=#60>Faint"),
+                ("<size=150%>  <size=-16>  <size=72>", "Base <size=150%>150%</size> <size=-16>-16</size> <size=72>72</size>"),
+                ("Tags inside tags, over line breaks", "공격력 <b><#ff5d73>+250</color></b> 증가, <u>3턴 동안 <#ffd23f>치명타</color> 확률</u> 두 배"),
+            };
+            var y = 365f;
+            foreach (var (tags, text) in rows)
+            {
+                var name = Label(_root, tags, 24f, new Vector2(-380f, y), new Vector2(720f, 32f), TextAnchor.MiddleLeft, Dim);
+                name.RichText = false;
+                var two = text == rows[^1].text;
+                Label(_root, text, 48f, new Vector2(-380f, y - (two ? 88f : 66f)), new Vector2(720f, 140f), TextAnchor.MiddleLeft, White);
+                y -= two ? 0f : 160f;
+            }
+            var styled = Label(_root, "One <i>material</i> for <#3ddbb4><u>all of it</u></color>", 56f, new Vector2(-380f, -330f), new Vector2(720f, 100f), TextAnchor.MiddleLeft, White);
+            styled.OutlineWidth = 5f;
+            styled.OutlineColor = Coral;
+            styled.SetShadow(Ink, new Vector2(0f, -6f), 4f);
+
+            y = 250f;
+            foreach (var on in new[] { false, true })
+            {
+                var box = Image(_root, on ? "Kerning on" : "Kerning off", Panel, new Vector2(400f, y), new Vector2(720f, 300f));
+                box.gameObject.AddComponent<SoftMask>().Radius = 24f;
+                var t = Label(box, "AVATAR\nTo Yo. LT", 120f, Vector2.zero, new Vector2(680f, 280f), TextAnchor.MiddleLeft, on ? White : Dim);
+                t.rectTransform.anchoredPosition = new Vector2(20f, 0f);
+                t.Font = _kerned;
+                t.Kerning = on;
+                t.LineSpacing = 0.95f;
+                Label(_root, box.name, 24f, new Vector2(400f, y - 175f), new Vector2(720f, 32f), TextAnchor.MiddleCenter, Dim);
+                y -= 400f;
+            }
+        }
+
+        // ── Effects ─────────────────────────────────────────────
+
+        static void Glows()
+        {
+            MsdfText.EffectTime = 1.5f;
+            Light("AURORA", "오로라", MsdfEffect.Aurora, 222f, true);
+            Light("HOLOGRAM", "홀로그램", MsdfEffect.Hologram, -222f, true);
+        }
+
+        /// <summary>The same lights inside the letters only. The small text also has an outline and a shadow.</summary>
+        static void Fills()
+        {
+            MsdfText.EffectTime = 1.5f;
+            Light("AURORA", "오로라", MsdfEffect.Aurora, 222f, false);
+            Light("HOLOGRAM", "홀로그램", MsdfEffect.Hologram, -222f, false);
+        }
+
+        static void Light(string title, string korean, MsdfEffect effect, float y, bool glow)
+        {
+            var box = Image(_root, title, Rgb(0x0A0F20), new Vector2(0f, y), new Vector2(1520f, 420f));
+            box.gameObject.AddComponent<SoftMask>().Radius = 40f;
+            MsdfText Text(string text, float size, float at, float spacing)
+            {
+                var t = Label(box, text, size, new Vector2(0f, at), new Vector2(1500f, size * 1.3f), TextAnchor.MiddleCenter, White);
+                t.Font = _glow;
+                t.LetterSpacing = spacing;
+                t.Effect = effect;
+                t.GlowWidth = glow ? size * 0.36f : 0f;
+                return t;
+            }
+            Text(title, 220f, 48f, 0.04f);
+            var small = Text(korean, 84f, -130f, 0.2f);
+            if (glow)
+                return;
+            small.OutlineWidth = 6f;
+            // The face of the hologram lets some of the outline through
+            small.OutlineColor = effect == MsdfEffect.Hologram ? Rgb(0x1A2A66) : White;
+            small.SetShadow(Rgb(0x3A4A8C), new Vector2(0f, -9f));
+        }
+
+        // ── Liquid glass ────────────────────────────────────────
+
+        static void Glass()
+        {
+            var front = (_root, _camera);
+
+            // A camera of its own draws the background into a texture, so anything can move in it
+            var backdrop = AssetDatabase.LoadAssetAtPath<RenderTexture>(BackdropAsset);
+            if (backdrop == null)
+            {
+                backdrop = new RenderTexture(W, H, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB)
+                    { useMipMap = true, autoGenerateMips = true, filterMode = FilterMode.Trilinear, wrapMode = TextureWrapMode.Clamp };
+                AssetDatabase.CreateAsset(backdrop, BackdropAsset);
+            }
+            MakeCanvas("Backdrop ", new Vector3(0f, 100f, 0f));
+            _back = _camera;
+            _back.tag = "Untagged";
+            _back.depth = -10f;
+            _back.targetTexture = backdrop;
+            MsdfText.EffectTime = 1.5f;
+            Backdrop();
+            (_root, _camera) = front;
+
+            var picture = Picture(_root, "Background", backdrop, Vector2.zero, new Vector2(W, H)).GetComponent<RawImage>();
+
+            LiquidGlass Panel(string name, Vector2 at, Vector2 size, float radius, float bevel)
+            {
+                var glass = new GameObject(name, typeof(RectTransform)).AddComponent<LiquidGlass>();
+                Place(glass.rectTransform, _root, at, size);
+                (glass.Background, glass.Radius, glass.Bevel, glass.Refraction) = (picture, radius, bevel, bevel * 1.9f);
+                return glass;
+            }
+
+            var card = Panel("Card", new Vector2(-400f, 60f), new Vector2(560f, 440f), 72f, 48f);
+            (card.Blur, card.Tint, card.color) = (5f, 0.12f, Rgb(0x1B2A6B));
+            var name = Label(card.transform, "Liquid Glass", 64f, new Vector2(0f, 110f), new Vector2(460f, 80f), TextAnchor.MiddleLeft, White);
+            name.SetShadow(new Color(0f, 0f, 0f, 0.35f), new Vector2(0f, -2f), 6f);
+            var about = Label(card.transform, "가장자리에서 뒤 배경이 휘고, 빛이 테두리에 맺힙니다.", 34f, new Vector2(0f, -20f), new Vector2(460f, 130f), TextAnchor.UpperLeft, White);
+            about.SetShadow(new Color(0f, 0f, 0f, 0.35f), new Vector2(0f, -2f), 5f);
+
+            // Round buttons, a lens without blur, and a pill
+            var symbols = new[] { "★", "♥", "♪" };
+            for (var i = 0; i < symbols.Length; i++)
+            {
+                var button = Panel("Button", new Vector2(40f + i * 190f, -300f), new Vector2(150f, 150f), SoftMask.Pill, 44f);
+                Label(button.transform, symbols[i], 64f, new Vector2(0f, 2f), new Vector2(150f, 90f), TextAnchor.MiddleCenter, White);
+            }
+            var lens = Panel("Lens", new Vector2(360f, 110f), new Vector2(440f, 440f), SoftMask.Pill, 150f);
+            (lens.Blur, lens.Refraction, lens.Dispersion, lens.Tint) = (0f, 230f, 1f, 0f);
+            var pill = Panel("Pill", new Vector2(-400f, -300f), new Vector2(560f, 130f), SoftMask.Pill, 44f);
+            (pill.Blur, pill.Tint) = (14f, 0.2f);
+            Label(pill.transform, "Frosted", 48f, Vector2.zero, new Vector2(500f, 70f), TextAnchor.MiddleCenter, White);
+        }
+
+        /// <summary>Something colorful with edges, so that the bends show.</summary>
+        static void Backdrop()
+        {
+            var sky = AssetDatabase.LoadAssetAtPath<Texture2D>(SkyFile);
+            Picture(_root, "Sky", sky, Vector2.zero, new Vector2(W, H));
+            void Dot(Color color, float x, float y, float size)
+            {
+                var dot = Image(_root, "Dot", color, new Vector2(x, y), new Vector2(size, size));
+                dot.gameObject.AddComponent<SoftMask>().Radius = SoftMask.Pill;
+            }
+            Dot(Coral, -640f, 260f, 420f);
+            Dot(Gold, -130f, -60f, 300f);
+            Dot(Mint, 690f, -300f, 460f);
+            Dot(Rgb(0x2B1C8F), 560f, 330f, 420f);
+            // Behind the lens, and behind the pill and the buttons
+            foreach (var (text, size, at, color) in new[] { ("at any size", 210f, new Vector2(380f, 110f), White), ("SOFT MASK SOFT MASK", 190f, new Vector2(0f, -300f), Ink) })
+                Label(_root, text, size, at, new Vector2(2600f, 260f), TextAnchor.MiddleCenter, color).Font = _title;
+        }
+
         // ── Building blocks ─────────────────────────────────────
 
         static void NewScene()
         {
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            _camera = new GameObject("Camera") { tag = "MainCamera" }.AddComponent<Camera>();
+            _back = null;
+            MakeCanvas("", Vector3.zero);
+        }
+
+        static void MakeCanvas(string name, Vector3 at)
+        {
+            _camera = new GameObject(name + "Camera") { tag = "MainCamera" }.AddComponent<Camera>();
+            _camera.transform.position = at;
             _camera.clearFlags = CameraClearFlags.SolidColor;
             _camera.backgroundColor = Back;
             _camera.fieldOfView = 40f;
-            var go = new GameObject("Canvas", typeof(RectTransform));
+            var go = new GameObject(name + "Canvas", typeof(RectTransform));
             var canvas = go.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceCamera;
             canvas.worldCamera = _camera;
@@ -246,12 +448,24 @@ namespace Demo
 
         static void Finish(string scene, string picture)
         {
+            Capture(picture);
+            MsdfText.EffectTime = null;
+            var texts = Object.FindObjectsByType<MsdfText>(FindObjectsSortMode.None);
+            var materials = new HashSet<Material>(texts.Select(t => t.materialForRendering));
+            Debug.Log($"[Demo] {picture}: {texts.Length} texts, {materials.Count} text materials");
+            EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene(), $"Assets/Demo/{scene}.unity");
+        }
+
+        static void Capture(string picture)
+        {
             var target = new RenderTexture(W, H, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
             _camera.targetTexture = target;
             // The first pass sets the size of the canvas, the second draws with the masks in place
             for (var i = 0; i < 2; i++)
             {
                 Canvas.ForceUpdateCanvases();
+                if (_back != null)
+                    _back.Render();
                 _camera.Render();
             }
             var active = RenderTexture.active;
@@ -263,11 +477,6 @@ namespace Demo
             _camera.targetTexture = null;
             Object.DestroyImmediate(image);
             Object.DestroyImmediate(target);
-
-            var texts = Object.FindObjectsByType<MsdfText>(FindObjectsSortMode.None);
-            var materials = new HashSet<Material>(texts.Select(t => t.materialForRendering));
-            Debug.Log($"[Demo] {picture}: {texts.Length} texts, {materials.Count} text materials");
-            EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene(), $"Assets/Demo/{scene}.unity");
         }
 
         // ── Pictures ────────────────────────────────────────────

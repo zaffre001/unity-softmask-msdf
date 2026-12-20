@@ -43,8 +43,8 @@ namespace Zaffre.UI
             public string fontGuid;
             [Tooltip("Font size in texels. Gaps between strokes under 2 texels close up a little (visible in bold Korean below 48). Larger values make a larger atlas.")]
             [Range(16, 96)] public int emSize = 52;
-            [Tooltip("Width of the distance field in texels, inside and outside together. Outlines and shadows reach half of it: widest outline = font size x range / 2 / em size.")]
-            [Range(2, 24)] public int range = 10;
+            [Tooltip("Width of the distance field in texels, inside and outside together. Outlines, shadows and glows reach half of it: widest outline = font size x range / 2 / em size.")]
+            [Range(2, 48)] public int range = 10;
             [Tooltip("Sets of characters to bake.")]
             public MsdfCharset charset = MsdfCharset.Ascii | MsdfCharset.Hangul2350;
             [Tooltip("More characters to bake.")]
@@ -54,6 +54,19 @@ namespace Zaffre.UI
             public bool compress = true;
         }
 
+        /// <summary>
+        /// Kerning by class: characters that kern alike share one. First and Second hold the class of every glyph (0: none), and Values the
+        /// change in font units, one row for each first class. Unit turns font units into font size 1.
+        /// </summary>
+        [Serializable]
+        public sealed class KerningTable
+        {
+            public ushort[] First = Array.Empty<ushort>(), Second = Array.Empty<ushort>();
+            public short[] Values = Array.Empty<short>();
+            public int Columns;
+            public float Unit;
+        }
+
         [SerializeField] BakeSettings bake = new();
         [Tooltip("Characters that were not baked are looked up here first, then in the fonts of the device. This font file goes into the build.")]
         [SerializeField] Font fallback;
@@ -61,6 +74,7 @@ namespace Zaffre.UI
         [SerializeField, HideInInspector] Material material;
         [SerializeField, HideInInspector] float emSize = 1f, range = 1f, ascender, descender, lineHeight;
         [SerializeField, HideInInspector] Glyph[] glyphs = Array.Empty<Glyph>();
+        [SerializeField, HideInInspector] KerningTable kerning = new();
 
         Dictionary<int, int> _index;
 
@@ -77,17 +91,26 @@ namespace Zaffre.UI
         public float Ascender => ascender;
         public float Descender => descender;
         public float LineHeight => lineHeight;
+        /// <summary>False if the font file has no kerning, or the asset was baked before kerning was supported.</summary>
+        public bool HasKerning => kerning.Values.Length > 0;
+
+        Dictionary<int, int> Index
+        {
+            get
+            {
+                if (_index != null)
+                    return _index;
+                _index = new Dictionary<int, int>(glyphs.Length);
+                for (var i = 0; i < glyphs.Length; i++)
+                    _index[glyphs[i].Unicode] = i;
+                return _index;
+            }
+        }
 
         /// <summary>Finds a glyph. A character that was not baked comes from the fallback. If it is not there either, you get □, and false if that is missing too.</summary>
         public bool TryGlyph(int unicode, out Glyph glyph)
         {
-            if (_index == null)
-            {
-                _index = new Dictionary<int, int>(glyphs.Length);
-                for (var i = 0; i < glyphs.Length; i++)
-                    _index[glyphs[i].Unicode] = i;
-            }
-            if (_index.TryGetValue(unicode, out var at))
+            if (Index.TryGetValue(unicode, out var at))
             {
                 glyph = glyphs[at];
                 return true;
@@ -97,9 +120,18 @@ namespace Zaffre.UI
             return unicode != '□' && TryGlyph('□', out glyph);
         }
 
+        /// <summary>Change to the distance between two neighboring characters, at font size 1. 0 if either of them was not baked.</summary>
+        public float Kerning(int first, int second)
+        {
+            if (!HasKerning || !Index.TryGetValue(first, out var a) || !Index.TryGetValue(second, out var b))
+                return 0f;
+            int row = kerning.First[a], column = kerning.Second[b];
+            return row == 0 || column == 0 ? 0f : kerning.Values[(row - 1) * kerning.Columns + column - 1] * kerning.Unit;
+        }
+
         /// <summary>Stores the result of a bake. Called by the baker.</summary>
         public void SetBaked(Texture2D newAtlas, Material newMaterial, float newEmSize, float newRange, float newAscender, float newDescender,
-            float newLineHeight, Glyph[] newGlyphs)
+            float newLineHeight, Glyph[] newGlyphs, KerningTable newKerning)
         {
             atlas = newAtlas;
             material = newMaterial;
@@ -109,6 +141,7 @@ namespace Zaffre.UI
             descender = newDescender;
             lineHeight = newLineHeight;
             glyphs = newGlyphs;
+            kerning = newKerning;
             _index = null;
         }
     }

@@ -1,0 +1,14 @@
+{
+    "name": "Benchmark",
+    "rootNamespace": "Demo",
+    "references": ["Zaffre.SoftMask", "Zaffre.MsdfText", "UnityEngine.UI", "Unity.TextMeshPro"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

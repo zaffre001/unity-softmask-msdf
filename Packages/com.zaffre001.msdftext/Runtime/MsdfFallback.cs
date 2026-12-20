@@ -19,6 +19,8 @@ namespace Zaffre.UI
         public const float UvOffset = 2f;
         /// <summary>Font size 1 in atlas texels.</summary>
         public const float EmSize = 52f;
+        /// <summary>Thickness of underlines in atlas texels.</summary>
+        internal const int StrokeSize = 4;
         const int Range = 10, Padding = Range / 2, FirstSize = 1024, LastSize = 2048, ScratchSize = 512;
 
         static readonly int TexId = Shader.PropertyToID("_MsdfFallbackTex"), InfoId = Shader.PropertyToID("_MsdfFallbackInfo");
@@ -47,6 +49,8 @@ namespace Zaffre.UI
         static int _size = FirstSize, _shelfX, _shelfY, _shelfHeight, _clearedFrame = -1;
         static bool _dirty, _clearing, _warned;
 
+        internal static int AtlasSize => _size;
+
         /// <summary>The atlas was emptied: text has to be laid out again.</summary>
         public static event Action Cleared;
 
@@ -60,6 +64,39 @@ namespace Zaffre.UI
 
         /// <summary>Is this a character that should have no picture?</summary>
         public static bool IsSpace(int unicode) => unicode < 0x10000 && char.IsWhiteSpace((char)unicode);
+
+        /// <summary>
+        /// A small square in the atlas that underlines are drawn from, so that they are in the same batch and can have outlines and glows.
+        /// uv covers the square and the distance field around it. False if there is no room.
+        /// </summary>
+        internal static bool TryStroke(out Rect uv)
+        {
+            // No character has the number -1
+            if (Glyphs.TryGetValue((null, -1), out var glyph))
+            {
+                uv = glyph.Uv;
+                return true;
+            }
+            const int size = StrokeSize + Padding * 2;
+            uv = default;
+            if (!Place(size, size, out var x, out var y))
+            {
+                ClearLater();
+                return false;
+            }
+            var to = _atlas.GetPixelData<byte>(0);
+            for (var j = 0; j < size; j++)
+            for (var i = 0; i < size; i++)
+            {
+                var p = new Vector2(Mathf.Abs(i + 0.5f - size * 0.5f) - StrokeSize * 0.5f, Mathf.Abs(j + 0.5f - size * 0.5f) - StrokeSize * 0.5f);
+                var distance = Mathf.Min(Mathf.Max(p.x, p.y), 0f) + Vector2.Max(p, Vector2.zero).magnitude;
+                to[(y + j) * _size + x + i] = (byte)Mathf.Clamp(Mathf.RoundToInt(127.5f - distance * 255f / Range), 0, 255);
+            }
+            _dirty = true;
+            uv = new Rect(UvOffset + (x + 0.5f) / _size, (y + 0.5f) / _size, (size - 1f) / _size, (size - 1f) / _size);
+            Glyphs[(null, -1)] = new MsdfFont.Glyph { Unicode = -1, Uv = uv };
+            return true;
+        }
 
         /// <summary>Uploads new glyphs to the GPU. Call it once, after a whole text is laid out.</summary>
         public static void Upload()

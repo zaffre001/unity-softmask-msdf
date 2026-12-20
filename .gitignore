@@ -12,3 +12,9 @@
 *.sln
 *.slnx
 *.user
+
+# Needed by the benchmark only
+/Assets/TextMesh Pro/
+/Assets/TextMesh Pro.meta
+/Assets/Benchmark/Generated/
+/Assets/Benchmark/Generated.meta
