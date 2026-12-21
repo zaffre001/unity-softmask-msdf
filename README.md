@@ -8,14 +8,14 @@ Two small packages for Unity UI (uGUI). Use either one alone, or both together.
 | [`com.zaffre001.msdftext`](Packages/com.zaffre001.msdftext) | Draws text that stays sharp at any size, in Latin, Cyrillic, Greek, Arabic, Hebrew, Thai, Korean, Chinese and Japanese, with rich text, pictures, links, outlines, shadows and moving light effects |
 
 - **Cleaner text rendering.** From 16 to 384 px, edges are about twice as close to the outline in the font file as with TextMeshPro at its default settings, and 2 to 10 times as close when the font is baked without compression, as titles should be. UI Text is even more exact at its own size, but blurs when it is scaled ([measurements](#compared-with-ui-text-and-textmeshpro)).
-- **One material, whatever the style.** Colors, outlines, shadows, glows and rich text are all in the vertices, so texts in one font draw in one call, whatever their style.
-- **Soft masks drawn from formulas.** Unity's Mask leaves jagged edges, and RectMask2D cuts only to rectangles. A soft mask draws its shape from a formula, so its edge is one screen pixel wide at any scale or rotation, and moving the mask changes no material, so batches hold.
-- **Soft masks included.** Install both packages and the text is masked like everything else. There is nothing to set up.
+- **One material, whatever the effect.** Colors, outlines, shadows, glows and rich text are all in the vertices, so texts in one font draw in one call, whatever their style.
+- **Smooth mask edges.** Unity's Mask leaves jagged edges, and RectMask2D cuts only to rectangles. A soft mask draws its shape from a formula, so its edge is one screen pixel wide at any scale or rotation, and moving the mask changes no material, so batches hold.
+- **Soft mask integration.** Install both packages and the text is masked like everything else. There is nothing to set up.
 - **Multilingual support.** The OpenType tables of the font are read as the text is laid out: Arabic letters join, marks sit where the font puts them, and right to left text mixes with left to right text and numbers by the Unicode Bidirectional Algorithm. Ten sample lines in Arabic, Thai, Latin and Cyrillic come out glyph for glyph, and within one font unit of where macOS CoreText puts them. TextMeshPro copies kerning, ligatures and marks into its font assets, but it does not join Arabic letters or put mixed directions in order ([more](#multilingual-support)).
 
 TextMeshPro takes less GPU time. It has an input field, auto-sizing, ellipses and pages, and more tags, such as `<sup>`, `<mark>` and `<font>`. Choose it if you need those.
 
-Neither package has been run on a phone yet. [What has been tested](#what-has-been-tested) lists what has and what has not.
+Neither package has been run on a phone yet. [Test environment](#test-environment) lists what has been tested and what has not.
 
 [한국어](README.ko.md)
 
@@ -77,7 +77,7 @@ glass.Dispersion = 0.4f;                               // how much the colors sp
 - Above a blur of about 8, use a picture with mipmaps.
 - To cut the content of a panel to its shape, add a Soft Mask with the same radius and turn off **Mask Self**.
 
-### Your own UI shaders
+### Custom UI shaders
 
 Graphics with the default UI material are masked by themselves. Any other shader needs a few lines, listed at the top of [`SoftMask.cginc`](Packages/com.zaffre001.softmask/Shaders/SoftMask.cginc):
 
@@ -145,7 +145,7 @@ text.Direction = MsdfDirection.Auto;                   // right to left if the p
 
 Font assets baked before 0.3 still draw text, but they do not shape it. Bake them again.
 
-### Pictures, links and style sheets
+### Inline sprites, links and style sheets
 
 ![Coins, gems and hearts in a line of numbers, stars that take the color of the text, two links, damage numbers from a style sheet and a card that uses all of it](docs/inline.png)
 
@@ -273,7 +273,7 @@ TextMeshPro's glow has one still color and is drawn together with the letters, s
 
 The speeds are from a macOS player (Mono, release) on an M5 Max, each the median of six runs. Other programs were running at the same time. Phones have not been measured. TextMeshPro is the one in uGUI 2.0.0, with Unity 6000.2.10f1. [Development](#development) tells how to measure again.
 
-## What has been tested
+## Test environment
 
 - Unity 6000.2.10f1 on macOS with the Built-in pipeline, where a macOS player also builds and runs.
 - Version 0.2 also passed its tests with URP 17.2.
