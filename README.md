@@ -7,11 +7,11 @@ Two small packages for Unity UI (uGUI). Use either one alone, or both together.
 | [`com.zaffre001.softmask`](Packages/com.zaffre001.softmask) | Cuts UI to rounded rectangles, ellipses, holes or pictures, with smooth or blurred edges. Also draws liquid glass panels |
 | [`com.zaffre001.msdftext`](Packages/com.zaffre001.msdftext) | Draws text that stays sharp at any size, in Latin, Cyrillic, Greek, Arabic, Hebrew, Thai, Korean, Chinese and Japanese, with rich text, pictures, links, outlines, shadows and moving light effects |
 
-- **Cleaner text.** From 16 to 384 px, edges are about twice as close to the outline in the font file as with TextMeshPro at its default settings, and 2 to 10 times as close when the font is baked without compression, as titles should be. UI Text is even more exact at its own size, but blurs when it is scaled ([measurements](#compared-with-ui-text-and-textmeshpro)).
+- **Cleaner text rendering.** From 16 to 384 px, edges are about twice as close to the outline in the font file as with TextMeshPro at its default settings, and 2 to 10 times as close when the font is baked without compression, as titles should be. UI Text is even more exact at its own size, but blurs when it is scaled ([measurements](#compared-with-ui-text-and-textmeshpro)).
 - **One material, whatever the style.** Colors, outlines, shadows, glows and rich text are all in the vertices, so texts in one font draw in one call, whatever their style.
 - **Soft masks drawn from formulas.** Unity's Mask leaves jagged edges, and RectMask2D cuts only to rectangles. A soft mask draws its shape from a formula, so its edge is one screen pixel wide at any scale or rotation, and moving the mask changes no material, so batches hold.
 - **Soft masks included.** Install both packages and the text is masked like everything else. There is nothing to set up.
-- **Text of the world.** The OpenType tables of the font are read as the text is laid out: Arabic letters join, marks sit where the font puts them, and right to left text mixes with left to right text and numbers by the Unicode Bidirectional Algorithm. Ten sample lines in Arabic, Thai, Latin and Cyrillic come out glyph for glyph, and within one font unit of where macOS CoreText puts them. TextMeshPro copies kerning, ligatures and marks into its font assets, but it does not join Arabic letters or put mixed directions in order ([more](#scripts-of-the-world)).
+- **Multilingual support.** The OpenType tables of the font are read as the text is laid out: Arabic letters join, marks sit where the font puts them, and right to left text mixes with left to right text and numbers by the Unicode Bidirectional Algorithm. Ten sample lines in Arabic, Thai, Latin and Cyrillic come out glyph for glyph, and within one font unit of where macOS CoreText puts them. TextMeshPro copies kerning, ligatures and marks into its font assets, but it does not join Arabic letters or put mixed directions in order ([more](#multilingual-support)).
 
 TextMeshPro takes less GPU time. It has an input field, auto-sizing, ellipses and pages, and more tags, such as `<sup>`, `<mark>` and `<font>`. Choose it if you need those.
 
@@ -133,7 +133,7 @@ text.Direction = MsdfDirection.Auto;                   // right to left if the p
 - Bold and italic are made from the one baked font: the letters grow or lean.
 - Kerning comes from the font file: the GPOS table, read as the text is laid out, or the older kern table, read when you bake.
 
-### Scripts of the world
+### Multilingual support
 
 ![Arabic with vowel marks, Arabic with numbers and brackets, a Hebrew word in an English line, Thai, Cyrillic and Greek, Japanese that wraps without putting a full stop at the start of a line, and Korean words that stay whole](docs/world.png)
 
