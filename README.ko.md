@@ -30,6 +30,10 @@ https://github.com/zaffre001/unity-softmask-msdf.git?path=/Packages/com.zaffre00
 
 꼭 패키지로 설치하세요. 소프트마스크를 `Assets`에 복사해 넣으면 MSDF Text가 소프트마스크를 찾지 못해서 잘리지 않습니다.
 
+### AI 코딩 도구용 스킬
+
+[`skills/unity-softmask-msdf`](skills/unity-softmask-msdf)는 Claude Code 같은 AI 코딩 도구가 두 패키지를 바르게 쓰도록 돕는 에이전트 스킬입니다. 컴포넌트의 모든 속성과 기본값, 폰트 베이크, 아웃라인 폭의 한계, TextMeshPro에서 옮기는 표가 들어 있습니다. 이 폴더를 프로젝트의 `.claude/skills/` 아래에 복사하면 Claude Code가 필요할 때 읽습니다. 스킬을 읽는 다른 도구에서는 그 도구의 스킬 폴더에 복사하세요.
+
 ## 소프트마스크
 
 ![소프트마스크 여덟 가지: 모서리마다 다른 반지름, 블러를 준 가장자리, 타원, 구멍, 별 스프라이트, 블러를 준 별 스프라이트, 두 겹, 기울인 마스크](docs/softmask.png)

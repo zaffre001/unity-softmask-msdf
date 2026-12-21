@@ -30,6 +30,10 @@ https://github.com/zaffre001/unity-softmask-msdf.git?path=/Packages/com.zaffre00
 
 Install them as packages. If you copy the soft mask into `Assets` instead, the text does not find it and is not masked.
 
+### Skill for AI coding agents
+
+[`skills/unity-softmask-msdf`](skills/unity-softmask-msdf) is an Agent Skill that helps AI coding agents such as Claude Code use both packages correctly. It holds every property of the components with its default, font baking, the limit on outline widths, and a table for moving from TextMeshPro. Copy the folder into `.claude/skills/` in your project, and Claude Code reads it when it needs it. For other agents that read skills, copy it into their skills folder.
+
 ## Soft Mask
 
 ![Eight soft masks: a radius per corner, a blurred edge, an ellipse, a hole, a star texture, the same star blurred, two nested masks and a tilted mask](docs/softmask.png)
