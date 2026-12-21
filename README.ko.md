@@ -8,11 +8,14 @@ Unity UI(uGUI)에 쓰는 작은 패키지 두 개입니다. 하나만 써도 되
 | [`com.zaffre001.msdftext`](Packages/com.zaffre001.msdftext) | 크기를 키워도 선명한 글자를 그린다. 라틴, 키릴, 그리스, 아랍, 히브리, 태국 문자와 한글, 한자, 가나를 쓰고, 리치 텍스트, 글 속 그림, 링크, 테, 그림자, 움직이는 빛 효과가 된다 |
 
 - **더 깨끗한 글자.** 16~384px에서 글자 가장자리가 기본 설정의 TextMeshPro보다 글꼴 파일의 외곽선에 두 배쯤 가깝습니다. 제목용으로 압축 없이 구우면 2~10배 가깝습니다. UI Text는 원래 크기에서는 더 정확하지만, 키우면 흐려집니다([측정 결과](#ui-text-textmeshpro와-비교)).
-- **꾸밈이 달라도 재질 하나.** 색, 테, 그림자, 글로우, 리치 텍스트를 모두 정점에 담아서, 꾸밈이 다른 글자들도 한 번에 그립니다.
+- **꾸밈이 달라도 재질 하나.** 색, 테, 그림자, 글로우, 리치 텍스트를 모두 정점에 담아서, 글꼴이 같으면 꾸밈이 다른 글들도 한 번에 그립니다.
+- **수식으로 그리는 소프트마스크.** Unity의 Mask는 가장자리가 계단처럼 깨지고, RectMask2D는 사각형으로만 자릅니다. 소프트마스크는 모양을 수식으로 그려서 키우거나 돌려도 가장자리가 화면 한 픽셀 폭이고, 마스크를 움직여도 재질이 그대로라 배치가 이어집니다.
 - **소프트마스크까지 한 번에.** 두 패키지를 설치하면 글자도 다른 UI처럼 마스크에 잘립니다. 따로 설정할 것은 없습니다.
 - **세계의 글자.** 글을 배치할 때 글꼴의 OpenType 표를 읽습니다. 아랍 글자가 이어지고, 부호가 글꼴이 정한 자리에 앉고, 오른쪽에서 왼쪽으로 쓰는 글이 왼쪽에서 오른쪽으로 쓰는 글, 숫자와 유니코드 양방향 알고리즘대로 섞입니다. 아랍어, 태국어, 라틴, 키릴 문자로 된 견본 열 줄이 macOS CoreText와 글리프 하나하나까지 같고, 위치도 글꼴 단위 1 안에서 같습니다. TextMeshPro도 커닝, 합자, 부호 위치는 폰트 자산에 옮겨 담아 쓰지만, 아랍 글자를 잇지 않고, 방향이 섞인 글의 순서를 맞추지 않습니다([자세히](#세계의-글자)).
 
 TextMeshPro는 GPU를 덜 씁니다. 입력 필드, 자동 크기, 말줄임과 페이지, 그리고 `<sup>`, `<mark>`, `<font>` 같은 태그가 더 있습니다. 이런 것이 필요하면 TextMeshPro를 쓰세요.
+
+두 패키지 모두 아직 휴대폰에서는 돌려 보지 않았습니다. 확인한 것과 확인하지 않은 것은 [확인한 환경](#확인한-환경)에 있습니다.
 
 [English](README.md)
 
@@ -55,6 +58,8 @@ mask.Invert = true;                                    // 모양 밖만 남긴�
 ### 리퀴드 글라스
 
 ![뒤 그림을 휘어 보이게 하는 유리 카드, 렌즈, 흐린 알약, 둥근 유리 단추](docs/liquid-glass.png)
+
+리퀴드 글라스는 뒤에 있는 그림을 가장자리에서 휘어 보이게 하는 유리 패널입니다. 그림을 흐리거나 휘는 곳의 색을 가를 수도 있습니다.
 
 오브젝트에 **UI > Effects > Liquid Glass**를 붙이고 **Background**에 뒤에 있는 RawImage를 넣습니다.
 
@@ -106,7 +111,6 @@ text.LineBreak = MsdfLineBreak.Character;              // 한글도 글자 사�
 text.Direction = MsdfDirection.Auto;                   // 문단이 아랍 글자나 히브리 글자로 시작하면 오른쪽부터
 ```
 
-- 색, 테, 그림자, 효과, 리치 텍스트를 정점에 담습니다. 글꼴이 같으면 꾸밈이 달라도 재질이 하나입니다.
 - 굽지 않은 글자는 처음 나올 때 폴백 글꼴에서, 없으면 기기 글꼴에서 만듭니다. 같은 배치로 그려집니다.
 
 ### 리치 텍스트와 커닝
@@ -137,7 +141,7 @@ text.Direction = MsdfDirection.Auto;                   // 문단이 아랍 글�
 - **오른쪽에서 왼쪽으로.** 아랍 글자나 히브리 글자로 시작하는 문단은 오른쪽부터 씁니다. `Direction`으로 정할 수도 있습니다. 숫자, 괄호, 끼워 넣기와 격리(U+202A~U+202E, U+2066~U+2069)는 유니코드 양방향 알고리즘을 따르고, 괄호는 뒤집힙니다. 정렬은 화면 기준입니다. `MiddleLeft`는 방향과 상관없이 왼쪽입니다.
 - **줄바꿈.** 띄어쓰기, 한자와 가나 사이, U+200B에서 바꿉니다. 。나 」 같은 문장 부호로 줄을 시작하지 않고, (로 줄을 끝내지 않습니다. 한국어 어절은 통째로 넘어가고, `LineBreak`가 `Character`면 글자 사이에서도 바꿉니다. 태국어는 낱말 사이에 띄어쓰기가 없는데 여기에는 사전이 없으니, 낱말 사이에 U+200B를 넣으세요. 줄보다 긴 낱말은 글자 사이에서 끊고, 글자와 그 부호 사이에서는 끊지 않습니다.
 - **글자 묶음.** 라틴, 키릴, 그리스, 아랍, 히브리, 태국, 가나, 문장 부호, 그리고 한글 묶음 둘이 있습니다. 한자는 너무 많아서 묶음이 없습니다. 쓰는 글자를 더 넣거나 폴백에 맡기세요.
-- **폴백.** 굽지 않은 글자는 기기 글꼴에서 옵니다. 오른쪽에서 왼쪽으로 쓰는 글도 됩니다. 여기서 온 아랍 글자는 글꼴의 표현형(presentation form)을 써서 이어지지만, 다른 합자는 없고, 부호는 글자 가운데에 맞추기만 합니다.
+- **폴백.** 폴백 글꼴이나 기기 글꼴에서 온 글자는 레이아웃 표를 읽지 않습니다. 그래서 아랍 글자는 글꼴의 표현형(presentation form)을 써서 이어지지만, 다른 합자는 없고, 부호는 글자 가운데에 맞추기만 합니다. 오른쪽에서 왼쪽으로 쓰는 순서는 똑같이 맞춥니다.
 
 0.3 전에 구운 글꼴 자산도 글자는 그리지만, 모양을 잡지는 않습니다. 다시 구우세요.
 
@@ -147,17 +151,19 @@ text.Direction = MsdfDirection.Auto;                   // 문단이 아랍 글�
 
 ```csharp
 text.Sprites = sheet;                                   // MSDF Sprite Sheet: 텍스처 하나의 스프라이트들
-text.StyleSheet = styles;                               // 모든 글자에 쓰려면 MsdfStyleSheet.Default
+text.StyleSheet = styles;                               // 모든 Msdf Text에 쓰려면 MsdfStyleSheet.Default
 text.Text = "<style=Damage>120</style>의 피해. 비용 <sprite=coin> 400. <link=burn>화상</link> 참고.";
 text.gameObject.AddComponent<MsdfLinks>().Clicked.AddListener(id => Open(id));
 ```
 
 - 그림은 글자 크기만큼 크고, 대문자가 있는 높이에 앉습니다. 시트의 **Scale**과 **Middle**로 바꿉니다. 그림 제 색을 쓰고, `tint=1`이면 글자 색을 따릅니다.
-- 시트를 쓰는 글자는 시트의 텍스처도 읽는 글꼴 재질의 사본으로 그려서, 그림이 글자와 같은 배치로 그려집니다. 글꼴과 시트 한 쌍마다 사본이 하나입니다. 시트가 없는 글자는 글꼴의 재질을 그대로 씁니다.
-- 레이캐스트 대상인 글자에 **UI > Msdf Links**를 붙입니다. 누른 자리의 링크 id로 `Clicked`를 부릅니다. 링크가 아닌 곳을 누르면 부모에게 넘겨서, 단추 안의 글자를 눌러도 단추가 눌립니다. `TryGetLink`는 아무 점에서나 그 밑의 링크를 찾습니다.
-- 스타일은 여는 태그와 닫는 태그입니다. 닫는 태그를 비우면 여는 태그들을 닫습니다. 스타일이 다른 스타일을 써도 됩니다. 글자가 보이는 동안 `MsdfStyleSheet.Default`나 시트를 바꿨다면 그 글자들에 `SetAllDirty`를 부르세요.
+- 시트를 쓰는 Msdf Text는 시트의 텍스처도 읽는 글꼴 재질의 사본으로 그려서, 그림이 글자와 같은 배치로 그려집니다. 글꼴과 시트 한 쌍마다 사본이 하나입니다. 시트가 없는 Msdf Text는 글꼴의 재질을 그대로 씁니다.
+- 레이캐스트 대상인 Msdf Text에 **UI > Msdf Links**를 붙입니다. 누른 자리의 링크 id로 `Clicked`를 부릅니다. 링크가 아닌 곳을 누르면 부모에게 넘겨서, 단추 안의 글자를 눌러도 단추가 눌립니다. `TryGetLink`는 아무 점에서나 그 밑의 링크를 찾습니다.
+- 스타일은 여는 태그와 닫는 태그입니다. 닫는 태그를 비우면 여는 태그들을 닫습니다. 스타일이 다른 스타일을 써도 됩니다. Msdf Text가 보이는 동안 `MsdfStyleSheet.Default`나 시트를 바꿨다면 그 Msdf Text들에 `SetAllDirty`를 부르세요.
 
 ### 글로우와 채움 효과
+
+오로라는 초록, 파랑, 보라 띠가 천천히 흐르고, 높낮이가 고르지 않은 빛을 냅니다. 홀로그램은 주사선, 바뀌는 색, 밝은 가장자리, 약한 깜빡임으로 투사된 영상처럼 보입니다.
 
 [![색이 움직이며 빛나는 오로라와 홀로그램 글자](docs/glow.gif)](docs/glow.png)
 
@@ -175,7 +181,7 @@ text.GlowStrength = 0.8f;
 - 글로우를 넓게 하려면 **Distance range**를 넓게 구워야 합니다. 그림의 글꼴은 40텍셀로 구웠습니다.
 - `Time.timeScale`이 0이면 효과도 멈춥니다. 계속 움직이게 하려면 프레임마다 `MsdfText.EffectTime = Time.unscaledTime`을 넣습니다.
 
-### 본문과 제목
+### 굽기 설정
 
 글꼴 자산의 인스펙터에서 **Compress**로 고르고 **Bake**를 누릅니다.
 
@@ -184,7 +190,7 @@ text.GlowStrength = 0.8f;
 | 켬(기본) | 거리 하나. PC는 BC4, 휴대폰은 ASTC 6x6 | 본문. 아주 크게 키우면 가장자리가 조금 고르지 않다 |
 | 끔 | 여러 채널 거리를 압축 없이. ASTC 6x6의 9배 용량 | 150px쯤 넘는 제목. 쓸 글자만 굽는다 |
 
-데모 글꼴의 2,445자를 압축해서 구우면 2816 x 2800 아틀라스에 3.8MB입니다. 18코어 Mac에서 5초쯤 걸립니다.
+데모 글꼴의 2,445자를 압축해서 구우면 2816 x 2800 아틀라스가 됩니다. 18코어 Mac에서 5초쯤 걸립니다.
 
 테, 그림자, 글로우는 **Distance range**의 절반까지만 나갑니다. 글자 크기의 몇 %인지 인스펙터에 나옵니다.
 
@@ -226,10 +232,18 @@ Unity -batchmode -quit -projectPath . -executeMethod Zaffre.UI.EditorTools.MsdfF
 | | UI Text | TextMeshPro | MSDF 글자 |
 |---|---|---|---|
 | 12자 | 6.6 | 10.5 | 7.5 |
-| 102자, 줄바꿈 있음 | 33 | 87 | 45 |
+| 한국어 102자, 줄바꿈 있음 | 33 | 87 | 45 |
 | 같은 글에 테 | 239 | 87 | 78 |
 
-데모 글꼴에는 적용할 레이아웃 기능이 없습니다. 기능이 있는 글꼴은 더 걸립니다. Inter로 쓴 영어 102자는 71µs(커닝, 문맥에 따른 꼴), Noto Sans Arabic으로 쓴 아랍어 97자는 98µs(글자 잇기, 합자, 오른쪽에서 왼쪽)입니다. TextMeshPro와 UI Text는 이 글꼴들로 재지 않았습니다. 둘 다 아랍 글자를 잇지 않습니다.
+글꼴에 적용할 레이아웃 기능이 있으면 더 걸립니다. 위의 데모 글꼴(레벨업)에는 그런 기능이 없습니다.
+
+| 줄바꿈 있는 글 | MSDF 글자 |
+|---|---|
+| 영어 102자, 레벨업(적용할 기능 없음) | 47 |
+| 영어 102자, Inter(커닝, 문맥에 따른 꼴) | 71 |
+| 아랍어 97자, Noto Sans Arabic(글자 잇기, 합자, 오른쪽에서 왼쪽) | 98 |
+
+TextMeshPro와 UI Text는 이 글꼴들로 재지 않았습니다. 둘 다 아랍 글자를 잇지 않습니다.
 
 **그리기 호출.** 테 모양이 열 가지인 글자 40개를 그릴 때 UI Text 1번, TextMeshPro 10번(모양마다 재질 프리셋 하나), MSDF 글자 1번입니다.
 
@@ -242,13 +256,32 @@ Unity -batchmode -quit -projectPath . -executeMethod Zaffre.UI.EditorTools.MsdfF
 | TextMeshPro, Distance Field 셰이더 | 22 | 23 |
 | MSDF 글자 | 26 | 59 |
 
-테의 굵기가 서로 똑같지는 않으니 테 항목은 대략만 비교하세요. 효과는 더 무겁습니다. 안쪽 채움은 오로라 44µs, 홀로그램 56µs이고, 3px 글로우는 오로라 128µs, 홀로그램 138µs입니다. TextMeshPro의 자체 글로우는 35µs입니다. 움직이지 않는 한 가지 색이고, 글자와 한 번에 그리기 때문에 앞 글자 위에도 빛이 덮입니다. 여기서는 글로우를 글 전체 밑에 따로 한 겹 깝니다. 화면을 가득 채운 리퀴드 글라스 패널은 297µs입니다. 글 속 그림은 그림이 없는 글자에는 비용이 없습니다. 스프라이트 시트의 재질만 그림을 찾습니다.
+테의 굵기가 서로 똑같지는 않으니 테 항목은 대략만 비교하세요.
 
-속도는 M5 Max의 macOS 플레이어(Mono, 릴리스)에서 쟀습니다. 여섯 번 잰 값의 중앙값입니다. 다른 프로그램이 같이 돌고 있었습니다. 휴대폰에서는 재지 않았습니다. 다시 재려면 TMP Essential Resources를 가져옵니다. 정확도는 에디터에서 **Demo > Benchmark > Accuracy**로 잽니다. **Demo > Benchmark > Build Speed Player**는 macOS 플레이어를 `Builds/Speed.app`에 만듭니다. `-out <파일>`을 붙여 실행하면 속도 표를 그 파일에 쓰고 닫힙니다.
+같은 화면에 효과를 켜면 더 걸립니다.
+
+| 효과 | 마이크로초 |
+|---|---|
+| MSDF 글자, 오로라 채움 | 44 |
+| MSDF 글자, 홀로그램 채움 | 56 |
+| MSDF 글자, 오로라 3px 글로우 | 128 |
+| MSDF 글자, 홀로그램 3px 글로우 | 138 |
+| TextMeshPro, Distance Field 셰이더의 글로우 | 35 |
+| 화면을 가득 채운 리퀴드 글라스 패널 | 297 |
+
+TextMeshPro의 글로우는 움직이지 않는 한 가지 색이고, 글자와 한 번에 그리기 때문에 앞 글자 위에도 빛이 덮입니다. MSDF 글자는 글로우를 글 전체 밑에 따로 한 겹 깝니다. 글 속 그림을 쓰지 않는 글은 그림을 읽지 않는 셰이더 변형으로 그려서, 그 비용을 내지 않습니다.
+
+속도는 M5 Max의 macOS 플레이어(Mono, 릴리스)에서 쟀습니다. 여섯 번 잰 값의 중앙값입니다. 다른 프로그램이 같이 돌고 있었습니다. 휴대폰에서는 재지 않았습니다. TextMeshPro는 Unity 6000.2.10f1에 든 uGUI 2.0.0의 것입니다. 다시 재는 방법은 [개발](#개발)에 있습니다.
 
 ## 확인한 환경
 
-macOS의 Unity 6000.2.10f1에서 Built-in 파이프라인으로 확인했고, macOS 플레이어도 빌드해서 돌려 봤습니다. URP 17.2에서는 0.2 버전으로 테스트를 통과했습니다. 셰이더는 Direct3D 11, Vulkan, OpenGL ES 3, OpenGL Core, iOS의 Metal용으로 경고 없이 컴파일되지만, 거기서 돌려 보지는 않았습니다. 커닝은 글꼴 다섯 개(그중 하나는 예전 kern 표만 있습니다)의 모든 ASCII 글자 쌍에서 CoreText와 같습니다. 모양 잡기는 Noto Sans Arabic, Noto Sans Thai, Inter로 쓴 아랍어, 태국어, 라틴, 키릴 문자 열 줄에서 CoreText와 글리프 하나하나까지 같습니다. 양방향 알고리즘은 예제로 확인했고, 유니코드의 적합성 시험(conformance test)으로는 확인하지 않았습니다. HDRP와 XR은 확인하지 않았습니다.
+- macOS의 Unity 6000.2.10f1에서 Built-in 파이프라인으로 확인했고, macOS 플레이어도 빌드해서 돌려 봤습니다.
+- URP 17.2에서는 0.2 버전으로 테스트를 통과했습니다.
+- 셰이더는 Direct3D 11, Vulkan, OpenGL ES 3, OpenGL Core, iOS의 Metal용으로 경고 없이 컴파일되지만, 거기서 돌려 보지는 않았습니다.
+- 커닝은 글꼴 다섯 개(그중 하나는 예전 kern 표만 있습니다)의 모든 ASCII 글자 쌍에서 CoreText와 같습니다.
+- 모양 잡기는 Noto Sans Arabic, Noto Sans Thai, Inter로 쓴 아랍어, 태국어, 라틴, 키릴 문자 열 줄에서 CoreText와 글리프 하나하나까지 같습니다.
+- 양방향 알고리즘은 예제로 확인했고, 유니코드의 적합성 시험(conformance test)으로는 확인하지 않았습니다.
+- 휴대폰, HDRP, XR에서는 확인하지 않았습니다.
 
 ## 개발
 
@@ -256,8 +289,12 @@ macOS의 Unity 6000.2.10f1에서 Built-in 파이프라인으로 확인했고, ma
 
 - 테스트: **Window > General > Test Runner**의 Edit Mode
 - 데모: `Assets/Demo`의 장면들. **Demo > Rebuild Scenes and Pictures**로 장면과 위의 그림을 다시 만듭니다. 움직이는 그림은 명령줄에서 `-effectFrames <폴더>`로 뽑은 장면들로 만듭니다.
-- 벤치마크: TMP Essential Resources를 가져온 뒤 **Demo > Benchmark**를 씁니다. 가져온 파일은 git이 무시합니다.
+- 벤치마크: 먼저 TMP Essential Resources를 가져옵니다(git이 무시합니다). 정확도는 에디터에서 **Demo > Benchmark > Accuracy**로 잽니다. 속도는 **Demo > Benchmark > Build Speed Player**로 `Builds/Speed.app`을 만들고 `-out <파일>`을 붙여 실행하면, 표를 그 파일에 쓰고 닫힙니다.
 
 ## 라이선스
 
-[MIT](LICENSE)입니다. 거리장 생성기는 Viktor Chlumsky의 [msdfgen](https://github.com/chlumsky/msdfgen)(MIT)을 C#으로 옮긴 것입니다([고지](Packages/com.zaffre001.msdftext/Third%20Party%20Notices.md)). 데모 글꼴은 SIL Open Font License를 따르고, 패키지에는 들어 있지 않습니다. 하다 타입 파운드리의 레벨업([라이선스](Assets/Demo/Fonts/LevelUp-LICENSE.txt)), The Inter Project Authors의 Inter([라이선스](Assets/Demo/Fonts/Inter-LICENSE.txt)), The Noto Project Authors의 Noto Sans Arabic과 Noto Sans Thai([아랍](Assets/Demo/Fonts/NotoSansArabic-LICENSE.txt), [태국](Assets/Demo/Fonts/NotoSansThai-LICENSE.txt))입니다. 양방향 알고리즘과 아랍 글자의 표는 유니코드 문자 데이터베이스에서 왔습니다([고지](Packages/com.zaffre001.msdftext/Third%20Party%20Notices.md)).
+[MIT](LICENSE)입니다.
+
+- 거리장 생성기는 Viktor Chlumsky의 [msdfgen](https://github.com/chlumsky/msdfgen)(MIT)을 C#으로 옮긴 것입니다([고지](Packages/com.zaffre001.msdftext/Third%20Party%20Notices.md)).
+- 양방향 알고리즘과 아랍 글자의 표는 유니코드 문자 데이터베이스에서 왔습니다([고지](Packages/com.zaffre001.msdftext/Third%20Party%20Notices.md)).
+- 데모 글꼴은 SIL Open Font License를 따르고, 패키지에는 들어 있지 않습니다. 하다 타입 파운드리의 레벨업([라이선스](Assets/Demo/Fonts/LevelUp-LICENSE.txt)), The Inter Project Authors의 Inter([라이선스](Assets/Demo/Fonts/Inter-LICENSE.txt)), The Noto Project Authors의 Noto Sans Arabic과 Noto Sans Thai([아랍](Assets/Demo/Fonts/NotoSansArabic-LICENSE.txt), [태국](Assets/Demo/Fonts/NotoSansThai-LICENSE.txt))입니다.
