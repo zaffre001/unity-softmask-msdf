@@ -292,7 +292,7 @@ TextMeshPro의 글로우는 움직이지 않는 한 가지 색이고, 글자와 
 이 저장소는 두 패키지를 담은 Unity 프로젝트입니다. Unity로 열어서 고치면 됩니다.
 
 - 테스트: **Window > General > Test Runner**의 Edit Mode
-- 데모: `Assets/Demo`의 씬들. **Demo > Rebuild Scenes and Pictures**로 씬과 위의 스크린숏을 다시 만듭니다. 움직이는 이미지(GIF)는 명령줄에서 `-effectFrames <폴더>`로 뽑은 프레임들로 만듭니다.
+- 데모: `Assets/Demo`의 씬들. **Demo > Rebuild Scenes and Pictures**로 씬과 위의 스크린숏, 저장소의 소셜 미리보기(`docs/social-preview.png`)를 다시 만듭니다. 움직이는 이미지(GIF)는 명령줄에서 `-effectFrames <폴더>`로 뽑은 프레임들로 만듭니다.
 - 벤치마크: 먼저 TMP Essential Resources를 가져옵니다(git이 무시합니다). 정확도는 에디터에서 **Demo > Benchmark > Accuracy**로 잽니다. 속도는 **Demo > Benchmark > Build Speed Player**로 `Builds/Speed.app`을 만들고 `-out <파일>`을 붙여 실행하면, 표를 그 파일에 쓰고 닫힙니다.
 
 ## 라이선스

@@ -292,7 +292,7 @@ The speeds are from a macOS player (Mono, release) on an M5 Max, each the median
 This repository is a Unity project with both packages inside. Open it in Unity to work on them.
 
 - Tests: **Window > General > Test Runner**, Edit Mode.
-- Demo: the scenes in `Assets/Demo`. **Demo > Rebuild Scenes and Pictures** makes them and the pictures above again. The moving pictures come from the frames that `-effectFrames <folder>` writes on the command line.
+- Demo: the scenes in `Assets/Demo`. **Demo > Rebuild Scenes and Pictures** makes them, the pictures above and the social preview of the repository (`docs/social-preview.png`) again. The moving pictures come from the frames that `-effectFrames <folder>` writes on the command line.
 - Benchmarks: first import the TMP Essential Resources (git ignores them). **Demo > Benchmark > Accuracy** measures the accuracy in the editor. **Demo > Benchmark > Build Speed Player** builds a macOS player in `Builds/Speed.app`: run it with `-out <file>`, and it writes the tables of speeds there and quits.
 
 ## License

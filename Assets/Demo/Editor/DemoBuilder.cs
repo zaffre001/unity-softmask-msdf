@@ -31,15 +31,21 @@ namespace Demo
             ThaiFile = "Assets/Demo/Fonts/NotoSansThai-Regular.ttf", ThaiAsset = "Assets/Demo/Fonts/Noto Sans Thai.asset",
             WorldAsset = "Assets/Demo/Fonts/Inter World.asset";
         const string IconsFile = "Assets/Demo/Icons.png", IconsAsset = "Assets/Demo/Icons.asset", StylesAsset = "Assets/Demo/Styles.asset";
+        // The social preview of the repository: the size GitHub asks for
+        const int BannerW = 1280, BannerH = 640;
+        const string BannerGlowAsset = "Assets/Demo/Fonts/LevelUp-Bold Banner Glow.asset", BannerGlowCharacters = "Aa가",
+            BannerBackdropAsset = "Assets/Demo/Banner Backdrop.renderTexture", BannerPicture = "docs/social-preview.png";
 
         static readonly Color Back = Rgb(0x151A2E), Panel = Rgb(0x222A47), White = Color.white, Dim = Rgb(0x9AA6CF), Gold = Rgb(0xFFD23F),
             Coral = Rgb(0xFF5D73), Mint = Rgb(0x3DDBB4), Ink = Rgb(0x0B0E1C);
 
-        static MsdfFont _body, _title, _glow, _kerned, _arabic, _thai, _world;
+        static MsdfFont _body, _title, _glow, _kerned, _arabic, _thai, _world, _bannerGlow;
         static MsdfSpriteSheet _icons;
         static MsdfStyleSheet _styles;
         static RectTransform _root;
         static Camera _camera, _back;
+        // Size of the scene being built, and of its picture
+        static int _w = W, _h = H;
 
         [MenuItem("Demo/Rebuild Scenes and Pictures")]
         static void RunMenu()
@@ -71,25 +77,16 @@ namespace Demo
             MsdfText.EffectTime = null;
         }
 
+        /// <summary>Only the social preview, for trying changes to it.</summary>
+        public static void BannerFromCommandLine()
+        {
+            LoadAssets();
+            MakeBanner();
+        }
+
         static void Run()
         {
-            _body = AssetDatabase.LoadAssetAtPath<MsdfFont>(BodyAsset);
-            if (_body == null || _body.Atlas == null)
-                _body = MsdfFontBaker.CreateAndBake(FontFile, null);
-            // Separate assets for the large titles: not compressed, only the characters they need. Glows need a wider distance range
-            _title = Load(TitleAsset, FontFile, 0, TitleCharacters, 10);
-            _glow = Load(GlowAsset, FontFile, 0, GlowCharacters, 40);
-            _kerned = Load(KerningAsset, KerningFontFile, MsdfCharset.Ascii, "", 10);
-            _world = Load(WorldAsset, KerningFontFile, MsdfCharset.Ascii | MsdfCharset.Latin | MsdfCharset.Cyrillic | MsdfCharset.Greek | MsdfCharset.Punctuation, "", 10, true);
-            // Noto Sans Arabic and Thai have no Latin letters: Inter draws them
-            _arabic = Load(ArabicAsset, ArabicFile, MsdfCharset.Ascii | MsdfCharset.Arabic, "", 10, true, KerningFontFile);
-            _thai = Load(ThaiAsset, ThaiFile, MsdfCharset.Ascii | MsdfCharset.Thai, "", 10, true, KerningFontFile);
-            _icons = Icons();
-            _styles = Styles();
-            MakePicture(StarFile, 256, Star);
-            MakePicture(SkyFile, 256, Sky);
-            Directory.CreateDirectory("docs");
-
+            LoadAssets();
             NewScene();
             SoftMasks();
             Finish("SoftMask", "docs/softmask.png");
@@ -114,6 +111,28 @@ namespace Demo
             NewScene();
             Inline();
             Finish("Inline", "docs/inline.png");
+            MakeBanner();
+        }
+
+        static void LoadAssets()
+        {
+            _body = AssetDatabase.LoadAssetAtPath<MsdfFont>(BodyAsset);
+            if (_body == null || _body.Atlas == null)
+                _body = MsdfFontBaker.CreateAndBake(FontFile, null);
+            // Separate assets for the large titles: not compressed, only the characters they need. Glows need a wider distance range
+            _title = Load(TitleAsset, FontFile, 0, TitleCharacters, 10);
+            _glow = Load(GlowAsset, FontFile, 0, GlowCharacters, 40);
+            _kerned = Load(KerningAsset, KerningFontFile, MsdfCharset.Ascii, "", 10);
+            _world = Load(WorldAsset, KerningFontFile, MsdfCharset.Ascii | MsdfCharset.Latin | MsdfCharset.Cyrillic | MsdfCharset.Greek | MsdfCharset.Punctuation, "", 10, true);
+            // Noto Sans Arabic and Thai have no Latin letters: Inter draws them
+            _arabic = Load(ArabicAsset, ArabicFile, MsdfCharset.Ascii | MsdfCharset.Arabic, "", 10, true, KerningFontFile);
+            _thai = Load(ThaiAsset, ThaiFile, MsdfCharset.Ascii | MsdfCharset.Thai, "", 10, true, KerningFontFile);
+            _bannerGlow = Load(BannerGlowAsset, FontFile, 0, BannerGlowCharacters, 40);
+            _icons = Icons();
+            _styles = Styles();
+            MakePicture(StarFile, 256, Star);
+            MakePicture(SkyFile, 256, Sky);
+            Directory.CreateDirectory("docs");
         }
 
         /// <summary>The asset, baked first if it is not there.</summary>
@@ -573,11 +592,86 @@ namespace Demo
                 Label(_root, text, size, at, new Vector2(2600f, 260f), TextAnchor.MiddleCenter, color).Font = _title;
         }
 
+        // ── Social preview ──────────────────────────────────────
+
+        static void MakeBanner()
+        {
+            NewScene(BannerW, BannerH);
+            Banner();
+            Finish("Banner", BannerPicture);
+        }
+
+        /// <summary>
+        /// The picture that GitHub shows when a link to the repository is shared. All of it is drawn by the two packages: soft orbs (soft masks
+        /// with a wide edge blur), a card of liquid glass over them, hello in four scripts, and a glowing title.
+        /// </summary>
+        static void Banner()
+        {
+            var front = (_root, _camera);
+            var backdrop = AssetDatabase.LoadAssetAtPath<RenderTexture>(BannerBackdropAsset);
+            if (backdrop == null)
+            {
+                backdrop = new RenderTexture(BannerW, BannerH, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB)
+                    { useMipMap = true, autoGenerateMips = true, filterMode = FilterMode.Trilinear, wrapMode = TextureWrapMode.Clamp };
+                AssetDatabase.CreateAsset(backdrop, BannerBackdropAsset);
+            }
+            MakeCanvas("Backdrop ", new Vector3(0f, 100f, 0f));
+            _back = _camera;
+            _back.tag = "Untagged";
+            _back.depth = -10f;
+            _back.targetTexture = backdrop;
+            _back.backgroundColor = Rgb(0x0E1328);
+            void Orb(Color color, float x, float y, float size)
+            {
+                var orb = Image(_root, "Orb", color, new Vector2(x, y), new Vector2(size, size));
+                var mask = orb.gameObject.AddComponent<SoftMask>();
+                (mask.Radius, mask.EdgeBlur) = (SoftMask.Pill, size * 0.3f);
+            }
+            Orb(Coral, -470f, 190f, 520f);
+            Orb(Rgb(0x6A4BFF), 330f, 250f, 520f);
+            Orb(Mint, 560f, -230f, 520f);
+            Orb(Gold, -80f, -300f, 360f);
+            (_root, _camera) = front;
+
+            var picture = Picture(_root, "Background", backdrop, Vector2.zero, new Vector2(BannerW, BannerH)).GetComponent<RawImage>();
+            var card = new GameObject("Card", typeof(RectTransform)).AddComponent<LiquidGlass>();
+            Place(card.rectTransform, _root, new Vector2(-250f, 0f), new Vector2(660f, 480f));
+            (card.Background, card.Radius, card.Bevel, card.Refraction, card.Blur, card.Tint, card.color) =
+                (picture, 56f, 40f, 76f, 10f, 0.1f, Rgb(0x1B2A6B));
+
+            var shade = new Color(0f, 0f, 0f, 0.35f);
+            var title = Label(card.transform, "Soft Mask\n+ MSDF Text", 80f, new Vector2(0f, 80f), new Vector2(560f, 200f), TextAnchor.MiddleLeft, White);
+            title.LineSpacing = 0.95f;
+            title.SetShadow(shade, new Vector2(0f, -3f), 8f);
+            var about = Label(card.transform, "for Unity UI (uGUI)", 36f, new Vector2(0f, -60f), new Vector2(560f, 50f), TextAnchor.MiddleLeft, Dim);
+            about.SetShadow(shade, new Vector2(0f, -2f), 6f);
+
+            // Hello in four scripts, each in a font that shapes it. Korean and Japanese come from the fallback, in the same weight as the others
+            var x = -280f;
+            foreach (var (text, font) in new[] { ("مرحبا", _arabic), ("สวัสดี", _thai), ("안녕하세요", _world), ("こんにちは", _world) })
+            {
+                var hello = Label(card.transform, text, 34f, Vector2.zero, new Vector2(400f, 60f), TextAnchor.MiddleLeft, Mint);
+                hello.Font = font;
+                hello.SetShadow(shade, new Vector2(0f, -2f), 6f);
+                var width = hello.preferredWidth;
+                Place(hello.rectTransform, card.transform, new Vector2(x + width * 0.5f, -150f), new Vector2(width + 2f, 60f));
+                x += width + 28f;
+            }
+
+            MsdfText.EffectTime = 1.5f;
+            // Kept 60 px inside the right edge: X crops the sides of the picture a little
+            var glow = Label(_root, BannerGlowCharacters, 200f, new Vector2(345f, 10f), new Vector2(520f, 280f), TextAnchor.MiddleCenter, White);
+            glow.Font = _bannerGlow;
+            glow.Effect = MsdfEffect.Aurora;
+            glow.GlowWidth = 56f;
+        }
+
         // ── Building blocks ─────────────────────────────────────
 
-        static void NewScene()
+        static void NewScene(int w = W, int h = H)
         {
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            (_w, _h) = (w, h);
             _back = null;
             MakeCanvas("", Vector3.zero);
         }
@@ -596,7 +690,7 @@ namespace Demo
             canvas.planeDistance = 10f;
             var scaler = go.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(W, H);
+            scaler.referenceResolution = new Vector2(_w, _h);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             _root = (RectTransform)go.transform;
         }
@@ -647,7 +741,7 @@ namespace Demo
 
         static void Capture(string picture)
         {
-            var target = new RenderTexture(W, H, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            var target = new RenderTexture(_w, _h, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
             _camera.targetTexture = target;
             // The first pass sets the size of the canvas, the second draws with the masks in place
             for (var i = 0; i < 2; i++)
@@ -659,8 +753,8 @@ namespace Demo
             }
             var active = RenderTexture.active;
             RenderTexture.active = target;
-            var image = new Texture2D(W, H, TextureFormat.RGB24, false);
-            image.ReadPixels(new Rect(0, 0, W, H), 0, 0);
+            var image = new Texture2D(_w, _h, TextureFormat.RGB24, false);
+            image.ReadPixels(new Rect(0, 0, _w, _h), 0, 0);
             RenderTexture.active = active;
             File.WriteAllBytes(picture, image.EncodeToPNG());
             _camera.targetTexture = null;
